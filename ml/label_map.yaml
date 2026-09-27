@@ -34,7 +34,7 @@ ccmt:
     "Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Maize/fall armyworm": maize_leaf_fall_armyworm
     "Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Maize/grasshoper": maize_leaf_grasshopper
     "Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Maize/healthy": maize_leaf_healthy
-    "Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Maize/leaf beetle": maize_leaf_leaf_beetle
+    "Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Maize/leaf beetle": exclude    # 6/20 ladybirds (spot check); class dropped
     "Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Maize/leaf blight": exclude     # ambiguous (05)
     "Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Maize/leaf spot": exclude       # ambiguous (05)
     "Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Maize/streak virus": exclude    # not in India (05)
@@ -100,7 +100,7 @@ potatocare:
     "PotatoCare Deep learning based potato disease  dataset/Potato Disease Dataset-20250303T183921Z-001/Potato Disease Dataset/Blackspot Bruising": potato_tuber_blackspot_bruising
     "PotatoCare Deep learning based potato disease  dataset/Potato Disease Dataset-20250303T183921Z-001/Potato Disease Dataset/Dry Rot": potato_tuber_dry_rot
     "PotatoCare Deep learning based potato disease  dataset/Potato Disease Dataset-20250303T183921Z-001/Potato Disease Dataset/Healthy Potatoes": potato_tuber_healthy
-    "PotatoCare Deep learning based potato disease  dataset/Potato Disease Dataset-20250303T183921Z-001/Potato Disease Dataset/Soft Rot": potato_tuber_soft_rot
+    "PotatoCare Deep learning based potato disease  dataset/Potato Disease Dataset-20250303T183921Z-001/Potato Disease Dataset/Soft Rot": exclude    # soft rot: 74 groups (< 100); class dropped
 
 pdr_pmbc875pr7:
   capture: lab
@@ -110,11 +110,11 @@ pdr_pmbc875pr7:
     "Original Images/Original Images/Blackspot Bruising Disease": potato_tuber_blackspot_bruising
     "Original Images/Original Images/Healthy Potato": potato_tuber_healthy
     "Original Images/Original Images/Potato Dry Rot Disease": potato_tuber_dry_rot
-    "Original Images/Original Images/Potato Soft Rot Disease": potato_tuber_soft_rot
+    "Original Images/Original Images/Potato Soft Rot Disease": exclude    # soft rot: 74 groups (< 100); class dropped
     "Augmented Images/Augmented Images/Augmented Blackspot Bruising Disease": potato_tuber_blackspot_bruising
     "Augmented Images/Augmented Images/Augmented Healthy Potato": potato_tuber_healthy
     "Augmented Images/Augmented Images/Augmented Potato Dry Rot Disease": potato_tuber_dry_rot
-    "Augmented Images/Augmented Images/Augmented Potato Soft Rot Disease": potato_tuber_soft_rot
+    "Augmented Images/Augmented Images/Augmented Potato Soft Rot Disease": exclude    # soft rot: 74 groups (< 100); class dropped
 
 faria:
   capture: lab

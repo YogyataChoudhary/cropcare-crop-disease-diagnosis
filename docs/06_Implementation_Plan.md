@@ -58,7 +58,7 @@ Bars span from the start of the first day to the start of the day after the last
 |---|---|---|---|
 | 1 | Phase 0: environment, MPS check, weight caching, start all downloads | Phase 0, then phase 4: schema, auth, fake pipeline | Phase 0, then phase 5: Expo skeleton, tokens, fonts, i18n |
 | 2 | Phase 1: manifest, pre-resize, dedup, splits, data freeze | Plots, taxonomy, regions (build_regions), yield baselines | Server, language, login, register screens |
-| 3 | Phase 2: embeddings, heads, calibration, first evaluation | KB files (28), weather, price thread, soil, impact | Diagnose flow and all result variants on the fake API |
+| 3 | Phase 2: embeddings, heads, calibration, first evaluation | KB files (26 after freeze), weather, price thread, soil, impact | Diagnose flow and all result variants on the fake API |
 | 4 | Phase 3: plant gate, kNN, lesion head, Grad-CAM, thresholds, fixtures | Diagnoses, review, stats endpoints; `seed.py --sample --fake`; pipeline modules with A; CIBRC re-verification | Advice, history, plots, settings, TTS; mobile exit gate; portal shell |
 | 5 | Phase 3b: ablations, severity annotation (with B), fine-tune only if needed | Real pipeline integration; latency bench; severity annotation (30 images) | Portal: overview, diagnoses, detail, review queue |
 | 6 | Phase 3b: final evaluation report, model freeze | Seed script with real pipeline; soak script | Portal: map, trends, model report, KB viewer; portal exit gate |

@@ -160,8 +160,12 @@ def main():
         mark = " **dropped**" if c in dropped else ""
         L.append(f"| {c}{mark} | {grp[c] if c not in dropped else groups_per_class[c]} | {sc['train']} | "
                  f"{sc['val']} | {sc['test']} | {pre_quota[c]} | {srcs} |")
-    L += ["", "## Dropped classes (< 100 groups)", ""]
-    L += [f"- {c}: {groups_per_class[c]} groups" for c in dropped] or ["- none"]
+    L += ["", "## Dropped classes", ""]
+    frozen_out = yaml.safe_load((ROOT / "ml/dropped_classes.yaml").read_text()) or {}
+    L += [f"- {c}: {why}" for c, why in frozen_out.items()]
+    L += [f"- {c}: {groups_per_class[c]} groups (< {MIN_GROUPS})" for c in dropped]
+    if not frozen_out and not dropped:
+        L.append("- none")
     tuber = [c["id"] for c in classes if c["organ"] == "tuber"]
     L += ["", "## Tuber classes", "", "| class_id | groups | kept |", "|---|---|---|"]
     L += [f"| {c} | {groups_per_class.get(c, 0)} | {'no' if c in dropped or c not in pre_quota else 'yes'} |"

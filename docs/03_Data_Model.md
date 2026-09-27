@@ -197,7 +197,7 @@ classes:
     names: { en: "Early blight", kn: "...", hi: "...", ta: "..." }
 ```
 
-### 4.2 Canonical class list (28)
+### 4.2 Canonical class list (28 planned, 26 after data freeze)
 
 | # | class_id | Head | Display name (en) | kind | severity | weather_rule | evidence |
 |---|---|---|---|---|---|---|---|
@@ -223,16 +223,16 @@ classes:
 | 20 | maize_leaf_northern_leaf_blight | maize_leaf | Northern leaf blight | fungal | true | humid_wet | strong |
 | 21 | maize_leaf_fall_armyworm | maize_leaf | Fall armyworm damage | pest | false | none | strong |
 | 22 | maize_leaf_grasshopper | maize_leaf | Grasshopper damage | pest | false | none | limited |
-| 23 | maize_leaf_leaf_beetle | maize_leaf | Leaf beetle damage | pest | false | none | limited |
+| 23 | ~~maize_leaf_leaf_beetle~~ | maize_leaf | Leaf beetle damage: **dropped at data freeze** (05) | pest | false | none | limited |
 | 24 | maize_leaf_healthy | maize_leaf | Healthy | healthy | false | none | strong |
 | 25 | potato_tuber_dry_rot | potato_tuber | Dry rot | fungal | false | none | limited |
-| 26 | potato_tuber_soft_rot | potato_tuber | Soft rot | bacterial | false | none | limited |
+| 26 | ~~potato_tuber_soft_rot~~ | potato_tuber | Soft rot: **dropped at data freeze** (05) | bacterial | false | none | limited |
 | 27 | potato_tuber_blackspot_bruising | potato_tuber | Blackspot bruising | abiotic | false | none | limited |
 | 28 | potato_tuber_healthy | potato_tuber | Healthy | healthy | false | none | limited |
 
 `severity: true` means the leaf-area lesion percentage is measured and can drive the loss estimate. It is false for healthy classes (they report 0 by rule), insect and mite damage, systemic conditions (yellow leaf curl virus, mosaic virus, verticillium wilt, potato viral infection) and all tuber classes. The precedence is in 01 TDD, section 6.8.
 
-Heads and sizes: `tomato_leaf` 11, `potato_leaf` 6, `maize_leaf` 7, `potato_tuber` 4. The head ID is `<crop>_<organ>`. Class order within a head is the order above and is fixed in `heads.pt`.
+Heads and sizes after the data freeze: `tomato_leaf` 11, `potato_leaf` 6, `maize_leaf` 6, `potato_tuber` 3 (tuber mode disabled). The head ID is `<crop>_<organ>`. Class order within a head is the order above and is fixed in `heads.pt`.
 
 ### 4.3 Severity bands
 
@@ -390,7 +390,7 @@ Built in phase 4 by joining one day of Agmarknet records to `regions.csv` and re
 | width, height | int | original size |
 | phash | text | 16 hex |
 | group_id | int | dedup group |
-| split | text | `train`, `val`, `test`, `field_dev`, `field_test`, `removed_dup`, `removed_conflict`, `over_quota` |
+| split | text | `train`, `val`, `test`, `field_dev`, `field_test`, `removed_dup`, `removed_conflict`, `over_quota`, `dropped_class` |
 | licence | text | from 05 Data Scope Table |
 
 ### 7.2 `ml/label_map.yaml`

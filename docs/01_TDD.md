@@ -35,7 +35,7 @@ This is a sample system. Everything runs on one MacBook Pro (M3 Pro, 18 GB): tra
 
 | Proposal | This design | Reason |
 |---|---|---|
-| 50 classes, 5 organs | 28 classes, 2 organs (leaf, tuber) | No public data for stem, stalk, cob; thin data for fruit and 15 classes (05 Data Scope Table) |
+| 50 classes, 5 organs | 28 classes planned, 26 after the data freeze; 2 organs (leaf, tuber; tuber mode disabled at freeze) | No public data for stem, stalk, cob; thin data for fruit and 15 classes (05 Data Scope Table) |
 | Kotlin app, on-device TFLite | React Native (Expo), server inference | Team decision; removes model size and quantisation limits |
 | MobileNetV3 organ router | Removed; user picks crop and organ | The router could only add errors; the choice costs the user one tap |
 | EfficientNet-B0 + 6 heads, TensorFlow | Frozen DINOv2 ViT-B/14 + 4 linear heads, PyTorch | Frozen self-supervised features generalise better to field photos and train in minutes on Apple Silicon |
@@ -57,8 +57,8 @@ This is a sample system. Everything runs on one MacBook Pro (M3 Pro, 18 GB): tra
 |---|---|---|---|
 | Tomato | Leaf | bacterial spot, early blight, late blight, leaf mold, septoria leaf spot, target spot, yellow leaf curl virus, mosaic virus, two-spotted spider mite, verticillium wilt, healthy | 11 |
 | Potato | Leaf | early blight, late blight, bacterial infection, viral infection, insect pest damage, healthy | 6 |
-| Maize | Leaf | gray leaf spot, common rust, northern leaf blight, fall armyworm damage, grasshopper damage, leaf beetle damage, healthy | 7 |
-| Potato | Tuber | dry rot, soft rot, blackspot bruising, healthy | 4 |
+| Maize | Leaf | gray leaf spot, common rust, northern leaf blight, fall armyworm damage, grasshopper damage, healthy (leaf beetle damage dropped at data freeze) | 6 |
+| Potato | Tuber | dry rot, blackspot bruising, healthy (soft rot dropped at data freeze; tuber mode disabled by the gate) | 3 |
 
 Canonical class IDs, display names and flags are in 03 Data Model, section 4.
 
@@ -564,7 +564,7 @@ Python `logging` to stdout and `data/logs/server.log`: one line per request (met
 
 ### 8.2 Seed content
 
-Appendix A lists the seed content for all 28 classes: cultural steps, chemical lines, sources, CIBRC status, loss parameters, control efficacy and weather rule.
+Appendix A lists the seed content for the 28 planned classes (leaf beetle and soft rot were dropped at data freeze and get no KB file): cultural steps, chemical lines, sources, CIBRC status, loss parameters, control efficacy and weather rule.
 
 ---
 
@@ -807,7 +807,7 @@ For each fold, the listed classes are removed from training, the head and bank a
 |---|---|
 | 1 | tomato_leaf_target_spot, potato_leaf_viral, maize_leaf_grasshopper |
 | 2 | tomato_leaf_leaf_mold, potato_leaf_bacterial, maize_leaf_gray_leaf_spot |
-| 3 | tomato_leaf_mosaic_virus, potato_leaf_insect_pest, maize_leaf_leaf_beetle |
+| 3 | tomato_leaf_mosaic_virus, potato_leaf_insect_pest, maize_leaf_fall_armyworm (replaces leaf beetle, dropped at data freeze) |
 
 Also reported: the wrong-organ rate, meaning the share of tuber test images sent to leaf heads (and the reverse) that are flagged as unknown or not_plant.
 

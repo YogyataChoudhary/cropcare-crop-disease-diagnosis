@@ -1,0 +1,3 @@
+# Classes removed at data freeze (06 Implementation Plan, phase 1 fallbacks). Read by split.py for the report.
+maize_leaf_leaf_beetle: "Label spot check: 6 of 20 CCMT images show ladybirds (Coccinellidae, predators), not leaf beetles. CCMT is the only source, so excluding it leaves 0 groups."
+potato_tuber_soft_rot: "74 dedup groups (< 100). PotatoCare and pdr_pmbc875pr7 hold 80 original tubers plus augmented copies."

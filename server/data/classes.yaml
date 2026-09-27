@@ -204,15 +204,6 @@ classes:
     weather_rule: none
     evidence: limited
     names: { en: "Grasshopper damage" }
-  - id: maize_leaf_leaf_beetle
-    crop: maize
-    organ: leaf
-    kind: pest
-    healthy: false
-    severity: false
-    weather_rule: none
-    evidence: limited
-    names: { en: "Leaf beetle damage" }
   - id: maize_leaf_healthy
     crop: maize
     organ: leaf
@@ -231,15 +222,6 @@ classes:
     weather_rule: none
     evidence: limited
     names: { en: "Dry rot" }
-  - id: potato_tuber_soft_rot
-    crop: potato
-    organ: tuber
-    kind: bacterial
-    healthy: false
-    severity: false
-    weather_rule: none
-    evidence: limited
-    names: { en: "Soft rot" }
   - id: potato_tuber_blackspot_bruising
     crop: potato
     organ: tuber

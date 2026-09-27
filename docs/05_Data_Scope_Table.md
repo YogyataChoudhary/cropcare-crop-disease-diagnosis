@@ -12,7 +12,7 @@ This table records, for every class and organ in the original proposal, whether 
 4. Web-scraped, undocumented Roboflow uploads are not used as the sole source of any class.
 5. Classes not relevant to Indian agriculture are discarded.
 
-**Result:** 28 classes in 4 crop-organ heads. Tomato leaf 11, potato leaf 6, maize leaf 7, potato tuber 4.
+**Result:** 28 classes planned in 4 crop-organ heads. At the data freeze (27 Sep 2026, `data/reports/data_freeze.md`) 2 were dropped, leaving 26: tomato leaf 11, potato leaf 6, maize leaf 6, potato tuber 3. Tuber mode is disabled by the tuber head gate.
 
 **Evidence levels used below**
 
@@ -22,7 +22,7 @@ This table records, for every class and organ in the original proposal, whether 
 | Moderate | Lab-only training data, but an independent field test set exists (PlantDoc) |
 | Limited | No independent field test set; accuracy is measured in-distribution only |
 
-## Kept classes (28)
+## Kept classes (28 planned; 26 after freeze)
 
 | Crop | Organ | Kept or discarded | Data source | Reason for keeping or discarding |
 |---|---|---|---|---|
@@ -37,7 +37,7 @@ This table records, for every class and organ in the original proposal, whether 
 | Tomato | Leaf | Kept: Two-spotted spider mite | PlantVillage 1,676, TOM2024 Mite 390 | Two sources, one field. Strong evidence |
 | Tomato | Leaf | Kept: Verticillium wilt | CCMT 773, TCP 673 | Two independent field sources (Ghana, India). Strong evidence |
 | Tomato | Leaf | Kept: Healthy | PlantVillage 1,591, CCMT 500, TOM2024 782, TCP 1,378. Field test: PlantDoc 63. Field dev: Tomato-Village 216 | Four sources, three field. Strong evidence |
-| Potato | Leaf | Kept: Early blight | PlantVillage 1,000, Irish Potato Tanzania 17,772 (2,000 sampled). Field test: PlantDoc 117 | Large smartphone field set. Strong evidence |
+| Potato | Leaf | Kept: Early blight | PlantVillage 1,000, Irish Potato Tanzania (2,000 sampled; each zip holds about 500 images, so the 17,772 figure could not be confirmed). Spot check: Tanzania early-blight images often show tan papery necrosis without target rings; labels kept as published. Field test: PlantDoc 117 | Large smartphone field set. Strong evidence |
 | Potato | Leaf | Kept: Late blight | PlantVillage 1,000, Tanzania about 20,499 (sampled to quota), Shabrina Phytophthora 347. Field test: PlantDoc 105 | Three sources, two field. Strong evidence |
 | Potato | Leaf | Kept: Healthy | PlantVillage 152, Tanzania 20,438 (2,000 sampled), Shabrina 201 | Three sources, two field. Strong evidence |
 | Potato | Leaf | Kept: Bacterial infection | Shabrina "Bacteria" 569 | Only public source; field images (Indonesia). Limited evidence |
@@ -48,14 +48,14 @@ This table records, for every class and organ in the original proposal, whether 
 | Maize | Leaf | Kept: Northern leaf blight | PlantVillage 985, Cornell NLB handheld subset (lesion-positive images). Field test: PlantDoc 192 | Two sources, one large field set. TOM2024 "Helminthosporiosis" is excluded because it may include southern leaf blight. Strong evidence |
 | Maize | Leaf | Kept: Fall armyworm damage | CCMT raw, TOM2024 FAW 1,216 | Two field sources; major pest in India since 2018. Strong evidence |
 | Maize | Leaf | Kept: Grasshopper damage | CCMT raw | Only public source; field images. Limited evidence |
-| Maize | Leaf | Kept: Leaf beetle damage | CCMT raw | Only public source; field images. Limited evidence |
+| Maize | Leaf | **Dropped at freeze:** Leaf beetle damage | CCMT raw | Label spot check found 6 of 20 images are ladybirds (predators), not leaf beetles. CCMT is the only source, so the class is dropped |
 | Maize | Leaf | Kept: Healthy | PlantVillage 1,162, CCMT raw, TOM2024 585, Cornell NLB handheld lesion-negative | Four sources, three field. Strong evidence |
 | Potato | Tuber | Kept: Dry rot | PotatoCare 1,355 (before dedup), Mendeley pmbc875pr7, Faria et al. 60 | Largest tuber class. Many PotatoCare images are likely augmented copies; dedup decides the true count. Limited evidence |
-| Potato | Tuber | Kept: Soft rot | PotatoCare 560 (before dedup), pmbc875pr7 | Same caveat as dry rot. Limited evidence |
+| Potato | Tuber | **Dropped at freeze:** Soft rot | PotatoCare 560 (before dedup), pmbc875pr7 | PotatoCare is byte-identical to the pmbc875pr7 augmented folders: 80 original tubers plus rotated/zoomed copies. 74 dedup groups (< 100) |
 | Potato | Tuber | Kept: Blackspot bruising | PotatoCare 770 (before dedup), pmbc875pr7 | A mechanical or physiological disorder, not a pathogen. Advice is handling-only. Limited evidence |
 | Potato | Tuber | Kept: Healthy | PotatoCare 815 (before dedup), pmbc875pr7, Faria et al. 80 | Needed as the tuber baseline. Limited evidence |
 
-**Tuber head gate:** the whole tuber mode ships only if all 4 tuber classes keep at least 100 dedup groups and the head reaches macro F1 of at least 0.80 on its held-out split. Otherwise tuber mode is disabled by config and the app offers leaf only (TDD section 6.9).
+**Tuber head gate (result: failed at freeze, tuber mode disabled; soft rot 74 groups):** the whole tuber mode ships only if all 4 tuber classes keep at least 100 dedup groups and the head reaches macro F1 of at least 0.80 on its held-out split. Otherwise tuber mode is disabled by config and the app offers leaf only (TDD section 6.9).
 
 **Counted during data preparation:** the three CCMT maize classes have no reliable published raw per-class count; the published numbers include augmentation. The manifest script counts them in phase 1. They are subject to the same 100-group floor.
 
@@ -95,7 +95,7 @@ This table records, for every class and organ in the original proposal, whether 
 |---|---|---|---|
 | PlantVillage | Train (color + segmented folders) | No licence file in repo; CC0 per third-party listing. Academic use with citation | github.com/spMohanty/PlantVillage-Dataset |
 | CCMT (raw folder only) | Train | Mendeley default, cite Mensah et al. 2023 | data.mendeley.com/datasets/bwh3zbpkpv/1 |
-| TCP Tomato-Chilli-Papaya | Train | CC BY 4.0 (per preprint) | data.mendeley.com/datasets/m4m6j2tjfj/2 |
+| TCP Tomato-Chilli-Papaya | Train. Not independent: many images are copies of CCMT, PlantVillage and PlantDoc images; dedup groups them | CC BY 4.0 (per preprint) | data.mendeley.com/datasets/m4m6j2tjfj/2 |
 | TOM2024 | Train | CC BY 4.0 | data.mendeley.com/datasets/3d4yg89rtr/1 |
 | Irish Potato Tanzania | Train | CC BY 4.0 | zenodo.org/records/17553016 |
 | Shabrina Potato Leaf | Train | CC BY 4.0 | data.mendeley.com/datasets/ptz377bwb8/1 |

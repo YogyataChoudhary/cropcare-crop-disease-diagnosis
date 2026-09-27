@@ -21,3 +21,4 @@ Every fallback taken or deviation from docs 01 to 06 is recorded here with date 
 | 2026-09-27 | P1 | Field sets keep one image per dedup group | Tomato-Village contains brightness-edited copies of each photo (544 removed) |
 | 2026-09-27 | P1 | 94 unreadable or truncated source files dropped (mostly CCMT maize) | Corrupt in the source archives |
 | 2026-09-27 | P1 | Visual checks: dedup pairs 0/30 different leaves (c_same stays); Cornell handheld negatives 0/50 show NLB lesions (kept as maize healthy) | TDD 5.1, 5.4 |
+| 2026-09-27 | P1 | Dropped `maize_leaf_leaf_beetle` (spot check: 6/20 ladybirds; CCMT sole source) and `potato_tuber_soft_rot` (74 groups). Unknown-detection fold 3 uses `maize_leaf_fall_armyworm` instead of leaf beetle. High-resolution re-check cleared the other thumbnail flags (NLB lesions visible; viral rugosity; pest mines) | 06 phase 1 fallbacks; TDD 12.3 updated |
