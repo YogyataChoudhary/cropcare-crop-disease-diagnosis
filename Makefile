@@ -23,7 +23,10 @@ data:
 	cd ml && ../$(PY) contact_sheets.py
 
 train:
-	@echo "phase 2: not yet implemented"; exit 1
+	cd ml && ../$(PY) embed.py
+	cd ml && ../$(PY) train_heads.py --wide-grid
+	cd ml && ../$(PY) calibrate.py
+	cd ml && ../$(PY) loso.py
 
 eval:
 	@echo "phase 3b: not yet implemented"; exit 1
