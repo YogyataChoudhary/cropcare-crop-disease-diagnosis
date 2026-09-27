@@ -1,0 +1,94 @@
+"""Phase 3 steps 4-5 and 7: blur threshold + E12 (TDD 6.3), confidence_min check (TDD 6.7), thresholds.json.
+
+Blur: 500 field originals (long side >= 1,024; Tanzania, CCMT, TOM2024, Shabrina) downscaled to 1,024 plus a
+Gaussian-blurred copy (sigma 3). blur_min = smallest value rejecting >= 95% of blurred copies; if it rejects
+> 5% of sharp originals, use the value at exactly 5% sharp rejection. E12 on a different 500 images.
+Confidence: on val images that pass the plant gate and kNN, >= 90% must be `ok` (top-1 >= confidence_min),
+for every head; start 0.60, step -0.05, floor 0.45.
+"""
+import json
+from multiprocessing import Pool
+
+import cv2
+import numpy as np
+import torch
+from PIL import Image, ImageOps
+
+from common import CFG, DATA, REPORTS, ROOT, read_manifest
+from heads_lib import load_heads, load_split, logits, softmax
+from knn import knn_d
+
+BLUR_SOURCES = {"tanzania", "ccmt", "tom2024", "shabrina"}
+
+
+def blur_scores(path):
+    with Image.open(path) as im:
+        im = ImageOps.exif_transpose(im).convert("L")
+        s = 1024 / max(im.size)
+        im = im.resize((round(im.width * s), round(im.height * s)), Image.BICUBIC)
+    g = np.asarray(im)
+    sharp = cv2.Laplacian(g, cv2.CV_64F).var()
+    blurred = cv2.Laplacian(cv2.GaussianBlur(g, (0, 0), 3), cv2.CV_64F).var()
+    return sharp, blurred
+
+
+def calibrate_blur(rng):
+    rows = [r for r in read_manifest() if r["source"] in BLUR_SOURCES and r["class_id"] != "excluded"
+            and max(int(r["width"]), int(r["height"])) >= 1024]
+    pick = rng.choice(len(rows), 1000, replace=False)
+    paths = [DATA / "raw" / rows[k]["path"] for k in pick]
+    with Pool(8) as p:
+        s = np.array(p.map(blur_scores, paths))
+    cal, held = s[:500], s[500:]
+    t = float(np.percentile(cal[:, 1], 95)) + 1e-6          # rejects >= 95% of blurred (score < t)
+    note = "95% blurred rejection"
+    if (cal[:, 0] < t).mean() > 0.05:
+        t = float(np.percentile(cal[:, 0], 5))
+        note = "capped at 5% sharp rejection"
+    rep = {"blur_min": round(t, 2), "rule": note,
+           "calibration": {"blurred_rejected": round(float((cal[:, 1] < t).mean()), 4),
+                           "sharp_rejected": round(float((cal[:, 0] < t).mean()), 4)},
+           "E12_heldout": {"blurred_rejected": round(float((held[:, 1] < t).mean()), 4),
+                           "sharp_rejected": round(float((held[:, 0] < t).mean()), 4), "n": 500},
+           "sources": sorted(BLUR_SOURCES)}
+    print("blur", rep)
+    return rep
+
+
+def check_confidence(tau):
+    heads = load_heads()
+    g = torch.load(ROOT / "models/plant_gate.pt")
+    per = {}
+    for head, h in heads.items():
+        va, tr = load_split("val", head), load_split("train", head)
+        plant = torch.sigmoid(torch.from_numpy(va["X"]) @ g["W"].T + g["b"]).numpy()[:, 0] >= 0.5
+        known = knn_d(va["X"], tr["X"]) <= tau[head]
+        per[head] = softmax(logits(va["X"][plant & known], h["W"], h["b"]), h["T"]).max(1)
+    c = 0.60
+    while True:
+        rates = {h: float((p >= c).mean()) for h, p in per.items()}
+        if all(r >= 0.90 for r in rates.values()) or c <= 0.45 + 1e-9:
+            break
+        c = round(c - 0.05, 2)
+    rep = {"confidence_min": c, "ok_rate_val": {h: round(r, 4) for h, r in rates.items()},
+           "floor_reached": bool(c <= 0.45 + 1e-9 and not all(r >= 0.90 for r in rates.values()))}
+    print("confidence", rep)
+    return rep
+
+
+def main():
+    rng = np.random.default_rng(CFG["seed"])
+    knn = json.loads((ROOT / "models/knn.json").read_text())
+    lesion = json.loads((REPORTS / "lesion.json").read_text())
+    blur = calibrate_blur(rng)
+    conf = check_confidence(knn["tau"])
+    th = {"blur_min": blur["blur_min"], "confidence_min": conf["confidence_min"], "plant_min": 0.5,
+          "lesion_min": lesion["lesion_min"], "knn_k": knn["knn_k"],
+          "tau": {h: round(v, 6) for h, v in knn["tau"].items()}}
+    (ROOT / "models/thresholds.json").write_text(json.dumps(th, indent=1))
+    (REPORTS / "thresholds.json").write_text(json.dumps({"blur": blur, "confidence": conf}, indent=1))
+    print("thresholds.json", th)
+
+
+if __name__ == "__main__":
+    main()
