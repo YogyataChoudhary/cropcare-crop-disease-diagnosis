@@ -1,0 +1,12 @@
+data/
+models/
+.venv/
+__pycache__/
+*.pyc
+.env
+node_modules/
+.expo/
+dist/
+server/static/portal/*
+!server/static/portal/.gitkeep
+.DS_Store
