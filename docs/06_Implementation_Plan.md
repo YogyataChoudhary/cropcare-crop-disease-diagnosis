@@ -120,7 +120,6 @@ cropcare/
 **Prepare**
 - MacBook Pro M3 Pro with 120 GB free disk, macOS updated, Python 3.11, Node 22.13 or later (`.nvmrc`), git, Xcode command line tools.
 - Android phone. Expo Go installed from the Play Store, auto-update turned off for it, and the SDK 57 Expo Go APK downloaded from expo.dev/go as a spare.
-- A free Expo account (for the phase 8 preview APK).
 - A data.gov.in account and personal API key.
 
 **Build**
@@ -480,7 +479,7 @@ cropcare/
 ## Phase 8: Presentation hardening and handover (day 8, all)
 
 **Build**
-1. Build the sample app: `eas build -p android --profile preview` → install the APK on the test phone. It needs no Metro server; the server address is set in the app. Expo Go remains the fallback.
+1. Build the sample app locally (no Expo account): `cd mobile && npx expo prebuild -p android && cd android && ./gradlew assembleRelease` with `JAVA_HOME` set to JDK 17 and `ANDROID_HOME=~/Library/Android/sdk` → `adb install app/build/outputs/apk/release/app-release.apk`. It needs no Metro server; the server address is set in the app. Expo Go remains the fallback.
 2. Pre-warm caches: weather and prices for the sample districts; soil for sample plots.
 3. Sample images on the phone gallery from `sample/manifest.json`. Print 3 A4 copies of images 1 and 5 for live camera shots.
 4. Backup plan card:
@@ -498,7 +497,7 @@ cropcare/
 - [ ] `make sample` from a clean clone on the laptop works (fresh venv, fresh DB, models copied)
 
 **If it fails**
-- EAS build fails: run the sample in Expo Go (SDK 57) with Metro on the laptop, over the hotspot.
+- Local Gradle build fails: run the sample in Expo Go (SDK 57) with Metro on the laptop, over the hotspot.
 
 ---
 
