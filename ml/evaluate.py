@@ -78,7 +78,38 @@ def main():
     R["E2"] = {h: H[h]["id_test"]["macro_f1"] for h in leaf}
     R["E3"] = H["potato_tuber"]["id_test"]["macro_f1"] if "potato_tuber" in H else None
     R["E6"] = {h: H[h]["calibration"]["ece_after"] for h in H}
+    rp = DATA / "reports"
+    extra = {n: json.loads((rp / f"{n}.json").read_text()) for n in ("plant_gate", "knn", "lesion", "thresholds")
+             if (rp / f"{n}.json").exists()}
+    if "plant_gate" in extra:
+        R["E7"] = extra["plant_gate"]["auroc"]
+    if "knn" in extra:
+        k = extra["knn"]
+        R["E8"] = k["unknown_auroc_mean"]
+        rep["ood"] = {"plant_gate_auroc": R.get("E7"), "unknown_auroc_folds": k["unknown_auroc_folds"],
+                      "unknown_auroc_mean": k["unknown_auroc_mean"], "wrong_organ_flag_rate": k["wrong_organ_flag_rate"],
+                      "baselines": k["baselines"], "sample_unknown_flag_rate": k["sample_unknown_flag_rate"]}
+        for h, v in k["heads"].items():
+            if h in H:
+                H[h]["tau"] = v["tau"]
+    if "lesion" in extra:
+        R["E9"] = extra["lesion"]["test_iou"]
+        rep["severity"] = {"lesion_iou": R["E9"], "lesion_min": extra["lesion"]["lesion_min"],
+                           "per_disease": extra["lesion"]["per_disease"]}
+    if "thresholds" in extra:
+        b = extra["thresholds"]["blur"]
+        R["E12"] = [b["E12_heldout"]["blurred_rejected"], b["E12_heldout"]["sharp_rejected"]]
+        rep["quality"] = {"blur_min": b["blur_min"], "blurred_rejected": R["E12"][0], "sharp_rejected": R["E12"][1],
+                          "motion15_rejected": b["E12_heldout"].get("motion15_rejected"), "rule": b["rule"]}
     st = rep["status"]
+    if "E7" in R:
+        st["E7"] = "pass" if R["E7"] >= TARGETS["E7"] else "fail"
+    if "E8" in R:
+        st["E8"] = "pass" if R["E8"] >= TARGETS["E8"] else "fail"
+    if "E9" in R:
+        st["E9"] = "pass" if R["E9"] >= TARGETS["E9"] else "fail"
+    if "E12" in R:
+        st["E12"] = "pass" if R["E12"][0] >= 0.95 and R["E12"][1] <= 0.05 else "fail"
     st["E1"] = "pass" if all(v >= TARGETS["E1"] for v in R["E1"].values()) else "fail"
     st["E2"] = "pass" if all(v >= TARGETS["E2"] for v in R["E2"].values()) else "fail"
     st["E3"] = "pass" if R["E3"] is not None and R["E3"] >= TARGETS["E3"] else "fail"

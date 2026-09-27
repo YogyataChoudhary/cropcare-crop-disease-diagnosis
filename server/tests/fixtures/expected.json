@@ -1,0 +1,126 @@
+{
+ "tomato_leaf_ok": {
+  "crop": "tomato",
+  "organ": "leaf",
+  "status": "ok",
+  "reason": null,
+  "top1": "tomato_leaf_late_blight",
+  "severity_pct": 39,
+  "severity_note": null,
+  "source_path": "plantvillage/repo/raw/color/Tomato___Late_blight/0931f7e6-8481-4d03-8fe6-d4ae7637142d___RS_Late.B 4917.JPG",
+  "edit": null
+ },
+ "tomato_leaf_healthy": {
+  "crop": "tomato",
+  "organ": "leaf",
+  "status": "ok",
+  "reason": null,
+  "top1": "tomato_leaf_healthy",
+  "severity_pct": 0,
+  "severity_note": null,
+  "source_path": "ccmt/Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Tomato/healthy/healthy192_.jpg",
+  "edit": null
+ },
+ "potato_leaf_ok": {
+  "crop": "potato",
+  "organ": "leaf",
+  "status": "ok",
+  "reason": null,
+  "top1": "potato_leaf_late_blight",
+  "severity_pct": 34,
+  "severity_note": null,
+  "source_path": "plantvillage/repo/raw/color/Potato___Late_blight/0e7f0484-16eb-4183-b702-0a5b4f94d015___RS_LB 4000.JPG",
+  "edit": null
+ },
+ "maize_leaf_ok": {
+  "crop": "maize",
+  "organ": "leaf",
+  "status": "ok",
+  "reason": null,
+  "top1": "maize_leaf_common_rust",
+  "severity_pct": 66,
+  "severity_note": null,
+  "source_path": "plantvillage/repo/raw/color/Corn_(maize)___Common_rust_/RS_Rust 1571.JPG",
+  "edit": null
+ },
+ "maize_leaf_pest": {
+  "crop": "maize",
+  "organ": "leaf",
+  "status": "ok",
+  "reason": null,
+  "top1": "maize_leaf_fall_armyworm",
+  "severity_pct": null,
+  "severity_note": "not_measured_for_class",
+  "source_path": "ccmt/Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Maize/fall armyworm/fall armyworm225_.jpg",
+  "edit": null
+ },
+ "uncertain": {
+  "crop": "tomato",
+  "organ": "leaf",
+  "status": "uncertain",
+  "reason": "low_confidence",
+  "top1": "tomato_leaf_septoria_leaf_spot",
+  "severity_pct": null,
+  "severity_note": null,
+  "source_path": "ccmt/Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Tomato/septoria leaf spot/septoria leaf spot1431_.jpg",
+  "edit": null
+ },
+ "unknown": {
+  "crop": "tomato",
+  "organ": "leaf",
+  "status": "unknown",
+  "reason": "out_of_distribution",
+  "top1": "tomato_leaf_spider_mite",
+  "severity_pct": null,
+  "severity_note": null,
+  "source_path": "taiwan_tomato/taiwan/Preprocessed data/Test/powdery mildew/pm118.jpg",
+  "edit": null
+ },
+ "not_plant": {
+  "crop": "tomato",
+  "organ": "leaf",
+  "status": "not_plant",
+  "reason": "not_plant",
+  "top1": null,
+  "severity_pct": null,
+  "severity_note": null,
+  "source_path": "coco/val2017/000000555705.jpg",
+  "edit": null
+ },
+ "blurry": {
+  "crop": "tomato",
+  "organ": "leaf",
+  "status": "bad_quality",
+  "reason": "blurry",
+  "top1": null,
+  "severity_pct": null,
+  "severity_note": null,
+  "source_path": "ccmt/Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Tomato/healthy/healthy108_.jpg",
+  "edit": "<lambda>"
+ },
+ "dark": {
+  "crop": "potato",
+  "organ": "leaf",
+  "status": "bad_quality",
+  "reason": "too_dark",
+  "top1": null,
+  "severity_pct": null,
+  "severity_note": null,
+  "source_path": "shabrina/Potato Leaf Disease Dataset in Uncontrolled Environment/Bacteria/20230815_113849.jpg",
+  "edit": "<lambda>"
+ },
+ "no_subject": {
+  "crop": "maize",
+  "organ": "leaf",
+  "status": "bad_quality",
+  "reason": "no_subject",
+  "top1": null,
+  "severity_pct": null,
+  "severity_note": null,
+  "source_path": "cornell_nlb/boom_background/DSC01012_2.JPG",
+  "edit": null
+ },
+ "potato_tuber_ok": {
+  "skipped": "tuber mode disabled at data freeze"
+ }
+}

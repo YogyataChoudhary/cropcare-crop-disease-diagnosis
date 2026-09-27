@@ -27,9 +27,14 @@ train:
 	cd ml && ../$(PY) train_heads.py --wide-grid
 	cd ml && ../$(PY) calibrate.py
 	cd ml && ../$(PY) loso.py
+	cd ml && ../$(PY) plant_gate.py
+	cd ml && ../$(PY) knn.py
+	cd ml && ../$(PY) lesion.py
+	cd ml && ../$(PY) thresholds.py
+	cd ml && ../$(PY) version.py
 
 eval:
-	@echo "phase 3b: not yet implemented"; exit 1
+	cd ml && ../$(PY) evaluate.py
 
 test:
 	$(PY) -m pytest server/tests ml/tests

@@ -303,7 +303,7 @@ Computed on the image resized so its long side is 1,024 px, converted to graysca
 
 - **Calibration set:** 500 original field images with a long side ≥ 1,024 px (Tanzania, CCMT, TOM2024, Shabrina), downscaled to 1,024 on the long side. Lab images are not used: they are 256 px, and upscaling lowers their Laplacian variance.
 - For each image, make a Gaussian-blurred copy (σ = 3).
-- **Rule:** choose the smallest `BLUR_MIN` that rejects ≥ 95% of the blurred copies.
+- **Rule:** choose the smallest `BLUR_MIN` that rejects ≥ 95% of the blurred copies. *(Amended at phase 3: this gave 4.8, which missed 94% of motion blur. `BLUR_MIN` is instead the value that rejects 3% of the sharp calibration originals, 33.1; see docs/decisions.md.)*
 - If that value rejects more than 5% of the sharp originals, use the value at which sharp rejection is exactly 5%, and record the blurred rejection it achieves.
 - **E12** is then measured on a different 500 field images from the same sources.
 
