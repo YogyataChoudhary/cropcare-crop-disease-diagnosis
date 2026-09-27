@@ -1,0 +1,337 @@
+{
+ "c_same": 0.97,
+ "c_cross": 0.98,
+ "phash_max_hamming": 6,
+ "phash_only_sources": [],
+ "n_images": 55404,
+ "n_groups": 40764,
+ "largest_group_frac": {
+  "tomato_leaf_bacterial_spot": 0.0038,
+  "tomato_leaf_target_spot": 0.0014,
+  "potato_leaf_healthy": 0.0021,
+  "maize_leaf_northern_leaf_blight": 0.004,
+  "maize_leaf_healthy": 0.0033,
+  "potato_leaf_viral": 0.0038,
+  "tomato_leaf_septoria_leaf_spot": 0.0038,
+  "tomato_leaf_verticillium_wilt": 0.0048,
+  "potato_leaf_late_blight": 0.0149,
+  "maize_leaf_gray_leaf_spot": 0.0058,
+  "potato_leaf_insect_pest": 0.0033,
+  "tomato_leaf_mosaic_virus": 0.0054,
+  "potato_leaf_early_blight": 0.019,
+  "potato_leaf_bacterial": 0.0035,
+  "tomato_leaf_spider_mite": 0.0024,
+  "maize_leaf_fall_armyworm": 0.0033,
+  "tomato_leaf_early_blight": 0.002,
+  "tomato_leaf_late_blight": 0.002,
+  "tomato_leaf_yellow_leaf_curl_virus": 0.0017,
+  "tomato_leaf_leaf_mold": 0.0021,
+  "maize_leaf_common_rust": 0.0015,
+  "maize_leaf_grasshopper": 0.0059,
+  "tomato_leaf_healthy": 0.0076
+ },
+ "largest_group_frac_incl_phash": {
+  "tomato_leaf_bacterial_spot": 0.0038,
+  "potato_tuber_healthy": 0.0692,
+  "tomato_leaf_target_spot": 0.0014,
+  "potato_leaf_healthy": 0.0021,
+  "maize_leaf_northern_leaf_blight": 0.004,
+  "maize_leaf_healthy": 0.0033,
+  "potato_leaf_viral": 0.0038,
+  "tomato_leaf_septoria_leaf_spot": 0.0038,
+  "tomato_leaf_verticillium_wilt": 0.0048,
+  "potato_leaf_late_blight": 0.0149,
+  "maize_leaf_gray_leaf_spot": 0.0058,
+  "potato_leaf_insect_pest": 0.0033,
+  "tomato_leaf_mosaic_virus": 0.0054,
+  "potato_tuber_dry_rot": 0.0307,
+  "potato_leaf_early_blight": 0.019,
+  "potato_leaf_bacterial": 0.0035,
+  "potato_tuber_blackspot_bruising": 0.0333,
+  "tomato_leaf_spider_mite": 0.0024,
+  "maize_leaf_fall_armyworm": 0.0033,
+  "tomato_leaf_early_blight": 0.002,
+  "tomato_leaf_late_blight": 0.002,
+  "tomato_leaf_yellow_leaf_curl_virus": 0.0017,
+  "tomato_leaf_leaf_mold": 0.0021,
+  "maize_leaf_common_rust": 0.0015,
+  "maize_leaf_grasshopper": 0.0059,
+  "tomato_leaf_healthy": 0.0076
+ },
+ "removed_conflict": 1375,
+ "removed_field_leak": 182,
+ "removed_field_repeat": 840,
+ "removed_byte_copy": 3523,
+ "sample_pairs": [
+  {
+   "a": "0ca56afce5a7664b.jpg",
+   "b": "13647a95785eb6e9.jpg",
+   "sim": 0.9764,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_early_blight",
+   "b_cls": "potato_leaf_early_blight"
+  },
+  {
+   "a": "f46291b325506c63.jpg",
+   "b": "8dd57d173c113742.jpg",
+   "sim": 0.9824,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_early_blight",
+   "b_cls": "potato_leaf_early_blight"
+  },
+  {
+   "a": "afe477ea563b9a13.jpg",
+   "b": "14a13b2f252a9502.jpg",
+   "sim": 0.9775,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_early_blight",
+   "b_cls": "potato_leaf_early_blight"
+  },
+  {
+   "a": "956ab547b4fc372f.jpg",
+   "b": "8c2fa21e1fef9e09.jpg",
+   "sim": 0.9817,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_late_blight",
+   "b_cls": "potato_leaf_late_blight"
+  },
+  {
+   "a": "1ba215b8d6541d8b.jpg",
+   "b": "2d8097536f0a2d28.jpg",
+   "sim": 0.9729,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_early_blight",
+   "b_cls": "potato_leaf_early_blight"
+  },
+  {
+   "a": "151ec758ceeb25c2.jpg",
+   "b": "5d49b00a7df06b2b.jpg",
+   "sim": 0.9812,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_early_blight",
+   "b_cls": "potato_leaf_early_blight"
+  },
+  {
+   "a": "556ffaeb87e41309.jpg",
+   "b": "1ec6d81d7dd97039.jpg",
+   "sim": 0.9828,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_early_blight",
+   "b_cls": "potato_leaf_early_blight"
+  },
+  {
+   "a": "720f292911cf072e.jpg",
+   "b": "bb9216fa44318761.jpg",
+   "sim": 0.9735,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_late_blight",
+   "b_cls": "potato_leaf_late_blight"
+  },
+  {
+   "a": "80d02f2da1f95416.jpg",
+   "b": "8ef6e632f8b7be8e.jpg",
+   "sim": 0.9823,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_late_blight",
+   "b_cls": "potato_leaf_late_blight"
+  },
+  {
+   "a": "ae4c1d8773a56016.jpg",
+   "b": "fef17b6505444786.jpg",
+   "sim": 0.9932,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_late_blight",
+   "b_cls": "potato_leaf_late_blight"
+  },
+  {
+   "a": "8a1a7675471bd2d9.jpg",
+   "b": "f1b46ae2befc203a.jpg",
+   "sim": 0.9872,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_early_blight",
+   "b_cls": "potato_leaf_late_blight"
+  },
+  {
+   "a": "0827e05edb278526.jpg",
+   "b": "4f4c44a078d62eaf.jpg",
+   "sim": 0.9801,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_early_blight",
+   "b_cls": "potato_leaf_early_blight"
+  },
+  {
+   "a": "7c46ef03e3821431.jpg",
+   "b": "3b174af76923a04a.jpg",
+   "sim": 0.9922,
+   "a_src": "tomato_village",
+   "b_src": "tomato_village",
+   "a_cls": "tomato_leaf_early_blight",
+   "b_cls": "tomato_leaf_early_blight"
+  },
+  {
+   "a": "7492920b190faf72.jpg",
+   "b": "73df1863c65a64d5.jpg",
+   "sim": 0.9927,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_early_blight",
+   "b_cls": "potato_leaf_early_blight"
+  },
+  {
+   "a": "d1c92cf6db7a2b20.jpg",
+   "b": "921fbd0a69b56115.jpg",
+   "sim": 0.9927,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_late_blight",
+   "b_cls": "potato_leaf_late_blight"
+  },
+  {
+   "a": "cb8fc602f423f02e.jpg",
+   "b": "8b7da2394f60a67b.jpg",
+   "sim": 0.9937,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_late_blight",
+   "b_cls": "potato_leaf_late_blight"
+  },
+  {
+   "a": "3ad24334745e37f5.jpg",
+   "b": "8d3176b266ecbcb8.jpg",
+   "sim": 0.989,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_early_blight",
+   "b_cls": "potato_leaf_early_blight"
+  },
+  {
+   "a": "704bac129d75f418.jpg",
+   "b": "4968e050b1f8cc4b.jpg",
+   "sim": 0.9892,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_late_blight",
+   "b_cls": "potato_leaf_late_blight"
+  },
+  {
+   "a": "232ca8e63d347ac0.jpg",
+   "b": "ed518135f42fa84b.jpg",
+   "sim": 0.9874,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_early_blight",
+   "b_cls": "potato_leaf_early_blight"
+  },
+  {
+   "a": "da2f2b0be405a0e3.jpg",
+   "b": "fe2507601383db2e.jpg",
+   "sim": 0.9868,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_early_blight",
+   "b_cls": "potato_leaf_early_blight"
+  },
+  {
+   "a": "6a009a0325b4d126.jpg",
+   "b": "33ca0a402e524c7d.jpg",
+   "sim": 0.9889,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_early_blight",
+   "b_cls": "potato_leaf_early_blight"
+  },
+  {
+   "a": "0b01625beb035a8d.jpg",
+   "b": "b177dba9947d49a0.jpg",
+   "sim": 0.9908,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_early_blight",
+   "b_cls": "potato_leaf_early_blight"
+  },
+  {
+   "a": "e84ee1f091b5f8cd.jpg",
+   "b": "e97008db560262ec.jpg",
+   "sim": 0.9887,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_early_blight",
+   "b_cls": "potato_leaf_early_blight"
+  },
+  {
+   "a": "3315ef05e7891bf1.jpg",
+   "b": "3e41a85e31e58953.jpg",
+   "sim": 0.9959,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_early_blight",
+   "b_cls": "potato_leaf_early_blight"
+  },
+  {
+   "a": "d4b141e9515638d2.jpg",
+   "b": "55904a6f5a20e61a.jpg",
+   "sim": 0.9911,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_late_blight",
+   "b_cls": "potato_leaf_late_blight"
+  },
+  {
+   "a": "b65c5829c01d9002.jpg",
+   "b": "98f02b4be8c6652d.jpg",
+   "sim": 0.9829,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_late_blight",
+   "b_cls": "potato_leaf_late_blight"
+  },
+  {
+   "a": "f5f5d854ae3f9510.jpg",
+   "b": "1a5e534f24d396cd.jpg",
+   "sim": 0.9912,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_late_blight",
+   "b_cls": "potato_leaf_late_blight"
+  },
+  {
+   "a": "15530e927c9ac73c.jpg",
+   "b": "9390e210c8a82f81.jpg",
+   "sim": 0.9788,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_early_blight",
+   "b_cls": "potato_leaf_early_blight"
+  },
+  {
+   "a": "68187a476a026c12.jpg",
+   "b": "8a1a7675471bd2d9.jpg",
+   "sim": 0.9712,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_early_blight",
+   "b_cls": "potato_leaf_early_blight"
+  },
+  {
+   "a": "334213ff1a48e7d0.jpg",
+   "b": "b55da9d570e40bc4.jpg",
+   "sim": 0.9855,
+   "a_src": "tanzania",
+   "b_src": "tanzania",
+   "a_cls": "potato_leaf_late_blight",
+   "b_cls": "potato_leaf_late_blight"
+  }
+ ]
+}
