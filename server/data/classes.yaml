@@ -1,0 +1,260 @@
+# Taxonomy: 03 Data Model section 4. Class order within a head is fixed (heads.pt).
+# Names in kn/hi/ta are added in phase 4 with the knowledge base.
+version: 1
+organs:
+  tomato: { leaf: { enabled: true } }
+  potato: { leaf: { enabled: true }, tuber: { enabled: false } }  # disabled at data freeze: soft rot has 74 groups (< 100)
+  maize:  { leaf: { enabled: true } }
+classes:
+  - id: tomato_leaf_bacterial_spot
+    crop: tomato
+    organ: leaf
+    kind: bacterial
+    healthy: false
+    severity: true
+    weather_rule: humid_wet
+    evidence: moderate
+    names: { en: "Bacterial spot" }
+  - id: tomato_leaf_early_blight
+    crop: tomato
+    organ: leaf
+    kind: fungal
+    healthy: false
+    severity: true
+    weather_rule: humid_wet
+    evidence: moderate
+    names: { en: "Early blight" }
+  - id: tomato_leaf_late_blight
+    crop: tomato
+    organ: leaf
+    kind: fungal
+    healthy: false
+    severity: true
+    weather_rule: late_blight
+    evidence: strong
+    names: { en: "Late blight" }
+  - id: tomato_leaf_leaf_mold
+    crop: tomato
+    organ: leaf
+    kind: fungal
+    healthy: false
+    severity: true
+    weather_rule: humid_wet
+    evidence: moderate
+    names: { en: "Leaf mold" }
+  - id: tomato_leaf_septoria_leaf_spot
+    crop: tomato
+    organ: leaf
+    kind: fungal
+    healthy: false
+    severity: true
+    weather_rule: humid_wet
+    evidence: strong
+    names: { en: "Septoria leaf spot" }
+  - id: tomato_leaf_target_spot
+    crop: tomato
+    organ: leaf
+    kind: fungal
+    healthy: false
+    severity: true
+    weather_rule: humid_wet
+    evidence: limited
+    names: { en: "Target spot" }
+  - id: tomato_leaf_yellow_leaf_curl_virus
+    crop: tomato
+    organ: leaf
+    kind: viral
+    healthy: false
+    severity: false
+    weather_rule: none
+    evidence: moderate
+    names: { en: "Yellow leaf curl virus" }
+  - id: tomato_leaf_mosaic_virus
+    crop: tomato
+    organ: leaf
+    kind: viral
+    healthy: false
+    severity: false
+    weather_rule: none
+    evidence: moderate
+    names: { en: "Mosaic virus" }
+  - id: tomato_leaf_spider_mite
+    crop: tomato
+    organ: leaf
+    kind: pest
+    healthy: false
+    severity: false
+    weather_rule: none
+    evidence: strong
+    names: { en: "Two-spotted spider mite" }
+  - id: tomato_leaf_verticillium_wilt
+    crop: tomato
+    organ: leaf
+    kind: fungal
+    healthy: false
+    severity: false
+    weather_rule: none
+    evidence: strong
+    names: { en: "Verticillium wilt" }
+  - id: tomato_leaf_healthy
+    crop: tomato
+    organ: leaf
+    kind: healthy
+    healthy: true
+    severity: false
+    weather_rule: none
+    evidence: strong
+    names: { en: "Healthy" }
+  - id: potato_leaf_early_blight
+    crop: potato
+    organ: leaf
+    kind: fungal
+    healthy: false
+    severity: true
+    weather_rule: humid_wet
+    evidence: strong
+    names: { en: "Early blight" }
+  - id: potato_leaf_late_blight
+    crop: potato
+    organ: leaf
+    kind: fungal
+    healthy: false
+    severity: true
+    weather_rule: late_blight
+    evidence: strong
+    names: { en: "Late blight" }
+  - id: potato_leaf_bacterial
+    crop: potato
+    organ: leaf
+    kind: bacterial
+    healthy: false
+    severity: true
+    weather_rule: humid_wet
+    evidence: limited
+    names: { en: "Bacterial infection" }
+  - id: potato_leaf_viral
+    crop: potato
+    organ: leaf
+    kind: viral
+    healthy: false
+    severity: false
+    weather_rule: none
+    evidence: limited
+    names: { en: "Viral infection" }
+  - id: potato_leaf_insect_pest
+    crop: potato
+    organ: leaf
+    kind: pest
+    healthy: false
+    severity: false
+    weather_rule: none
+    evidence: limited
+    names: { en: "Insect pest damage" }
+  - id: potato_leaf_healthy
+    crop: potato
+    organ: leaf
+    kind: healthy
+    healthy: true
+    severity: false
+    weather_rule: none
+    evidence: strong
+    names: { en: "Healthy" }
+  - id: maize_leaf_gray_leaf_spot
+    crop: maize
+    organ: leaf
+    kind: fungal
+    healthy: false
+    severity: true
+    weather_rule: humid_wet
+    evidence: moderate
+    names: { en: "Gray leaf spot" }
+  - id: maize_leaf_common_rust
+    crop: maize
+    organ: leaf
+    kind: fungal
+    healthy: false
+    severity: true
+    weather_rule: humid_wet
+    evidence: strong
+    names: { en: "Common rust" }
+  - id: maize_leaf_northern_leaf_blight
+    crop: maize
+    organ: leaf
+    kind: fungal
+    healthy: false
+    severity: true
+    weather_rule: humid_wet
+    evidence: strong
+    names: { en: "Northern leaf blight" }
+  - id: maize_leaf_fall_armyworm
+    crop: maize
+    organ: leaf
+    kind: pest
+    healthy: false
+    severity: false
+    weather_rule: none
+    evidence: strong
+    names: { en: "Fall armyworm damage" }
+  - id: maize_leaf_grasshopper
+    crop: maize
+    organ: leaf
+    kind: pest
+    healthy: false
+    severity: false
+    weather_rule: none
+    evidence: limited
+    names: { en: "Grasshopper damage" }
+  - id: maize_leaf_leaf_beetle
+    crop: maize
+    organ: leaf
+    kind: pest
+    healthy: false
+    severity: false
+    weather_rule: none
+    evidence: limited
+    names: { en: "Leaf beetle damage" }
+  - id: maize_leaf_healthy
+    crop: maize
+    organ: leaf
+    kind: healthy
+    healthy: true
+    severity: false
+    weather_rule: none
+    evidence: strong
+    names: { en: "Healthy" }
+  - id: potato_tuber_dry_rot
+    crop: potato
+    organ: tuber
+    kind: fungal
+    healthy: false
+    severity: false
+    weather_rule: none
+    evidence: limited
+    names: { en: "Dry rot" }
+  - id: potato_tuber_soft_rot
+    crop: potato
+    organ: tuber
+    kind: bacterial
+    healthy: false
+    severity: false
+    weather_rule: none
+    evidence: limited
+    names: { en: "Soft rot" }
+  - id: potato_tuber_blackspot_bruising
+    crop: potato
+    organ: tuber
+    kind: abiotic
+    healthy: false
+    severity: false
+    weather_rule: none
+    evidence: limited
+    names: { en: "Blackspot bruising" }
+  - id: potato_tuber_healthy
+    crop: potato
+    organ: tuber
+    kind: healthy
+    healthy: true
+    severity: false
+    weather_rule: none
+    evidence: limited
+    names: { en: "Healthy" }

@@ -16,7 +16,11 @@ cache-weights:
 	$(PY) ml/cache_weights.py
 
 data:
-	@echo "phase 1: manifest -> preresize -> dedup -> split -> freeze (not yet implemented)"; exit 1
+	$(PY) ml/manifest.py
+	$(PY) ml/preresize.py
+	cd ml && ../$(PY) dedup.py
+	cd ml && ../$(PY) split.py
+	cd ml && ../$(PY) contact_sheets.py
 
 train:
 	@echo "phase 2: not yet implemented"; exit 1
