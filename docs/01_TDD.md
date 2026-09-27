@@ -116,7 +116,7 @@ flowchart LR
 
 ### 3.2 Network setup for the sample
 
-1. Laptop joins the Android phone's hotspot. This avoids college Wi-Fi client isolation.
+1. Laptop and phone on the same Wi-Fi (verified on the team's network, 27 Sep 2026). If the network isolates clients (typical on college Wi-Fi), the laptop joins the Android phone's hotspot instead. `make serve` prints every LAN address to type into the app.
 2. Server runs `uvicorn app.main:app --host 0.0.0.0 --port 8000`. macOS firewall allows incoming connections for Python.
 3. The app's first screen has a "Server address" field, prefilled from `EXPO_PUBLIC_API_URL` and saved in SecureStore. That screen tests `GET /health` before Continue is enabled (FRD FR-A01).
 4. Fallback if the hotspot fails: `cloudflared tunnel --url http://localhost:8000` gives an https URL for the API; paste it into the server address field. The app itself is the standalone preview APK built in phase 8 (06 Implementation Plan), so it does not need the Metro bundler. If only Expo Go is available, start Metro with `npx expo start --tunnel`.

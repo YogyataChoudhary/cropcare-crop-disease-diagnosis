@@ -1,7 +1,7 @@
 PY := .venv/bin/python
 export PYTORCH_ENABLE_MPS_FALLBACK := 1
 
-.PHONY: setup data train eval test serve bench portal seed sample check-mps cache-weights
+.PHONY: setup data train eval test serve tunnel mobile-env bench portal seed sample check-mps cache-weights
 
 setup:
 	uv venv -p python3.11 .venv
@@ -30,7 +30,14 @@ test:
 	cd web && npx tsc --noEmit
 
 serve:
-	cd server && ../$(PY) -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+	scripts/serve.sh
+
+# Fallback when neither shared Wi-Fi nor the hotspot reaches the laptop: prints an https URL for the app.
+tunnel:
+	cloudflared tunnel --url http://localhost:8000
+
+mobile-env:
+	scripts/mobile_env.sh
 
 bench:
 	$(PY) ml/bench_serve.py
