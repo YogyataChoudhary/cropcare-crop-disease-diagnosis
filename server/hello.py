@@ -7,3 +7,8 @@ app = FastAPI()
 @app.get("/")
 def root():
     return {"hello": "CropCare"}
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "model_version": "phase0", "tuber_enabled": False}
