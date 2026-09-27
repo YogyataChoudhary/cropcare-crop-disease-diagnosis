@@ -1,0 +1,4 @@
+commodity,modal_price_per_quintal,level,arrival_date,source
+Tomato,1824,national,2026-09-25,"Agmarknet 2.0 (api.agmarknet.gov.in), all-India price"
+Potato,1224,national,2026-09-25,"Agmarknet 2.0 (api.agmarknet.gov.in), all-India price"
+Maize,2307,national,2026-09-25,"Agmarknet 2.0 (api.agmarknet.gov.in), all-India price"

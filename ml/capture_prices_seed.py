@@ -1,57 +1,46 @@
-"""Phase 0 step 9: capture national median modal price per commodity -> server/data/prices_seed.csv.
+"""Phase 0 step 9: capture the all-India price per commodity -> server/data/prices_seed.csv.
 
-Needs DATAGOV_API_KEY in the environment (or in .env).
+Source: Agmarknet 2.0 public dashboard API (api.agmarknet.gov.in, no key, no captcha),
+dashboard "marketwise_price_arrival" with all states. It returns the all-India price in
+Rs./quintal for the latest reported date. data.gov.in (TDD 9.4) was down on 2026-09-27;
+see docs/decisions.md.
 """
 import csv
 import json
-import os
-import statistics
-import urllib.parse
 import urllib.request
+from datetime import date, timedelta
 from pathlib import Path
 
-RESOURCE = "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
-COMMODITIES = ("Tomato", "Potato", "Maize")
+API = "https://api.agmarknet.gov.in/v1/dashboard-data/"
+COMMODITIES = {"Tomato": 65, "Potato": 24, "Maize": 4}   # Agmarknet cmdt_id
 OUT = Path("server/data/prices_seed.csv")
 
 
-def api_key():
-    key = os.environ.get("DATAGOV_API_KEY")
-    if not key and Path(".env").exists():
-        for line in Path(".env").read_text().splitlines():
-            if line.startswith("DATAGOV_API_KEY="):
-                key = line.split("=", 1)[1].strip()
-    if not key:
-        raise SystemExit("DATAGOV_API_KEY not set")
-    return key
-
-
-def fetch(commodity, key):
-    records, offset = [], 0
-    while True:
-        q = urllib.parse.urlencode({"api-key": key, "format": "json", "limit": 1000,
-                                    "offset": offset, "filters[commodity]": commodity})
-        with urllib.request.urlopen(f"{RESOURCE}?{q}", timeout=30) as r:
-            page = json.load(r).get("records", [])
-        if not page:
-            return records
-        records += page
-        offset += len(page)
+def fetch(cmdt_id, day):
+    body = json.dumps({"dashboard": "marketwise_price_arrival", "date": day.isoformat(),
+                       "commodity": [cmdt_id]}).encode()
+    req = urllib.request.Request(API, data=body, method="POST",
+                                 headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        return json.load(r)
 
 
 def main():
-    key = api_key()
     rows = []
-    for c in COMMODITIES:
-        recs = [r for r in fetch(c, key) if str(r.get("modal_price", "")).strip()]
-        if not recs:
-            raise SystemExit(f"no records for {c}")
-        median = int(round(statistics.median(float(r["modal_price"]) for r in recs)))
-        date = max(r["arrival_date"] for r in recs)   # dd/mm/yyyy from API
-        d, m, y = date.split("/")
-        rows.append({"commodity": c, "modal_price_per_quintal": median, "level": "national",
-                     "arrival_date": f"{y}-{m}-{d}", "source": "Agmarknet via data.gov.in"})
-        print(c, median, len(recs), "records")
+    for name, cid in COMMODITIES.items():
+        for back in range(0, 8):                   # walk back to the latest day with a price
+            recs = (fetch(cid, date.today() - timedelta(days=back)).get("data") or {}).get("records") or []
+            if recs and recs[0].get("as_on_price"):
+                break
+        else:
+            raise SystemExit(f"no price for {name} in the last 8 days")
+        rec = recs[0]
+        d, m, y = rec["reported_date"].split("-")
+        price = int(round(float(rec["as_on_price"])))
+        rows.append({"commodity": name, "modal_price_per_quintal": price, "level": "national",
+                     "arrival_date": f"{y}-{m}-{d}",
+                     "source": "Agmarknet 2.0 (api.agmarknet.gov.in), all-India price"})
+        print(name, price, rows[-1]["arrival_date"])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
