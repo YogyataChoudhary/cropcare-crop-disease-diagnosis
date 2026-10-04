@@ -1,5 +1,6 @@
 /data/
 /models/
+/models_ft/
 .venv/
 __pycache__/
 *.pyc
