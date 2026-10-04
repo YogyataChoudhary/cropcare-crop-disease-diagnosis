@@ -65,3 +65,5 @@ Summary: 23 research-pass `confirmed` lines: 23 confirmed, 0 downgraded, 0 delet
 ## Source pages
 
 Reachability check on 2026-10-04: most TNAU pages, NHB, TNDA, Plantwise, UC IPM, Rutgers, PNW and Herald returned 200. TN-TOM (`horti_vegetables_tomato.html`) returned 404; TN-FW, TN-WF, TN-POT and IIMR timed out (the TNAU server was slow and intermittent). The keys and URLs are kept as in TDD Appendix A.
+
+**Update 2026-10-04 (user decision):** the dimethoate line for potato aphids (potato_leaf_viral) was **deleted** and dimethoate added to the excluded-actives list. It was legal for potato, but it is a WHO class II organophosphate under a partial Indian restriction, and thiamethoxam 25% WG (confirmed) still covers the aphid vector.

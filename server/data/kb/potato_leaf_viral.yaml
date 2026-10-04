@@ -1,6 +1,5 @@
-# Appendix A.2: chemical lines control the aphid vector only. Dimethoate passed the phase 4
-# restriction check (S.O. 4294(E), 3 Oct 2023 bans it only on fruits and vegetables eaten raw);
-# its dose is the CIBRC label dose (TNAU's 2 ml/L exceeds it). See docs/checklists/cibrc_verification.md.
+# Appendix A.2: chemical lines control the aphid vector only. Dimethoate removed 2026-10-04 (user decision:
+# WHO class II organophosphate, restricted in India by S.O. 4294(E); thiamethoxam covers the aphid vector).
 class_id: potato_leaf_viral
 reviewed: { en: true, kn: false, hi: false, ta: false }
 summary:
@@ -35,13 +34,6 @@ cultural:
       ta: "கீழே உள்ள தெளிப்புகள் வைரஸைப் பரப்பும் அசுவினிகளைக் கட்டுப்படுத்துகின்றன; எந்தத் தெளிப்பும் பாதிக்கப்பட்ட செடியைக் குணப்படுத்தாது."
 chemical_policy: list
 chemical:
-  - active: "Dimethoate"
-    formulation: "30% EC"
-    dose: "660 ml per ha in 500 to 1000 L water"
-    phi_days: null
-    cibrc: confirmed
-    source: CIB-I26
-    cibrc_source: CIB-I26
   - active: "Thiamethoxam"
     formulation: "25% WG"
     dose: "100 g per ha"

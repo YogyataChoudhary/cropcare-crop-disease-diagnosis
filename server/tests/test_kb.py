@@ -92,14 +92,14 @@ def test_translations_marked_unreviewed():
 @pytest.mark.parametrize(
     "active",
     ["Streptomycin sulphate + Tetracycline", "STREPTOCYCLINE", "Phorate", "Carbofuran 3% CG",
-     "Oxydemeton methyl", "Methyl demeton", "Ethyl mercury chloride", "Monocrotophos", "Dichlorvos"],
+     "Oxydemeton methyl", "Methyl demeton", "Ethyl mercury chloride", "Monocrotophos", "Dichlorvos", "Dimethoate 30% EC"],
 )
 def test_excluded_match_variants(active):
     assert excluded_match(active) is not None
 
 
 def test_excluded_match_allows_normal_actives():
-    for a in ("Mancozeb", "Chlorpyriphos", "Dimethoate", "Thiamethoxam", "Copper oxychloride"):
+    for a in ("Mancozeb", "Chlorpyriphos", "Thiamethoxam", "Copper oxychloride"):
         assert excluded_match(a) is None
     assert "streptomycin" in EXCLUDED_ACTIVES
 

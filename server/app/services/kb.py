@@ -28,6 +28,7 @@ EFFICACIES = (0, 0.3, 0.6)
 # ignoring spaces, hyphens and punctuation.
 EXCLUDED_ACTIVES = (
     "phosphamidon",
+    "dimethoate",          # project choice 2026-10-04: restricted in India (S.O. 4294(E)), WHO class II
     "phorate",
     "carbofuran",
     "monocrotophos",
