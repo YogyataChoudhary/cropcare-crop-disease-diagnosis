@@ -11,5 +11,4 @@ done
 echo "Check from the phone's browser: http://<address>:$PORT/health"
 export PYTORCH_ENABLE_MPS_FALLBACK=1
 APP=${APP:-app.main:app}
-[ -f server/app/main.py ] || APP=hello:app          # phase 0 placeholder until the API exists
 cd server && exec ../.venv/bin/python -m uvicorn "$APP" --host 0.0.0.0 --port "$PORT"
