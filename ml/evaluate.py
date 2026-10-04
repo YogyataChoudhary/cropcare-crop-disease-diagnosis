@@ -83,6 +83,14 @@ def main():
     rp = DATA / "reports"
     extra = {n: json.loads((rp / f"{n}.json").read_text())
              for n in ("plant_gate", "ood", "lesion", "thresholds", "severity_eval") if (rp / f"{n}.json").exists()}
+    pdr = rp / f"plantdoc_{rep['model_version']}.json"     # plantdoc_eval.py: once per final model (TDD 5.1)
+    if pdr.exists():
+        pd_ = json.loads(pdr.read_text())
+        R["E4"], R["E5"] = pd_["pooled"]["E4_top1"], pd_["pooled"]["E5_top3"]
+        rep["field_test"] = {"source": "plantdoc", **pd_["pooled"], "coverage": pd_["coverage"]["pooled"]}
+        for h, v in pd_["heads"].items():
+            if h in H:
+                H[h]["field_test"] = {"source": "plantdoc", **v, "coverage": pd_["coverage"].get(h)}
     if "plant_gate" in extra:
         R["E7"] = extra["plant_gate"]["auroc"]
     if "ood" in extra:                                     # ood.py: energy score (replaces kNN, decisions.md)
@@ -126,6 +134,9 @@ def main():
     if probes:
         rep["probes"] = probes
     st = rep["status"]
+    if "E4" in R:
+        st["E4"] = "pass" if R["E4"] >= TARGETS["E4"] else "fail"
+        st["E5"] = "pass" if R["E5"] >= TARGETS["E5"] else "fail"
     if "E7" in R:
         st["E7"] = "pass" if R["E7"] >= TARGETS["E7"] else "fail"
     if "E8" in R:
