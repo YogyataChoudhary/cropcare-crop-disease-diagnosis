@@ -36,7 +36,7 @@ export function WeatherCard({ weather, style }: WeatherCardProps) {
   return (
     <View style={[styles.card, style]}>
       <View style={styles.titleRow}>
-        <Text variant="sectionTitle" style={styles.flex} accessibilityRole="header">{t('weather.title')}</Text>
+        <Text variant="sectionTitle" style={styles.titleText} accessibilityRole="header">{t('weather.title')}</Text>
         <View style={[styles.chip, { backgroundColor: r.fill }]}>
           <Text variant="label" weight={600} color={r.ink} style={styles.chipText}>{t(`weather.risk.${weather.level}`)}</Text>
         </View>
@@ -82,6 +82,7 @@ const styles = StyleSheet.create({
   card: { backgroundColor: color.surface, borderRadius: radius.cardLg, padding: 22, gap: 12 },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap' },
   flex: { flex: 1 },
+  titleText: { flexGrow: 1, flexShrink: 1 },
   chip: { minHeight: 30, paddingHorizontal: 12, paddingVertical: 3, borderRadius: radius.pill, justifyContent: 'center' },
   chipText: { textTransform: 'none', letterSpacing: 0 },
   days: { flexDirection: 'row', gap: 10 },

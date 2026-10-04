@@ -21,7 +21,7 @@ def taxonomy(lang: str | None = None, ctx: AppContext = Depends(get_ctx), user=D
     lang = check_lang(lang) or (user["language"] if user is not None else "en")
     organs = {crop: {o: {"enabled": bool(v.get("enabled"))} for o, v in organs.items()}
               for crop, organs in ctx.taxonomy["organs"].items()}
-    classes = [{"id": c["id"], "crop": c["crop"], "organ": c["organ"], "kind": c["kind"],
+    classes = [{"id": c["id"], "crop": c["crop"], "organ": c["organ"], "kind": c["kind"], "weather_rule": c.get("weather_rule") or "none",
                 "healthy": bool(c["healthy"]), "severity": bool(c["severity"]), "evidence": c["evidence"], "name": ctx.name(c["id"], lang)}
                for c in ctx.taxonomy["classes"]]
     return {"organs": organs, "classes": classes}

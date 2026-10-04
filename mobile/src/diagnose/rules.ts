@@ -16,16 +16,14 @@ export const showLoss = hasMeasuredSeverity;
 
 /**
  * Weather card (FR-A55, FR-A56): shown when the server sent a weather risk. When it did not, the card says
- * "not available" only for classes that normally carry a weather rule. /taxonomy does not expose
- * `weather_rule`, so this uses the class kind: fungal and bacterial classes with measured severity all have
- * one (Data Model 4.2). Other ruled classes (maize diseases) simply show no card when weather is missing.
+ * "not available" only for classes that carry a weather rule (`weather_rule` from /taxonomy).
  */
 export function showWeather(r: DiagnosisResult, tax: Taxonomy | null): boolean {
   if (r.status !== 'ok' || isHealthy(r)) return false;
   if (r.weather) return true;
   if (r.seeded) return false;                                  // seeded rows never carry weather
   const cls = findClass(tax, r.top[0]?.class_id);
-  return !!cls && (cls.kind === 'fungal' || cls.kind === 'bacterial') && cls.severity;
+  return !!cls && cls.weather_rule !== 'none';
 }
 
 /** Back to the framing guide for the same crop and plant part (Retake). */

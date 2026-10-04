@@ -207,21 +207,8 @@ export interface DiagnosisUpload {
   lon?: number | null;
 }
 
-/** Builds the multipart body for POST /diagnoses (Data Model 9.2). Never sends state or district (FR-A22). */
-export function diagnosisForm(u: DiagnosisUpload): FormData {
-  const form = new FormData();
-  // React Native FormData file part: { uri, name, type }.
-  form.append('image', { uri: u.imageUri, name: 'photo.jpg', type: 'image/jpeg' } as unknown as Blob);
-  form.append('crop', u.crop);
-  form.append('organ', u.organ);
-  form.append('lang', u.lang);
-  if (u.plotId != null) form.append('plot_id', String(u.plotId));
-  if (u.lat != null && u.lon != null) {
-    form.append('lat', u.lat.toFixed(4));
-    form.append('lon', u.lon.toFixed(4));
-  }
-  return form;
-}
+// POST /diagnoses lives in src/diagnose/upload.ts (uploadDiagnosis): on SDK 57 Expo's fetch rejects React
+// Native's { uri, name, type } file part, so the photo is sent as JPEG bytes. Never send state or district (FR-A22).
 
 // ---------- endpoints (Data Model 9.1) ----------
 
@@ -265,9 +252,6 @@ export const api = {
     request<Plot>(`/plots/${id}`, { method: 'PATCH', json: patch, timeoutMs: 20_000 }),
   deletePlot: (id: number) => request<void>(`/plots/${id}`, { method: 'DELETE' }),
 
-  /** POST /diagnoses (multipart). Times out after 30 s with code 'timeout'. */
-  diagnose: (u: DiagnosisUpload, signal?: AbortSignal) =>
-    request<DiagnosisResult>('/diagnoses', { form: diagnosisForm(u), timeoutMs: UPLOAD_TIMEOUT_MS, signal }),
   diagnoses: (q: DiagnosisQuery = {}) =>
     request<Page<DiagnosisListItem>>('/diagnoses', { query: q as Query }),
   diagnosis: (id: string, lang?: Lang) =>

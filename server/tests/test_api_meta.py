@@ -16,7 +16,7 @@ def test_taxonomy(client, api):
     assert t["organs"]["potato"] == {"leaf": {"enabled": True}, "tuber": {"enabled": False}}
     assert len(t["classes"]) == 26
     c = next(c for c in t["classes"] if c["id"] == "tomato_leaf_late_blight")
-    assert c == {"id": "tomato_leaf_late_blight", "crop": "tomato", "organ": "leaf", "kind": "fungal", "healthy": False,
+    assert c == {"id": "tomato_leaf_late_blight", "crop": "tomato", "organ": "leaf", "kind": "fungal", "weather_rule": "late_blight", "healthy": False,
                  "severity": True, "evidence": "strong", "name": "Late blight"}
     assert client.get("/taxonomy?lang=kn").status_code == 200          # falls back to English names
     assert client.get("/taxonomy", headers=api.farmer(language="hi")).status_code == 200

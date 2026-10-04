@@ -77,6 +77,7 @@ export function ImageView({ photo, lesions, heatmap, initial = 'photo', style }:
                 style={[styles.segment, on ? styles.segmentOn : null]}
               >
                 <Text variant="label" weight={600} color={on ? color.ground : color.ink} align="center"
+                  numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}
                   style={styles.segmentText}>
                   {t(`image.${l.key}`)}
                 </Text>

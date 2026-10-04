@@ -496,7 +496,8 @@ export interface User { id: number; username: string; role: Role; display_name: 
 export interface LoginResponse { token: string; user: User; }
 
 export type ClassKind = 'fungal' | 'bacterial' | 'viral' | 'pest' | 'abiotic' | 'healthy';
-export interface TaxonomyClass { id: string; crop: Crop; organ: Organ; kind: ClassKind; healthy: boolean;
+export type WeatherRule = 'late_blight' | 'humid_wet' | 'none';
+export interface TaxonomyClass { id: string; crop: Crop; organ: Organ; kind: ClassKind; weather_rule: WeatherRule; healthy: boolean;
   severity: boolean; evidence: Evidence; name: string; }            // name localised to ?lang
 export interface Taxonomy { organs: Record<Crop, Partial<Record<Organ, { enabled: boolean }>>>;
   classes: TaxonomyClass[]; }
