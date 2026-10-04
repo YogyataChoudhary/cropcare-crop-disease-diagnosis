@@ -7,6 +7,7 @@ models/accepted_fallbacks.json. `--partial` reports without the exit rule (phase
 import argparse
 import json
 from datetime import datetime, timezone
+from pathlib import Path
 
 import numpy as np
 import yaml
@@ -64,6 +65,7 @@ def head_report(head, h, evidence):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--partial", action="store_true")
+    ap.add_argument("--out", default=str(MODELS / "eval_report.json"))
     args = ap.parse_args()
     classes = yaml.safe_load((ROOT / "server/data/classes.yaml").read_text())
     evidence = {c["id"]: c["evidence"] for c in classes["classes"]}
@@ -101,6 +103,21 @@ def main():
         R["E12"] = [b["E12_heldout"]["blurred_rejected"], b["E12_heldout"]["sharp_rejected"]]
         rep["quality"] = {"blur_min": b["blur_min"], "blurred_rejected": R["E12"][0], "sharp_rejected": R["E12"][1],
                           "motion15_rejected": b["E12_heldout"].get("motion15_rejected"), "rule": b["rule"]}
+    probes = {}
+    if (rp / "probe.json").exists():                       # probe.py (TDD 12.4 item 3)
+        pr = json.loads((rp / "probe.json").read_text())
+        probes.update(shortcut_border_acc=pr["shortcut_border_acc"], chance=pr["chance"])
+    if (rp / "ablations.json").exists():                   # ablations.py (TDD 12.4 items 1, 2, 4)
+        ab = json.loads((rp / "ablations.json").read_text())
+        probes.update(compositing_field_dev_top1=ab["compositing"]["field_dev_top1"],
+                      backbone_field_dev_top1={"vit_s": ab["backbone"]["field_dev_top1"]["vit_s"],
+                                               "vit_b": ab["backbone"]["field_dev_top1"]["vit_b"]},
+                      backbone_latency_ms={k: v["median_ms"] for k, v in ab["backbone"]["latency"].items()},
+                      unknown_detection_auroc={s: ab["unknown_detection"][s]["mean_pooled"] for s in ("val", "test")},
+                      decisions={"compositing": ab["compositing"]["decision"], "backbone": ab["backbone"]["decision"],
+                                 "unknown_detection_best_on_val": ab["unknown_detection"]["choice_on_val"]})
+    if probes:
+        rep["probes"] = probes
     st = rep["status"]
     if "E7" in R:
         st["E7"] = "pass" if R["E7"] >= TARGETS["E7"] else "fail"
@@ -123,7 +140,7 @@ def main():
             st[e] = "fail_accepted"
     rep["accepted_fallbacks"] = accepted
     rep["data"] = {"tuber_enabled": classes["organs"]["potato"]["tuber"]["enabled"]}
-    write_json(MODELS / "eval_report.json", rep)
+    write_json(Path(args.out), rep)
 
     print(f"{'target':6} {'status':14} result")
     for e in TARGETS:

@@ -33,7 +33,10 @@ train:
 	cd ml && ../$(PY) thresholds.py
 	cd ml && ../$(PY) version.py
 
+# probe.py first so eval_report.json includes its result (evaluate.py can exit 1 on the gate).
+# ablations.py is a one-off (phase 3b): `cd ml && ../.venv/bin/python ablations.py --stage embed && ../.venv/bin/python ablations.py`
 eval:
+	cd ml && ../$(PY) probe.py
 	cd ml && ../$(PY) evaluate.py
 
 test:

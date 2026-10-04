@@ -34,6 +34,34 @@ def knn_d(Q, bank, k=K, block=2048):
     return torch.cat(out).numpy()
 
 
+METHODS = ("knn", "msp", "energy")
+
+
+def fold_scores(removed, meta, classes, splits=("test",)):
+    """E8 protocol for one fold: per leaf head, rebuild head and bank without the removed classes, then score
+    each split's images. Returns {split: {"y": {head: unknown 0/1}, "knn"|"msp"|"energy": {head: score}}};
+    higher score = more unknown. MSP and energy use the rebuilt head at T = 1."""
+    out = {s: {k: {} for k in ("y",) + METHODS} for s in splits}
+    for head in LEAF:
+        rm = [classes[head].index(c) for c in removed if c in classes[head]]
+        tr = load_split("train", head, comp=meta["compositing"])
+        keep_tr = ~np.isin(tr["y"], rm)
+        real = np.array(["#comp" not in i for i in tr["ids"]])
+        bank = tr["X"][keep_tr & real]
+        _, W, b = fit(tr["X"][keep_tr], tr["y"][keep_tr], meta["heads"][head]["C"], len(classes[head]))
+        b[rm] = -1e4
+        for s in splits:
+            ev = load_split(s, head)
+            z = logits(ev["X"], W, b)
+            zz = np.delete(z, rm, axis=1)
+            o = out[s]
+            o["y"][head] = np.isin(ev["y"], rm).astype(int)
+            o["knn"][head] = knn_d(ev["X"], bank)
+            o["msp"][head] = -softmax(z).max(1)
+            o["energy"][head] = -np.log(np.exp(zz - zz.max(1, keepdims=True)).sum(1)) - zz.max(1)
+    return out
+
+
 def plant_prob(X):
     g = torch.load(ROOT / "models/plant_gate.pt")
     return torch.sigmoid(torch.from_numpy(X) @ g["W"].T + g["b"]).numpy()[:, 0]
@@ -56,27 +84,12 @@ def main():
             rep["heads"][head]["field_test_unknown_rate"] = round(float((knn_d(fd["X"], tr["X"]) > tau[head]).mean()), 4)
 
     for f, removed in enumerate(FOLDS, 1):
-        S = {"knn": [], "msp": [], "energy": []}
-        Y, per_head = [], {}
-        for head in LEAF:
-            rm = [classes[head].index(c) for c in removed if c in classes[head]]
-            tr, va, te = load_split("train", head, comp=meta["compositing"]), load_split("val", head), load_split("test", head)
-            keep_tr = ~np.isin(tr["y"], rm)
-            real = np.array(["#comp" not in i for i in tr["ids"]])
-            bank = tr["X"][keep_tr & real]
-            _, W, b = fit(tr["X"][keep_tr], tr["y"][keep_tr], meta["heads"][head]["C"], len(classes[head]))
-            b[rm] = -1e4
-            unk = np.isin(te["y"], rm).astype(int)
-            d = knn_d(te["X"], bank)
-            z = logits(te["X"], W, b)
-            msp = -softmax(z).max(1)
-            zz = np.delete(z, rm, axis=1)
-            energy = -np.log(np.exp(zz - zz.max(1, keepdims=True)).sum(1)) - zz.max(1)
-            per_head[head] = round(float(roc_auc_score(unk, d)), 4)
-            S["knn"].append(d); S["msp"].append(msp); S["energy"].append(energy); Y.append(unk)
-        Y = np.concatenate(Y)
+        sc = fold_scores(removed, meta, classes)["test"]
+        Y = np.concatenate([sc["y"][h] for h in LEAF])
+        per_head = {h: round(float(roc_auc_score(sc["y"][h], sc["knn"][h])), 4) for h in LEAF}
         rep["folds"].append({"removed": removed, "per_head_knn": per_head,
-                             **{k: round(float(roc_auc_score(Y, np.concatenate(v))), 4) for k, v in S.items()}})
+                             **{k: round(float(roc_auc_score(Y, np.concatenate([sc[k][h] for h in LEAF]))), 4)
+                                for k in METHODS}})
         print(rep["folds"][-1])
     rep["unknown_auroc_folds"] = [x["knn"] for x in rep["folds"]]
     rep["unknown_auroc_mean"] = round(float(np.mean(rep["unknown_auroc_folds"])), 4)

@@ -13,14 +13,15 @@ MODELS = ROOT / "models"
 C_GRID = [0.1, 0.3, 1, 3, 10]
 
 
-def load_split(split, head, comp=False):
-    p = EMB / f"{split}_{head}.npz"
+def load_split(split, head, comp=False, emb_dir=None):
+    emb_dir = emb_dir or EMB
+    p = emb_dir / f"{split}_{head}.npz"
     if not p.exists():
         return None
     z = np.load(p)
     X, y, ids, src = z["f"].astype(np.float32), z["y"].astype(int), z["ids"], z["source"]
-    if comp and (EMB / f"{split}_{head}_comp.npz").exists():
-        c = np.load(EMB / f"{split}_{head}_comp.npz")
+    if comp and (emb_dir / f"{split}_{head}_comp.npz").exists():
+        c = np.load(emb_dir / f"{split}_{head}_comp.npz")
         X = np.concatenate([X, c["f"].astype(np.float32)])
         y = np.concatenate([y, c["y"].astype(int)])
         ids = np.concatenate([ids, c["ids"]])
