@@ -95,3 +95,8 @@ def test_committed_yield_baselines():
     nat = {r["crop"]: int(r["yield_kg_ha"]) for r in rows if r["level"] == "national"}
     assert nat == {"tomato": 25100, "potato": 25500, "maize": 3280}
     assert all(r["level"] in ("district", "state", "national") for r in rows)
+
+
+def test_nearest_rejects_far_points(regions):
+    assert regions.nearest(37.42, -122.08) is None          # Mountain View (emulator default fix)
+    assert regions.nearest(12.0, 77.59, max_km=1.0) is None

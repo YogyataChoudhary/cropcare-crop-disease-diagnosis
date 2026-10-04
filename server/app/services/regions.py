@@ -71,8 +71,9 @@ class Regions:
         r = self._by_name.get((norm_name(state), norm_name(district)))
         return dict(r) if r else None
 
-    def nearest(self, lat, lon) -> dict | None:
-        """Region with the nearest centroid (haversine), or None for invalid input / no regions."""
+    def nearest(self, lat, lon, max_km: float = 250.0) -> dict | None:
+        """Region with the nearest centroid (haversine), or None for invalid input / no regions / nothing
+        within max_km (a fix outside India must not map to a far-away district)."""
         try:
             lat, lon = float(lat), float(lon)
         except (TypeError, ValueError):
@@ -81,7 +82,7 @@ class Regions:
                 and -90 <= lat <= 90 and -180 <= lon <= 180) or not self._rows:
             return None
         best = min(self._rows, key=lambda r: haversine_km(lat, lon, r["lat"], r["lon"]))
-        return dict(best)
+        return dict(best) if haversine_km(lat, lon, best["lat"], best["lon"]) <= max_km else None
 
     def states(self) -> list[str]:
         return sorted({lst[0]["state"] for lst in self._by_state.values()}, key=norm_name)

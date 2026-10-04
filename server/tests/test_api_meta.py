@@ -16,7 +16,7 @@ def test_taxonomy(client, api):
     assert t["organs"]["potato"] == {"leaf": {"enabled": True}, "tuber": {"enabled": False}}
     assert len(t["classes"]) == 26
     c = next(c for c in t["classes"] if c["id"] == "tomato_leaf_late_blight")
-    assert c == {"id": "tomato_leaf_late_blight", "crop": "tomato", "organ": "leaf", "healthy": False,
+    assert c == {"id": "tomato_leaf_late_blight", "crop": "tomato", "organ": "leaf", "kind": "fungal", "healthy": False,
                  "severity": True, "evidence": "strong", "name": "Late blight"}
     assert client.get("/taxonomy?lang=kn").status_code == 200          # falls back to English names
     assert client.get("/taxonomy", headers=api.farmer(language="hi")).status_code == 200
@@ -123,3 +123,8 @@ def test_access_log_strips_query_strings(client, api, settings):
         h.flush()
     text = (settings.logs_dir / "server.log").read_text()
     assert "GET /files/x.jpg 401" in text and "SECRETTOKEN" not in text
+
+
+def test_taxonomy_exposes_kind(client):
+    cls = client.get("/taxonomy").json()["classes"]
+    assert {c["id"]: c["kind"] for c in cls}["maize_leaf_fall_armyworm"] == "pest"

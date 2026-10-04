@@ -12,7 +12,8 @@ export interface User { id: number; username: string; role: Role; display_name: 
   language: Lang; region: Region | null; }
 export interface LoginResponse { token: string; user: User; }
 
-export interface TaxonomyClass { id: string; crop: Crop; organ: Organ; healthy: boolean;
+export type ClassKind = 'fungal' | 'bacterial' | 'viral' | 'pest' | 'abiotic' | 'healthy';
+export interface TaxonomyClass { id: string; crop: Crop; organ: Organ; kind: ClassKind; healthy: boolean;
   severity: boolean; evidence: Evidence; name: string; }            // name localised to ?lang
 export interface Taxonomy { organs: Record<Crop, Partial<Record<Organ, { enabled: boolean }>>>;
   classes: TaxonomyClass[]; }
