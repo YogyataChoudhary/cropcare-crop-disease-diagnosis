@@ -77,6 +77,7 @@ def coverage():
     pipe = Pipeline.load(ROOT / "models", ROOT / "server/data/classes.yaml")
     pipe.warmup()
     res = {h: Counter() for h in LEAF}
+    reasons = {h: Counter() for h in LEAF}
     ok_hits = {h: [] for h in LEAF}
     for i, r in enumerate(sorted(rows, key=lambda r: r["path"])):
         crop = r["head"].split("_")[0]
@@ -87,6 +88,8 @@ def coverage():
             print(f"error {r['path']}: {e}", flush=True)
             st, out = "error", None
         res[r["head"]][st] += 1
+        if out is not None and out.reason:
+            reasons[r["head"]][out.reason] += 1
         if st == "ok":
             ok_hits[r["head"]].append(out.top[0]["class_id"] == r["class_id"])
         if (i + 1) % 100 == 0:
@@ -95,6 +98,7 @@ def coverage():
     for h in LEAF:
         n = sum(res[h].values())
         rep[h] = {"n": n, "status": {s: round(res[h][s] / max(n, 1), 4) for s in STATUSES},
+                  "reasons": {k: round(v / max(n, 1), 4) for k, v in sorted(reasons[h].items())},
                   "ok_share": round(res[h]["ok"] / max(n, 1), 4),
                   "accuracy_among_ok": round(float(np.mean(ok_hits[h])), 4) if ok_hits[h] else None}
     tot = sum(sum(c.values()) for c in res.values())
