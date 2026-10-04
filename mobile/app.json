@@ -33,7 +33,21 @@
       ],
       "expo-localization",
       "expo-secure-store",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "CropCare uses your location to find your district and the local weather."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "CropCare uses the camera to photograph a leaf for diagnosis.",
+          "photosPermission": "CropCare opens your photos so you can choose a leaf photo for diagnosis.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

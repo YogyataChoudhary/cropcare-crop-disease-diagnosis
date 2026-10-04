@@ -45,6 +45,7 @@ test:
 	$(PY) -m pytest server/tests ml/tests
 	cd mobile && npx tsc --noEmit
 	cd web && npx tsc --noEmit
+	node scripts/i18n_parity.mjs
 
 serve:
 	scripts/serve.sh

@@ -1,17 +1,15 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
-import { color, headingFamily } from '@shared/tokens';
+// Entry redirect (TDD 10.1): server set? language chosen? signed in? -> Diagnose, or the first missing step.
+import { Redirect } from 'expo-router';
+import { useAuth } from '@/src/auth';
+import { useI18n } from '@/src/i18n';
+import { useServer } from '@/src/server';
 
 export default function Index() {
-  return (
-    <View style={styles.root}>
-      <Text style={styles.wordmark}>CropCare</Text>
-      <StatusBar style="dark" />
-    </View>
-  );
+  const { url } = useServer();
+  const { chosen } = useI18n();
+  const { status } = useAuth();
+  if (!url) return <Redirect href="/server" />;
+  if (!chosen) return <Redirect href="/language" />;
+  if (status !== 'signedIn') return <Redirect href="/login" />;
+  return <Redirect href="/diagnose" />;
 }
-
-const styles = StyleSheet.create({
-  root: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: color.ground },
-  wordmark: { fontFamily: headingFamily('en', 700), fontSize: 44, color: color.accent },
-});
