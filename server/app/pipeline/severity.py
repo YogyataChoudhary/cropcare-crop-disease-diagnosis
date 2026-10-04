@@ -47,7 +47,10 @@ class Foreground:
     @property
     def session(self):
         if self._session is None:
+            import onnxruntime
             from rembg import new_session
+            # onnxruntime's telemetry thread aborts the process at exit (recursive_mutex crash) and uploads usage data
+            onnxruntime.disable_telemetry_events()
             try:
                 self._session = new_session(self.model_name)
             except Exception:
