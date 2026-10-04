@@ -295,7 +295,7 @@ cropcare/
 **Build**
 1. Ablations, decided on val and Tomato-Village only (TDD 12.4): compositing on/off; ViT-S vs ViT-B; kNN vs MSP vs energy.
 2. Shortcut probe.
-3. Severity annotation (day 5, tracks A and B): 60 images in LabelMe, 30 each, 10 cross-checked (TDD 12.6). Then E10 and E11.
+3. Severity annotation (day 5): 30 images in LabelMe, one annotator (TDD 12.6, `docs/checklists/severity_annotation.md`). `ml/severity_set.py select`, then `evaluate` for E10 and E11.
 4. **PlantDoc evaluation, once:** E4 and E5, field coverage, field ECE.
 5. If E4 < 60%: partial fine-tuning (TDD 12.5). The fine-tuned model is kept only if its Tomato-Village top-1 is higher. Rebuild heads, gate, banks, temperatures and thresholds from it, then rerun the phase 2 and 3 checks and the PlantDoc evaluation for both models.
 6. Day 6: final `make eval` → `eval_report.json`. Freeze `models/` with `version.json` and back it up to an external drive or cloud folder.

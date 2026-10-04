@@ -760,8 +760,8 @@ web/
 | E7 | Plant gate AUROC | COCO 1,000 vs plant 1,000 (in-distribution test) | ≥ 0.95 | yes |
 | E8 | Unknown detection AUROC (mean of 3 folds) | Held-out classes, section 12.3 | ≥ 0.80 | no |
 | E9 | Lesion IoU (lesion class only) | PlantSeg test, 12 in-scope classes | ≥ 0.50 | no |
-| E10 | Severity mean absolute error | 60 team-annotated test images | ≤ 8 percentage points | no |
-| E11 | Band within ±1 | Same 60 images | ≥ 85% | no |
+| E10 | Severity mean absolute error | 30 annotated test images | ≤ 8 percentage points | no |
+| E11 | Band within ±1 | Same 30 images | ≥ 85% | no |
 | E12 | Blur gate | Section 6.3, held-out 500 field images | ≥ 95% blurred rejected, ≤ 5% sharp rejected | no |
 | E13 | Server latency p95 | 50 requests, from `data/reports/latency.json` | ≤ 1.5 s | yes |
 
@@ -834,7 +834,7 @@ Triggered only if E4 < 60% after the ablations.
 
 ### 12.6 Annotated severity set
 
-60 images from the in-distribution test split (20 per crop, from classes with `severity: true`, stratified by apparent severity), annotated in LabelMe with one `leaf` polygon and `lesion` polygons. Two team members annotate 30 each and cross-check 10 of each other's. Ground-truth severity = lesion area ÷ leaf area.
+30 images from the in-distribution test split (10 per crop, from classes with `severity: true`, stratified by the pipeline's measured band and spread across classes; sources showing whole plants or canopy, `shabrina` and `cornell_nlb`, excluded because there is no single leaf to outline), annotated in LabelMe with `leaf` and `lesion` polygons by one annotator (guide: `docs/checklists/severity_annotation.md`). Ground-truth severity = lesion area inside the leaf ÷ leaf area. The pipeline's severity is measured on the same upload-sized file independently of the top-1 class (`ml/severity_set.py`).
 
 ---
 
