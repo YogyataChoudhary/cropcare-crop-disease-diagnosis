@@ -83,10 +83,10 @@ def test_confirmed_lines_cite_a_dated_cibrc_list():
     assert n > 0
 
 
-def test_translations_marked_unreviewed():
+def test_translations_native_reviewed():
+    # kn/hi/ta native review done 2026-10-04 (decisions.md)
     for e in _raw_entries().values():
-        assert e["reviewed"]["en"] is True
-        assert all(e["reviewed"][lang] is False for lang in ("kn", "hi", "ta"))
+        assert all(e["reviewed"][lang] is True for lang in ("en", "kn", "hi", "ta"))
 
 
 @pytest.mark.parametrize(
@@ -198,7 +198,7 @@ def test_advice_shape_and_lang(kb):
     a = kb.advice("tomato_leaf_early_blight", "hi")
     assert set(a) == {"class_id", "summary", "cultural", "chemical_policy", "chemical",
                       "machine_translated", "storage_loss_text"}
-    assert a["machine_translated"] is True
+    assert a["machine_translated"] is False                                    # hi reviewed
     assert "फफूंद" in a["summary"]
     line = a["chemical"][0]
     assert line["active"] == "Mancozeb" and line["phi_days"] == 10 and line["cibrc"] == "confirmed"
@@ -250,3 +250,10 @@ def test_loss_values(kb):
 def test_unknown_class_raises_keyerror(kb):
     with pytest.raises(KeyError):
         kb.advice("tomato_leaf_nonexistent", "en")
+
+
+def test_unreviewed_language_is_marked_machine_translated(data_copy, classes):
+    _edit(data_copy / "kb" / "tomato_leaf_early_blight.yaml", lambda d: d["reviewed"].update(kn=False))
+    k = KB.load(data_copy, classes)
+    assert k.advice("tomato_leaf_early_blight", "kn")["machine_translated"] is True
+    assert k.advice("tomato_leaf_early_blight", "hi")["machine_translated"] is False
