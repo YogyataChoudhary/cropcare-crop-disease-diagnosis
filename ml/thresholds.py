@@ -6,7 +6,9 @@ Gaussian-blurred copy (sigma 3). blur_min = smallest value rejecting >= 95% of b
 Confidence: on val images that pass the plant gate and the energy gate (ood.py), >= 90% must be `ok` (top-1 >= confidence_min),
 for every head; start 0.60, step -0.05, floor 0.45.
 Options --model-dir / --emb-dir / --report-dir (defaults models/, data/emb, data/reports); lesion_min is always read
-from data/reports/lesion.json (the lesion head is shared, TDD 12.5).
+from data/reports/lesion.json (the lesion head is shared, TDD 12.5). fg_min (no_subject gate, TDD 6.3) is read from
+data/reports/fg_gate.json (ml/fg_gate.py, which runs after this script and needs blur_min, so `make train` runs
+thresholds.py again after it); 0.10 if that report does not exist yet.
 """
 import argparse
 import json
@@ -21,6 +23,7 @@ from common import CFG, DATA, MODELS, REPORTS, add_dir_args, read_manifest
 from heads_lib import load_heads, load_split, logits, softmax
 from ood import energy
 
+FG_MIN_DEFAULT = 0.10                     # TDD 6.3 initial value, used until fg_gate.py has run
 BLUR_SOURCES = {"tanzania", "ccmt", "tom2024", "shabrina"}
 
 
@@ -93,10 +96,12 @@ def main():
     rng = np.random.default_rng(CFG["seed"])
     ood = json.loads((a.model_dir / "ood.json").read_text())
     lesion = json.loads((REPORTS / "lesion.json").read_text())
+    fg_path = REPORTS / "fg_gate.json"
+    fg_min = json.loads(fg_path.read_text())["fg_min"] if fg_path.exists() else FG_MIN_DEFAULT
     blur = calibrate_blur(rng)
     conf = check_confidence(ood["ood_threshold"], a.model_dir, a.emb_dir)
     th = {"blur_min": blur["blur_min"], "confidence_min": conf["confidence_min"], "plant_min": 0.5,
-          "lesion_min": lesion["lesion_min"], "ood_method": ood["ood_method"],
+          "lesion_min": lesion["lesion_min"], "fg_min": fg_min, "ood_method": ood["ood_method"],
           "ood_threshold": {h: round(v, 6) for h, v in ood["ood_threshold"].items()}}
     (a.model_dir / "thresholds.json").write_text(json.dumps(th, indent=1))
     a.report_dir.mkdir(parents=True, exist_ok=True)

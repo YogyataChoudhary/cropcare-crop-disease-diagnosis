@@ -171,7 +171,7 @@ class _Fg:
         return m
 
 
-def _stub_pipeline(monkeypatch, *, logits_, plant_b=5.0, fg=0.6, blur_min=0.0, thr=-3.0, T=2.0):
+def _stub_pipeline(monkeypatch, *, logits_, plant_b=5.0, fg=0.6, blur_min=0.0, thr=-3.0, T=2.0, fg_min=None):
     import app.pipeline.model as M
     D = 4
     monkeypatch.setattr(M, "features", lambda backbone, x: torch.tensor([[1.0, 0, 0, 0]]))
@@ -182,7 +182,8 @@ def _stub_pipeline(monkeypatch, *, logits_, plant_b=5.0, fg=0.6, blur_min=0.0, t
                "tomato_leaf_c": {"healthy": False, "severity": False}}
     return Pipeline(model_version="test", backbone=None, device="cpu", classes=classes, enabled_heads=["tomato_leaf"],
                     thresholds={"blur_min": blur_min, "confidence_min": 0.6, "plant_min": 0.5, "lesion_min": 0.55,
-                                "ood_method": "energy", "ood_threshold": {"tomato_leaf": thr}},
+                                "ood_method": "energy", "ood_threshold": {"tomato_leaf": thr},
+                                **({} if fg_min is None else {"fg_min": fg_min})},
                     skip_cam_for_uncertain=False,
                     heads={"tomato_leaf": {"W": W, "b": torch.tensor(logits_), "T": T, "classes": list(classes)}},
                     plant_W=torch.zeros(1, D), plant_b=torch.tensor([plant_b]),
@@ -214,6 +215,17 @@ def test_run_status_order(monkeypatch, kw, status, reason, scored):
         assert r.cam_overlay is not None
     if status == "ok":
         assert r.top[0]["class_id"] == "tomato_leaf_a" and r.severity_pct == 0 and r.severity_band == "healthy"
+
+
+@pytest.mark.parametrize("fg_min,fg,rejected", [
+    (None, 0.0967, True), (None, 0.10, False),          # no fg_min in thresholds.json -> FG_MIN 0.10
+    (0.05, 0.0467, True), (0.05, 0.05, False),          # foreground == fg_min passes (300 rows: 14 vs 15)
+    (0.01, 0.0067, True), (0.01, 0.01, False),
+])
+def test_fg_min_boundary(monkeypatch, fg_min, fg, rejected):
+    r = _stub_pipeline(monkeypatch, logits_=[10.0, 0, 0], fg=fg, fg_min=fg_min).run(_noise_jpeg(), "tomato", "leaf")
+    assert ((r.status, r.reason) == ("bad_quality", "no_subject")) == rejected
+    assert r.foreground_frac == pytest.approx(fg, abs=1e-3)
 
 
 def test_overlays_have_working_size():

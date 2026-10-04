@@ -31,7 +31,7 @@ def tiny(monkeypatch):
     return _tiny("x", num_classes=0, dynamic_img_size=True)
 
 
-def _artefacts(d, dim, finetuned_flag=False):
+def _artefacts(d, dim, finetuned_flag=False, **th_extra):
     tax = yaml.safe_load(CLASSES.read_text())
     heads = {}
     for crop, organs in tax["organs"].items():
@@ -46,7 +46,7 @@ def _artefacts(d, dim, finetuned_flag=False):
     torch.save({"W": torch.zeros(dim, 1), "b": torch.zeros(1)}, d / "lesion_head.pt")
     (d / "thresholds.json").write_text(json.dumps({
         "blur_min": 0.0, "confidence_min": 0.6, "plant_min": 0.5, "lesion_min": 0.55, "ood_method": "energy",
-        "ood_threshold": {h: 1e9 for h in heads}}))
+        "ood_threshold": {h: 1e9 for h in heads}, **th_extra}))
     (d / "version.json").write_text(json.dumps({"model_version": "test", "backbone": "tiny",
                                                 "finetuned": finetuned_flag}))
 
@@ -116,3 +116,23 @@ def test_lesion_path_uses_original_backbone(tmp_path, tiny, monkeypatch, with_ft
     assert seen["features"] == [p.backbone] and seen["cam"] == [p.backbone]
     assert seen["lesion"] == [p.lesion_backbone]
     assert (seen["lesion"][0] is p.backbone) == (not with_ft)
+
+
+# ---------- fg_min (no_subject gate, TDD 6.3) in thresholds.json ----------
+
+def test_fg_min_defaults_when_missing(tmp_path, tiny):
+    _artefacts(tmp_path, tiny.num_features)                       # artefacts written before fg_gate.py
+    assert Pipeline.load(tmp_path, CLASSES, device="cpu").thresholds["fg_min"] == M.FG_MIN == 0.10
+
+
+def test_fg_min_read_from_thresholds(tmp_path, tiny):
+    _artefacts(tmp_path, tiny.num_features, fg_min=0.03)
+    assert Pipeline.load(tmp_path, CLASSES, device="cpu").thresholds["fg_min"] == 0.03
+
+
+@pytest.mark.parametrize("bad", [1.0, -0.01, "0.05", None, True])
+def test_fg_min_invalid(tmp_path, tiny, bad):
+    _artefacts(tmp_path, tiny.num_features, fg_min=bad)
+    with pytest.raises(ArtefactError) as e:
+        Pipeline.load(tmp_path, CLASSES, device="cpu")
+    assert len(e.value.problems) == 1 and "fg_min" in e.value.problems[0]

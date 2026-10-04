@@ -5,7 +5,7 @@
   "status": "ok",
   "reason": null,
   "top1": "tomato_leaf_late_blight",
-  "severity_pct": 5,
+  "severity_pct": 1,
   "severity_note": null,
   "source_path": "plantvillage/repo/raw/color/Tomato___Late_blight/0c3153b2-0e64-41b6-902a-66eafbf7cae6___GHLB Leaf 4.1 Day 1.JPG",
   "edit": null
@@ -27,7 +27,7 @@
   "status": "ok",
   "reason": null,
   "top1": "potato_leaf_late_blight",
-  "severity_pct": 34,
+  "severity_pct": 15,
   "severity_note": null,
   "source_path": "plantvillage/repo/raw/color/Potato___Late_blight/0e7f0484-16eb-4183-b702-0a5b4f94d015___RS_LB 4000.JPG",
   "edit": null
@@ -38,7 +38,7 @@
   "status": "ok",
   "reason": null,
   "top1": "maize_leaf_common_rust",
-  "severity_pct": 66,
+  "severity_pct": 47,
   "severity_note": null,
   "source_path": "plantvillage/repo/raw/color/Corn_(maize)___Common_rust_/RS_Rust 1571.JPG",
   "edit": null

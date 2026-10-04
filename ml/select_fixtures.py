@@ -2,7 +2,8 @@
 
 For each fixture the first candidate (sorted by path) that gives the expected result is copied to
 server/tests/fixtures/<name>.jpg (long side 1,280, JPEG 85, as the app uploads). Candidates come from the
-in-distribution test split, Taiwan powdery mildew, the unused COCO images and Cornell boom images.
+in-distribution test split, Taiwan powdery mildew, the unused COCO images and Cornell boom images (no_subject:
+if no background image is rejected at fg_min, a synthetic plain noise frame).
 Writes server/tests/fixtures/expected.json. Also renders data/reports/sheets/overlays_review.jpg with 20
 Grad-CAM / lesion overlays for the visual check (06 phase 3).
 """
@@ -32,6 +33,18 @@ def upload_bytes(path, edit=None):
     buf = io.BytesIO()
     im.save(buf, "JPEG", quality=85)
     return buf.getvalue()
+
+
+def synthetic_no_subject():
+    """Plain textured frames without a subject (fallback no_subject fixture when no Cornell background image is
+    rejected at fg_min): seeded mid-gray noise, lightly smoothed so the blur gate passes, 1,280 x 960, JPEG 85."""
+    rng = np.random.default_rng(CFG["seed"])
+    for sigma, grey in [(1.0, 128), (1.5, 110), (0.8, 150), (2.0, 128)]:
+        a = np.clip(grey + rng.normal(0, 40, (960, 1280, 3)), 0, 255).astype(np.uint8)
+        im = Image.fromarray(a).filter(ImageFilter.GaussianBlur(sigma))
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=85)
+        yield {"path": f"synthetic:noise_sigma{sigma}_grey{grey}"}, buf.getvalue()
 
 
 def main():
@@ -74,10 +87,14 @@ def main():
     ]
     FIX.mkdir(parents=True, exist_ok=True)
     expected, overlays = {}, []
+    specs.append(("no_subject", "maize", "leaf", "synthetic", None, specs[-1][-1]))   # used only if no background matched
     for name, crop, organ, cs, edit, ok in specs:
+        if name in expected:
+            continue
         found = None
-        for r in cs:
-            data = upload_bytes(DATA / "raw" / r["path"], edit)
+        pairs = (synthetic_no_subject() if cs == "synthetic"
+                 else ((r, upload_bytes(DATA / "raw" / r["path"], edit)) for r in cs))
+        for r, data in pairs:
             res = pipe.run(data, crop, organ)
             if res.cam_overlay is not None and len(overlays) < 20 and res.status == "ok":
                 overlays.append((res.cam_overlay, res.lesion_overlay))
@@ -85,7 +102,7 @@ def main():
                 found = (r, data, res)
                 break
         if not found:
-            print(f"{name}: NO candidate matched ({len(cs)} tried)")
+            print(f"{name}: NO candidate matched ({'synthetic frames' if cs == 'synthetic' else len(cs)} tried)")
             continue
         r, data, res = found
         (FIX / f"{name}.jpg").write_bytes(data)

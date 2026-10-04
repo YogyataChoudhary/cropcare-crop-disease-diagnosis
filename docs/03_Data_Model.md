@@ -421,7 +421,7 @@ Every source folder must be listed. Unlisted folders stop `manifest.py`.
 | `models/plant_gate.pt` | torch.save dict | `W` (1 × 2D), `b` (1) |
 | `models/lesion_head.pt` | torch.save dict | `W` (D × 1), `b` (1); always trained on frozen backbone tokens |
 | `models/backbone_finetuned.pt` | torch.save state_dict | only if the fine-tuning fallback was taken |
-| `models/thresholds.json` | JSON | `{"blur_min": float, "confidence_min": float, "plant_min": 0.5, "lesion_min": float, "ood_method": "energy", "ood_threshold": {"tomato_leaf": float, "potato_leaf": float, "maize_leaf": float, "potato_tuber": float}}` |
+| `models/thresholds.json` | JSON | `{"blur_min": float, "confidence_min": float, "plant_min": 0.5, "lesion_min": float, "fg_min": float, "ood_method": "energy", "ood_threshold": {"tomato_leaf": float, "potato_leaf": float, "maize_leaf": float, "potato_tuber": float}}` |
 | `models/accepted_fallbacks.json` | JSON | `{"E4": {"measured": 0.54, "action": "fine-tune done; frozen model kept", "date": "2026-10-03"}}`; empty object when none |
 | `models/eval_report.json` | JSON | section 8 |
 | `data/reports/latency.json` | JSON | `{"n": 50, "p50_s": float, "p95_s": float, "measured": "ISO time"}` |

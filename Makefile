@@ -31,6 +31,8 @@ train:
 	cd ml && ../$(PY) ood.py
 	cd ml && ../$(PY) lesion.py
 	cd ml && ../$(PY) thresholds.py
+	cd ml && ../$(PY) fg_gate.py
+	cd ml && ../$(PY) thresholds.py
 	cd ml && ../$(PY) version.py
 
 # probe.py first so eval_report.json includes its result (evaluate.py can exit 1 on the gate).

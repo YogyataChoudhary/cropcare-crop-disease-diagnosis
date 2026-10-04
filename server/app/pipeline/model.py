@@ -24,7 +24,7 @@ MODEL_LOCK = threading.RLock()
 DEFAULT_BACKBONE = "vit_base_patch14_reg4_dinov2.lvd142m"
 IMG_SIZE = 224
 LESION_SIZE = 448
-FG_MIN = 0.10
+FG_MIN = 0.10                                   # default no_subject gate if thresholds.json has no fg_min (TDD 6.3)
 FINETUNED = "backbone_finetuned.pt"            # only if the fine-tuning fallback was taken (TDD 12.5)
 THRESHOLD_KEYS = ("blur_min", "confidence_min", "plant_min", "lesion_min", "ood_method", "ood_threshold")
 OOD_METHODS = ("energy",)
@@ -156,6 +156,9 @@ class Pipeline:
             elif th["ood_method"] not in OOD_METHODS:
                 problems.append(f"{model_dir / 'thresholds.json'}: invalid (ood_method {th['ood_method']!r}, "
                                 f"expected one of {OOD_METHODS})")
+            fg_min = th.setdefault("fg_min", FG_MIN)               # optional: older artefacts predate fg_gate.py
+            if isinstance(fg_min, bool) or not isinstance(fg_min, (int, float)) or not 0.0 <= fg_min < 1.0:
+                problems.append(f"{model_dir / 'thresholds.json'}: invalid (fg_min {fg_min!r}, expected 0 <= fg_min < 1)")
         if problems:
             raise ArtefactError(problems)
 
@@ -222,7 +225,7 @@ class Pipeline:
             return
         fg = self.foreground.mask(im)
         r.foreground_frac = float(fg.mean())
-        if r.foreground_frac < FG_MIN:
+        if r.foreground_frac < th.get("fg_min", FG_MIN):
             r.status, r.reason = "bad_quality", "no_subject"
             return
 

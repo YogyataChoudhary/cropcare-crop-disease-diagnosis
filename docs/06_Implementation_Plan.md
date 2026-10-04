@@ -258,7 +258,7 @@ cropcare/
    - run the 3-fold held-out-class protocol (E8);
    - compute MSP and energy baselines;
    - measure the wrong-organ flag rate.
-3. `lesion.py`: extract 448 patch tokens for PlantSeg train (128 per image); train the lesion head; choose `lesion_min` on PlantSeg val; evaluate E9 on the 12 in-scope test classes.
+3. `lesion.py`: extract 448 patch tokens for PlantSeg train (128 per image); train the lesion head; choose `lesion_min` on PlantSeg val (by lesion-area error since phase 3b); evaluate E9 on the 12 in-scope test classes.
 4. Blur threshold calibration and E12 (TDD 6.3).
 5. Confidence threshold check (TDD 6.7).
 6. `server/app/pipeline/`:

@@ -3,7 +3,8 @@
 Stages (all by default):
   extract  448 patch tokens: train -> 128 sampled patches per image; val and in-scope test -> all 1,024
   train    linear 768 -> 1, BCE with soft targets, AdamW lr 1e-3, 5 epochs, batch 4,096
-  eval     choose lesion_min on val (0.30..0.70 step 0.05, max lesion IoU); E9 on the 12 in-scope test classes
+  eval     choose lesion_min on val (0.30..0.95 step 0.05, min mean absolute lesion-area error in pp; ties ->
+           higher t; IoU per threshold kept for reference); E9 on the 12 in-scope test classes
 Usage: python ml/lesion.py [--stage extract|train|eval] [--pos-weight 3]
 Writes models/lesion_head.pt, data/reports/lesion.json; lesion_min goes to thresholds.json via thresholds.py.
 """
@@ -131,11 +132,16 @@ def train(pos_weight=None):
     torch.save({"W": head.weight.detach().T.contiguous(), "b": head.bias.detach()}, ROOT / "models/lesion_head.pt")
 
 
-def prob_maps(split):
+def prob_maps(split, chunk=64):
     h = torch.load(ROOT / "models/lesion_head.pt")
-    X = torch.from_numpy(np.load(OUT / f"{split}_X.npy")).float()          # (N, 1024, D)
-    p = torch.sigmoid(X @ h["W"] + h["b"]).reshape(-1, 1, GRID, GRID)
-    return torch.nn.functional.interpolate(p, size=(SIZE, SIZE), mode="bilinear", align_corners=False)[:, 0].numpy()
+    X = np.load(OUT / f"{split}_X.npy", mmap_mode="r")                     # (N, 1024, D) float16
+    out = []
+    for s in range(0, len(X), chunk):
+        x = torch.from_numpy(np.asarray(X[s:s + chunk])).float()
+        p = torch.sigmoid(x @ h["W"] + h["b"]).reshape(-1, 1, GRID, GRID)
+        out.append(torch.nn.functional.interpolate(p, size=(SIZE, SIZE), mode="bilinear",
+                                                   align_corners=False)[:, 0].numpy())
+    return np.concatenate(out)
 
 
 def iou_at(P, M, V, t):
@@ -152,22 +158,59 @@ def unpack(split, key):
     return np.unpackbits(a, axis=1)[:, :SIZE * SIZE].reshape(-1, SIZE, SIZE).astype(bool)
 
 
+def area_stats(P, M, V, grid):
+    """Per threshold: cumulative lesion IoU and per-image lesion-area fractions of the valid (un-padded) region.
+    Returns ({t: iou}, {t: pred_frac array}, gt_frac array); fractions in percent."""
+    inter, union = {t: 0 for t in grid}, {t: 0 for t in grid}
+    pred, gt = {t: [] for t in grid}, []
+    for p, m, v in zip(P, M, V):
+        pv, gv = p[v], m[v]
+        n = max(int(v.sum()), 1)
+        gt.append(100.0 * gv.sum() / n)
+        for t in grid:
+            pr = pv > t
+            inter[t] += int((pr & gv).sum()); union[t] += int((pr | gv).sum())
+            pred[t].append(100.0 * pr.sum() / n)
+    return ({t: inter[t] / max(union[t], 1) for t in grid}, {t: np.array(v) for t, v in pred.items()}, np.array(gt))
+
+
 def evaluate():
+    """lesion_min = the threshold with the smallest mean absolute lesion-AREA error (percentage points of the valid
+    region) on PlantSeg val, ties -> higher t (amended rule; the IoU-optimal t over-covered leaves, E10)."""
     Pv, Mv, Vv = prob_maps("val"), unpack("val", "mask"), unpack("val", "valid")
-    grid = [round(0.30 + 0.05 * k, 2) for k in range(9)]
-    ious = {t: float(iou_at(Pv, Mv, Vv, t)) for t in grid}
-    t = max(ious, key=ious.get)
+    grid = [round(0.30 + 0.05 * k, 2) for k in range(14)]                # 0.30 .. 0.95
+    ious, pred, gt = area_stats(Pv, Mv, Vv, grid)
+    mae = {t: float(np.abs(pred[t] - gt).mean()) for t in grid}
+    signed = {t: float((pred[t] - gt).mean()) for t in grid}
+    best = min(round(v, 4) for v in mae.values())
+    t = max(k for k, v in mae.items() if round(v, 4) == best)
+    t_iou = max(ious, key=ious.get)
     Pt, Mt, Vt = prob_maps("test"), unpack("test", "mask"), unpack("test", "valid")
     names = json.loads((OUT / "test_names.json").read_text())
     per = {}
     for d in sorted({n.split("|")[1] for n in names}):
         k = [i for i, n in enumerate(names) if n.endswith("|" + d)]
         per[d] = {"n": len(k), "iou": round(float(iou_at(Pt[k], Mt[k], Vt[k], t)), 4)}
-    rep = {"lesion_min": t, "val_iou_by_threshold": {str(k): round(v, 4) for k, v in ious.items()},
-           "test_iou": round(float(iou_at(Pt, Mt, Vt, t)), 4), "n_test": len(names), "per_disease": per,
+    t_ious, t_pred, t_gt = area_stats(Pt, Mt, Vt, sorted({t, t_iou}))
+    rep = {"lesion_min": t,
+           "rule": "min mean |predicted - true| lesion-area fraction (pp of the un-padded 448 frame) on PlantSeg val, "
+                   "0.30..0.95 step 0.05, ties -> higher t",
+           "val_area_mae_pp_by_threshold": {str(k): round(v, 3) for k, v in mae.items()},
+           "val_area_signed_pp_by_threshold": {str(k): round(v, 3) for k, v in signed.items()},
+           "val_iou_by_threshold": {str(k): round(v, 4) for k, v in ious.items()},
+           "val_true_area_mean_pp": round(float(gt.mean()), 3),
+           "iou_optimal_t": t_iou,
+           "val_area_mae_pp": {"iou_optimal_t": round(mae[t_iou], 3), "chosen_t": round(mae[t], 3)},
+           "val_area_signed_pp": {"iou_optimal_t": round(signed[t_iou], 3), "chosen_t": round(signed[t], 3)},
+           "test_iou": round(float(t_ious[t]), 4), "test_iou_at_iou_optimal_t": round(float(t_ious[t_iou]), 4),
+           "test_area_mae_pp": {"iou_optimal_t": round(float(np.abs(t_pred[t_iou] - t_gt).mean()), 3),
+                                "chosen_t": round(float(np.abs(t_pred[t] - t_gt).mean()), 3)},
+           "test_area_signed_pp": {"iou_optimal_t": round(float((t_pred[t_iou] - t_gt).mean()), 3),
+                                   "chosen_t": round(float((t_pred[t] - t_gt).mean()), 3)},
+           "n_val": len(Pv), "n_test": len(names), "per_disease": per,
            "metric": "cumulative lesion IoU over the 12 in-scope PlantSeg test classes, un-padded 448 frame"}
     (REPORTS / "lesion.json").write_text(json.dumps(rep, indent=1))
-    print(json.dumps({k: rep[k] for k in ("lesion_min", "test_iou", "n_test")}), per)
+    print(json.dumps({k: v for k, v in rep.items() if k != "per_disease"}, indent=1), per)
 
 
 if __name__ == "__main__":

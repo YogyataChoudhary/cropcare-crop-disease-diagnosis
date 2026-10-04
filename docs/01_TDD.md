@@ -298,7 +298,7 @@ Computed on the image resized so its long side is 1,024 px, converted to graysca
 | Blur | Variance of the Laplacian (`cv2.Laplacian(gray, CV_64F).var()`) | < `BLUR_MIN` (initial 80) | `blurry` |
 | Too dark | Mean gray | < 40 | `too_dark` |
 | Too bright | Mean gray | > 220 | `too_bright` |
-| No subject | rembg foreground area / image area | < 0.10 | `no_subject` |
+| No subject | rembg foreground area / image area | < `fg_min` (0.10) | `no_subject` |
 
 `BLUR_MIN` calibration (phase 3):
 
@@ -309,6 +309,8 @@ Computed on the image resized so its long side is 1,024 px, converted to graysca
 - **E12** is then measured on a different 500 field images from the same sources.
 
 The chosen value is written to `models/thresholds.json`.
+
+`fg_min` calibration (phase 3b, `ml/fg_gate.py`): candidates 0.10 to 0.0 × rembg u2net/u2netp on in-distribution val (up to 80 per source) and Tomato-Village. Rule: keep u2net unless u2netp passes > 2 points more Tomato-Village photos at 0.10; then the smallest `fg_min` whose passed-image top-1 drops by at most 0.5 points (val) and 1.0 point (Tomato-Village) vs 0.10. Result: 0.10 kept (photos that pass only below 0.10 are 7 to 11% correct on Tomato-Village).
 
 ### 6.4 Plant gate
 
@@ -360,7 +362,7 @@ Why systemic conditions are excluded: the damage they do is set by infection tim
 - **Target per patch:** the fraction of lesion pixels inside that patch's 14 × 14 cell of the 448 frame.
 - **Sampling:** 128 patches per training image (up to 64 with target > 0.5, the rest random), stored as float16. That is about 5,400 × 128 × 768 × 2 bytes ≈ 1.1 GB.
 - **Model:** binary cross-entropy with soft targets, AdamW, lr 1e-3, 5 epochs, batch 4,096 patches.
-- **`lesion_min`:** positives are oversampled, so the decision threshold is not assumed to be 0.5. It is chosen on the val split from 0.30 to 0.70 in steps of 0.05, maximising lesion IoU, and stored in `thresholds.json`.
+- **`lesion_min`:** positives are oversampled, so the decision threshold is not assumed to be 0.5. It is chosen on the PlantSeg val split from 0.30 to 0.95 in steps of 0.05, minimising the mean absolute lesion-area error (percentage points of the image region; ties go to the higher value), and stored in `thresholds.json`. *(Amended in phase 3b: the original rule, maximum IoU, chose 0.55 and over-estimated severity by +32.5 pp on the annotated set; the area rule chooses 0.65, val area error 8.1 pp, E9 0.517. See docs/decisions.md.)*
 - **Evaluation (E9):** the test split restricted to its 12 in-scope classes:
   - tomato: bacterial leaf spot, early blight, late blight, leaf mold, mosaic virus, septoria leaf spot, yellow leaf curl virus;
   - potato: early blight, late blight;
@@ -388,7 +390,7 @@ models/
   plant_gate.pt              {"W": Tensor, "b": Tensor}
   lesion_head.pt             {"W": Tensor(D,1), "b": Tensor}
   backbone_finetuned.pt      only if the fine-tuning fallback (12.5) was taken
-  thresholds.json            blur_min, confidence_min, plant_min, lesion_min, ood_method, ood_threshold per head
+  thresholds.json            blur_min, confidence_min, plant_min, lesion_min, fg_min, ood_method, ood_threshold per head
   accepted_fallbacks.json    {target_id: {"measured": value, "action": "...", "date": "..."}}
   eval_report.json           schema in 03 Data Model, section 8
 ```
