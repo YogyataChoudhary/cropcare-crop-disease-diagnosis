@@ -65,8 +65,15 @@ def rasterize(shapes, label, size):
     m = Image.new("L", size, 0)
     d = ImageDraw.Draw(m)
     for s in shapes:
-        if s.get("label") == label and s.get("shape_type", "polygon") == "polygon" and len(s["points"]) >= 3:
-            d.polygon([tuple(p) for p in s["points"]], fill=1)
+        kind, pts = s.get("shape_type") or "polygon", [tuple(p) for p in s["points"]]
+        if s.get("label") != label:
+            continue
+        if kind in ("polygon", "oriented_rectangle") and len(pts) >= 3:
+            d.polygon(pts, fill=1)
+        elif kind == "rectangle" and len(pts) == 2:
+            (x0, y0), (x1, y1) = pts
+            d.rectangle([min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)], fill=1)
+        # points and lines have no area
     return np.asarray(m, dtype=bool)
 
 
