@@ -219,11 +219,12 @@ export interface MePatch { display_name?: string; language?: Lang; state?: strin
 export interface PlotCreate {
   name: string; crop: Crop; state: string; district: string; area_ha: number; lat?: number; lon?: number;
 }
-export type PlotPatch = Partial<Omit<PlotCreate, 'crop'>>;
+/** lat/lon null clears the GPS point (a hand-picked district replaces it). */
+export type PlotPatch = Partial<Omit<PlotCreate, 'crop' | 'lat' | 'lon'>> & { lat?: number | null; lon?: number | null };
 export interface DiagnosisQuery {
   crop?: Crop; organ?: Organ; status?: Status; class_id?: string; from?: string; to?: string;
   referred?: boolean; reviewed?: boolean; sort?: 'created_desc' | 'created_asc' | 'severity_desc';
-  page?: number; page_size?: number;
+  page?: number; page_size?: number; lang?: Lang;
 }
 
 export const api = {
