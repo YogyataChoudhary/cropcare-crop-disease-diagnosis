@@ -218,9 +218,9 @@ classes:
 | 15 | potato_leaf_viral | potato_leaf | Viral infection | viral | false | none | limited |
 | 16 | potato_leaf_insect_pest | potato_leaf | Insect pest damage | pest | false | none | limited |
 | 17 | potato_leaf_healthy | potato_leaf | Healthy | healthy | false | none | strong |
-| 18 | maize_leaf_gray_leaf_spot | maize_leaf | Gray leaf spot | fungal | true | humid_wet | moderate |
-| 19 | maize_leaf_common_rust | maize_leaf | Common rust | fungal | true | humid_wet | strong |
-| 20 | maize_leaf_northern_leaf_blight | maize_leaf | Northern leaf blight | fungal | true | humid_wet | strong |
+| 18 | maize_leaf_gray_leaf_spot | maize_leaf | Gray leaf spot | fungal | false (3b) | humid_wet | moderate |
+| 19 | maize_leaf_common_rust | maize_leaf | Common rust | fungal | false (3b) | humid_wet | strong |
+| 20 | maize_leaf_northern_leaf_blight | maize_leaf | Northern leaf blight | fungal | false (3b) | humid_wet | strong |
 | 21 | maize_leaf_fall_armyworm | maize_leaf | Fall armyworm damage | pest | false | none | strong |
 | 22 | maize_leaf_grasshopper | maize_leaf | Grasshopper damage | pest | false | none | limited |
 | 23 | ~~maize_leaf_leaf_beetle~~ | maize_leaf | Leaf beetle damage: **dropped at data freeze** (05) | pest | false | none | limited |

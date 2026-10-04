@@ -1,0 +1,29 @@
+class_id: maize_leaf_healthy
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "No disease or pest was found on this leaf. Keep following good practices to protect the crop."
+  kn: "ಈ ಎಲೆಯಲ್ಲಿ ಯಾವುದೇ ರೋಗ ಅಥವಾ ಕೀಟ ಕಂಡುಬಂದಿಲ್ಲ. ಬೆಳೆಯನ್ನು ರಕ್ಷಿಸಲು ಉತ್ತಮ ಕೃಷಿ ಪದ್ಧತಿಗಳನ್ನು ಮುಂದುವರಿಸಿ."
+  hi: "इस पत्ती पर कोई रोग या कीट नहीं मिला। फसल की रक्षा के लिए अच्छी कृषि पद्धतियाँ अपनाते रहें।"
+  ta: "இந்த இலையில் நோயோ பூச்சியோ காணப்படவில்லை. பயிரைப் பாதுகாக்க நல்ல வேளாண் முறைகளைத் தொடர்ந்து பின்பற்றுங்கள்."
+cultural:
+  - source: TNDA-MZ
+    text:
+      en: "Treat seed with Pseudomonas fluorescens 10 g/kg."
+      kn: "ಬೀಜವನ್ನು Pseudomonas fluorescens 10 g/kg ನಿಂದ ಉಪಚರಿಸಿ."
+      hi: "बीज को Pseudomonas fluorescens 10 g/kg से उपचारित करें।"
+      ta: "விதையை Pseudomonas fluorescens 10 g/kg கொண்டு நேர்த்தி செய்யுங்கள்."
+  - source: TN-FAW
+    text:
+      en: "Apply neem cake at 250 kg/ha and watch for fall armyworm with pheromone traps."
+      kn: "ಬೇವಿನ ಹಿಂಡಿಯನ್ನು 250 kg/ha ಪ್ರಮಾಣದಲ್ಲಿ ಹಾಕಿ ಮತ್ತು ಫೆರೋಮೋನ್ ಬಲೆಗಳಿಂದ ಫಾಲ್ ಸೈನಿಕ ಹುಳುವಿನ ಮೇಲೆ ನಿಗಾ ಇಡಿ."
+      hi: "नीम की खली 250 kg/ha की दर से डालें और फेरोमोन ट्रैप से फॉल आर्मीवर्म की निगरानी करें।"
+      ta: "வேப்பம் புண்ணாக்கை 250 kg/ha என்ற அளவில் இட்டு, இனக்கவர்ச்சிப் பொறிகள் மூலம் படைப்புழுவைக் கண்காணியுங்கள்."
+chemical_policy: none
+chemical: []
+loss:
+  type: none
+  cap_pct: null
+  slope: null
+  source_text: null
+storage_loss_text: null
+control_efficacy: 0

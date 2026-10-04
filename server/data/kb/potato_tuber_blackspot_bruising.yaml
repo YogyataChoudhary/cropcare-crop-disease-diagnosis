@@ -1,0 +1,46 @@
+# Appendix A.4: mechanical and physiological disorder; no reliable loss % found.
+class_id: potato_tuber_blackspot_bruising
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "Not a disease: grey-blue to black bruises under the skin, caused by knocks during harvest and handling."
+  kn: "ಇದು ರೋಗವಲ್ಲ: ಕೊಯ್ಲು ಮತ್ತು ಸಾಗಣೆಯ ಸಮಯದಲ್ಲಿ ಪೆಟ್ಟು ಬಿದ್ದು ಸಿಪ್ಪೆಯ ಕೆಳಗೆ ಉಂಟಾಗುವ ಬೂದು-ನೀಲಿ ಅಥವಾ ಕಪ್ಪು ಗಾಯದ ಗುರುತುಗಳು."
+  hi: "यह रोग नहीं है: खुदाई और ढुलाई के दौरान लगी चोट से छिलके के नीचे धूसर-नीले से काले रंग के चोट के निशान।"
+  ta: "இது நோய் அல்ல: அறுவடை மற்றும் கையாளுதலின் போது அடிபடுவதால் தோலுக்கு அடியில் ஏற்படும் சாம்பல்-நீலம் முதல் கருப்பு நிறக் காயங்கள்."
+cultural:
+  - source: PNW-BS
+    text:
+      en: "Handle tubers gently at harvest and during transport."
+      kn: "ಕೊಯ್ಲು ಮತ್ತು ಸಾಗಣೆಯ ಸಮಯದಲ್ಲಿ ಗೆಡ್ಡೆಗಳನ್ನು ಜಾಗರೂಕತೆಯಿಂದ ನಿರ್ವಹಿಸಿ."
+      hi: "खुदाई और परिवहन के दौरान कंदों को सावधानी से संभालें।"
+      ta: "அறுவடை மற்றும் போக்குவரத்தின் போது கிழங்குகளைக் கவனமாகக் கையாளுங்கள்."
+  - source: PNW-BS
+    text:
+      en: "Do not harvest when tubers are cold."
+      kn: "ಗೆಡ್ಡೆಗಳು ತಣ್ಣಗಿರುವಾಗ ಕೊಯ್ಲು ಮಾಡಬೇಡಿ."
+      hi: "कंद ठंडे होने पर खुदाई न करें।"
+      ta: "கிழங்குகள் குளிர்ச்சியாக இருக்கும்போது அறுவடை செய்யாதீர்கள்."
+  - source: PNW-BS
+    text:
+      en: "Keep soil potash high and the soil moist until harvest."
+      kn: "ಕೊಯ್ಲಿನವರೆಗೆ ಮಣ್ಣಿನಲ್ಲಿ ಸಾಕಷ್ಟು ಪೊಟ್ಯಾಷ್ ಮತ್ತು ತೇವಾಂಶ ಕಾಪಾಡಿ."
+      hi: "खुदाई तक मिट्टी में पोटाश की पर्याप्त मात्रा और नमी बनाए रखें।"
+      ta: "அறுவடை வரை மண்ணில் போதுமான சாம்பல் சத்தும் ஈரப்பதமும் இருக்கும்படி பார்த்துக்கொள்ளுங்கள்."
+  - source: PNW-BS
+    text:
+      en: "Store tubers at about 95% relative humidity."
+      kn: "ಗೆಡ್ಡೆಗಳನ್ನು ಸುಮಾರು 95% ಸಾಪೇಕ್ಷ ಆರ್ದ್ರತೆಯಲ್ಲಿ ಸಂಗ್ರಹಿಸಿ."
+      hi: "कंदों को लगभग 95% सापेक्ष आर्द्रता पर भंडारित करें।"
+      ta: "கிழங்குகளைச் சுமார் 95% ஒப்பு ஈரப்பதத்தில் சேமியுங்கள்."
+chemical_policy: none
+chemical: []
+loss:
+  type: quality
+  cap_pct: null
+  slope: null
+  source_text: null
+storage_loss_text:
+  en: "Grade downgrade, no tonnage loss"
+  kn: "ಗುಣಮಟ್ಟದ ದರ್ಜೆ ಇಳಿಕೆ, ತೂಕದಲ್ಲಿ ನಷ್ಟವಿಲ್ಲ"
+  hi: "ग्रेड में गिरावट, वज़न में कोई नुकसान नहीं"
+  ta: "தரம் குறையும், எடை இழப்பு இல்லை"
+control_efficacy: 0

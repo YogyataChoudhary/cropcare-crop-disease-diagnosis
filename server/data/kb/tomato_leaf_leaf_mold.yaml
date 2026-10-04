@@ -1,0 +1,42 @@
+# Appendix A.1: no CIBRC entry matching tomato leaf mold was found (re-checked 4 Oct 2026, CIB-F26).
+class_id: tomato_leaf_leaf_mold
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "A fungal disease of humid conditions: pale yellow patches on the upper leaf surface, with olive-green to brown mould underneath."
+  kn: "ಆರ್ದ್ರ ವಾತಾವರಣದ ಶಿಲೀಂಧ್ರ ರೋಗ: ಎಲೆಯ ಮೇಲ್ಭಾಗದಲ್ಲಿ ತಿಳಿ ಹಳದಿ ಕಲೆಗಳು ಮತ್ತು ಕೆಳಭಾಗದಲ್ಲಿ ಆಲಿವ್-ಹಸಿರು ಅಥವಾ ಕಂದು ಬೂಸ್ಟು."
+  hi: "नमी वाली परिस्थितियों का फफूंद रोग: पत्ती की ऊपरी सतह पर हल्के पीले धब्बे और निचली सतह पर जैतूनी-हरी से भूरी फफूंद।"
+  ta: "ஈரப்பதமான சூழலில் வரும் பூஞ்சை நோய்: இலையின் மேற்பரப்பில் வெளிர் மஞ்சள் திட்டுகளும், அடிப்பரப்பில் ஆலிவ்-பச்சை முதல் பழுப்பு நிறப் பூஞ்சையும் தோன்றும்."
+cultural:
+  - source: UMN-LM
+    text:
+      en: "Use drip irrigation and avoid wetting the leaves."
+      kn: "ಹನಿ ನೀರಾವರಿ ಬಳಸಿ ಮತ್ತು ಎಲೆಗಳನ್ನು ಒದ್ದೆ ಮಾಡಬೇಡಿ."
+      hi: "ड्रिप सिंचाई का उपयोग करें और पत्तियों को गीला करने से बचें।"
+      ta: "சொட்டு நீர்ப் பாசனத்தைப் பயன்படுத்துங்கள்; இலைகளை நனைக்காதீர்கள்."
+  - source: UMN-LM
+    text:
+      en: "Space, stake and prune plants so that air moves freely."
+      kn: "ಗಾಳಿ ಸರಾಗವಾಗಿ ಸಂಚರಿಸುವಂತೆ ಗಿಡಗಳ ನಡುವೆ ಅಂತರ ಇಡಿ, ಆಧಾರ ಕಟ್ಟಿ ಮತ್ತು ಸವರಿ."
+      hi: "पौधों में उचित दूरी रखें, सहारा दें और छँटाई करें ताकि हवा का अच्छा संचार हो।"
+      ta: "காற்று நன்கு புகும்படி செடிகளுக்கு இடைவெளி விட்டு, குச்சி நட்டு, கிளைகளைக் கத்தரியுங்கள்."
+  - source: UMN-LM
+    text:
+      en: "Ventilate polyhouses and other protected structures."
+      kn: "ಪಾಲಿಹೌಸ್ ಮತ್ತು ಇತರ ಸಂರಕ್ಷಿತ ರಚನೆಗಳಲ್ಲಿ ಗಾಳಿ ಸಂಚಾರ ಒದಗಿಸಿ."
+      hi: "पॉलीहाउस और अन्य संरक्षित ढाँचों में हवा का आवागमन रखें।"
+      ta: "பசுமைக்குடில் மற்றும் பிற பாதுகாக்கப்பட்ட அமைப்புகளில் காற்றோட்டம் செய்யுங்கள்."
+  - source: UMN-LM
+    text:
+      en: "Remove crop residue after harvest."
+      kn: "ಕೊಯ್ಲಿನ ನಂತರ ಬೆಳೆಯ ಉಳಿಕೆಗಳನ್ನು ತೆಗೆದುಹಾಕಿ."
+      hi: "कटाई के बाद फसल के अवशेष हटा दें।"
+      ta: "அறுவடைக்குப் பின் பயிர்க் கழிவுகளை அகற்றுங்கள்."
+chemical_policy: consult
+chemical: []
+loss:
+  type: yield
+  cap_pct: 50
+  slope: null
+  source_text: "Peng et al. 2022"
+storage_loss_text: null
+control_efficacy: 0

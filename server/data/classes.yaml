@@ -1,5 +1,5 @@
 # Taxonomy: 03 Data Model section 4. Class order within a head is fixed (heads.pt).
-# Names in kn/hi/ta are added in phase 4 with the knowledge base.
+# Names in kn/hi/ta: machine-drafted in phase 4, native review pending (KB `reviewed` flags).
 version: 1
 organs:
   tomato: { leaf: { enabled: true } }
@@ -14,7 +14,7 @@ classes:
     severity: true
     weather_rule: humid_wet
     evidence: moderate
-    names: { en: "Bacterial spot" }
+    names: { en: "Bacterial spot", kn: "ಬ್ಯಾಕ್ಟೀರಿಯಾ ಚುಕ್ಕೆ ರೋಗ", hi: "जीवाणु धब्बा रोग", ta: "பாக்டீரியா புள்ளி நோய்" }
   - id: tomato_leaf_early_blight
     crop: tomato
     organ: leaf
@@ -23,7 +23,7 @@ classes:
     severity: true
     weather_rule: humid_wet
     evidence: moderate
-    names: { en: "Early blight" }
+    names: { en: "Early blight", kn: "ಮುಂಚಿನ ಅಂಗಮಾರಿ ರೋಗ", hi: "अगेती झुलसा", ta: "முன் இலைக் கருகல் நோய்" }
   - id: tomato_leaf_late_blight
     crop: tomato
     organ: leaf
@@ -32,7 +32,7 @@ classes:
     severity: true
     weather_rule: late_blight
     evidence: strong
-    names: { en: "Late blight" }
+    names: { en: "Late blight", kn: "ತಡ ಅಂಗಮಾರಿ ರೋಗ", hi: "पछेती झुलसा", ta: "பின் இலைக் கருகல் நோய்" }
   - id: tomato_leaf_leaf_mold
     crop: tomato
     organ: leaf
@@ -41,7 +41,7 @@ classes:
     severity: true
     weather_rule: humid_wet
     evidence: moderate
-    names: { en: "Leaf mold" }
+    names: { en: "Leaf mold", kn: "ಎಲೆ ಬೂಸ್ಟು ರೋಗ", hi: "पत्ती फफूंद रोग", ta: "இலைப் பூஞ்சண நோய்" }
   - id: tomato_leaf_septoria_leaf_spot
     crop: tomato
     organ: leaf
@@ -50,7 +50,7 @@ classes:
     severity: true
     weather_rule: humid_wet
     evidence: strong
-    names: { en: "Septoria leaf spot" }
+    names: { en: "Septoria leaf spot", kn: "ಸೆಪ್ಟೋರಿಯಾ ಎಲೆ ಚುಕ್ಕೆ ರೋಗ", hi: "सेप्टोरिया पत्ती धब्बा", ta: "செப்டோரியா இலைப்புள்ளி நோய்" }
   - id: tomato_leaf_target_spot
     crop: tomato
     organ: leaf
@@ -59,7 +59,7 @@ classes:
     severity: true
     weather_rule: humid_wet
     evidence: limited
-    names: { en: "Target spot" }
+    names: { en: "Target spot", kn: "ಟಾರ್ಗೆಟ್ ಚುಕ್ಕೆ ರೋಗ", hi: "टारगेट धब्बा रोग", ta: "இலக்குப் புள்ளி நோய்" }
   - id: tomato_leaf_yellow_leaf_curl_virus
     crop: tomato
     organ: leaf
@@ -68,7 +68,7 @@ classes:
     severity: false
     weather_rule: none
     evidence: moderate
-    names: { en: "Yellow leaf curl virus" }
+    names: { en: "Yellow leaf curl virus", kn: "ಹಳದಿ ಎಲೆ ಮುದುಡು ವೈರಸ್", hi: "पीला पत्ती मोड़क विषाणु", ta: "மஞ்சள் இலைச் சுருள் வைரஸ்" }
   - id: tomato_leaf_mosaic_virus
     crop: tomato
     organ: leaf
@@ -77,7 +77,7 @@ classes:
     severity: false
     weather_rule: none
     evidence: moderate
-    names: { en: "Mosaic virus" }
+    names: { en: "Mosaic virus", kn: "ಮೊಸಾಯಿಕ್ ವೈರಸ್ ರೋಗ", hi: "मोज़ेक विषाणु रोग", ta: "தேமல் வைரஸ் நோய்" }
   - id: tomato_leaf_spider_mite
     crop: tomato
     organ: leaf
@@ -86,7 +86,7 @@ classes:
     severity: false
     weather_rule: none
     evidence: strong
-    names: { en: "Two-spotted spider mite" }
+    names: { en: "Two-spotted spider mite", kn: "ಎರಡು ಚುಕ್ಕೆ ಕೆಂಪು ನುಸಿ", hi: "दो-धब्बेदार मकड़ी माइट", ta: "இரு புள்ளி சிலந்திப் பேன்" }
   - id: tomato_leaf_verticillium_wilt
     crop: tomato
     organ: leaf
@@ -95,7 +95,7 @@ classes:
     severity: false
     weather_rule: none
     evidence: strong
-    names: { en: "Verticillium wilt" }
+    names: { en: "Verticillium wilt", kn: "ವರ್ಟಿಸಿಲಿಯಮ್ ಸೊರಗು ರೋಗ", hi: "वर्टिसिलियम म्लानि", ta: "வெர்டிசிலியம் வாடல் நோய்" }
   - id: tomato_leaf_healthy
     crop: tomato
     organ: leaf
@@ -104,7 +104,7 @@ classes:
     severity: false
     weather_rule: none
     evidence: strong
-    names: { en: "Healthy" }
+    names: { en: "Healthy", kn: "ಆರೋಗ್ಯಕರ", hi: "स्वस्थ", ta: "ஆரோக்கியமானது" }
   - id: potato_leaf_early_blight
     crop: potato
     organ: leaf
@@ -113,7 +113,7 @@ classes:
     severity: true
     weather_rule: humid_wet
     evidence: strong
-    names: { en: "Early blight" }
+    names: { en: "Early blight", kn: "ಮುಂಚಿನ ಅಂಗಮಾರಿ ರೋಗ", hi: "अगेती झुलसा", ta: "முன் இலைக் கருகல் நோய்" }
   - id: potato_leaf_late_blight
     crop: potato
     organ: leaf
@@ -122,7 +122,7 @@ classes:
     severity: true
     weather_rule: late_blight
     evidence: strong
-    names: { en: "Late blight" }
+    names: { en: "Late blight", kn: "ತಡ ಅಂಗಮಾರಿ ರೋಗ", hi: "पछेती झुलसा", ta: "பின் இலைக் கருகல் நோய்" }
   - id: potato_leaf_bacterial
     crop: potato
     organ: leaf
@@ -131,7 +131,7 @@ classes:
     severity: true
     weather_rule: humid_wet
     evidence: limited
-    names: { en: "Bacterial infection" }
+    names: { en: "Bacterial infection", kn: "ಬ್ಯಾಕ್ಟೀರಿಯಾ ಸೋಂಕು", hi: "जीवाणु संक्रमण", ta: "பாக்டீரியா தொற்று" }
   - id: potato_leaf_viral
     crop: potato
     organ: leaf
@@ -140,7 +140,7 @@ classes:
     severity: false
     weather_rule: none
     evidence: limited
-    names: { en: "Viral infection" }
+    names: { en: "Viral infection", kn: "ವೈರಸ್ ಸೋಂಕು", hi: "विषाणु संक्रमण", ta: "வைரஸ் தொற்று" }
   - id: potato_leaf_insect_pest
     crop: potato
     organ: leaf
@@ -149,7 +149,7 @@ classes:
     severity: false
     weather_rule: none
     evidence: limited
-    names: { en: "Insect pest damage" }
+    names: { en: "Insect pest damage", kn: "ಕೀಟ ಹಾನಿ", hi: "कीट से नुकसान", ta: "பூச்சிச் சேதம்" }
   - id: potato_leaf_healthy
     crop: potato
     organ: leaf
@@ -158,7 +158,7 @@ classes:
     severity: false
     weather_rule: none
     evidence: strong
-    names: { en: "Healthy" }
+    names: { en: "Healthy", kn: "ಆರೋಗ್ಯಕರ", hi: "स्वस्थ", ta: "ஆரோக்கியமானது" }
   - id: maize_leaf_gray_leaf_spot
     crop: maize
     organ: leaf
@@ -167,7 +167,7 @@ classes:
     severity: false  # off at phase 3b: lesion head over-estimates maize by ~44 pp (decisions.md)
     weather_rule: humid_wet
     evidence: moderate
-    names: { en: "Gray leaf spot" }
+    names: { en: "Gray leaf spot", kn: "ಬೂದು ಎಲೆ ಚುಕ್ಕೆ ರೋಗ", hi: "धूसर पत्ती धब्बा", ta: "சாம்பல் இலைப்புள்ளி நோய்" }
   - id: maize_leaf_common_rust
     crop: maize
     organ: leaf
@@ -176,7 +176,7 @@ classes:
     severity: false  # off at phase 3b: lesion head over-estimates maize by ~44 pp (decisions.md)
     weather_rule: humid_wet
     evidence: strong
-    names: { en: "Common rust" }
+    names: { en: "Common rust", kn: "ಸಾಮಾನ್ಯ ತುಕ್ಕು ರೋಗ", hi: "सामान्य रतुआ", ta: "பொதுத் துரு நோய்" }
   - id: maize_leaf_northern_leaf_blight
     crop: maize
     organ: leaf
@@ -185,7 +185,7 @@ classes:
     severity: false  # off at phase 3b: lesion head over-estimates maize by ~44 pp (decisions.md)
     weather_rule: humid_wet
     evidence: strong
-    names: { en: "Northern leaf blight" }
+    names: { en: "Northern leaf blight", kn: "ಟರ್ಸಿಕಮ್ ಎಲೆ ಅಂಗಮಾರಿ", hi: "उत्तरी पत्ती झुलसा", ta: "டர்சிகம் இலைக் கருகல்" }
   - id: maize_leaf_fall_armyworm
     crop: maize
     organ: leaf
@@ -194,7 +194,7 @@ classes:
     severity: false
     weather_rule: none
     evidence: strong
-    names: { en: "Fall armyworm damage" }
+    names: { en: "Fall armyworm damage", kn: "ಫಾಲ್ ಸೈನಿಕ ಹುಳುವಿನ ಹಾನಿ", hi: "फॉल आर्मीवर्म से नुकसान", ta: "படைப்புழுச் சேதம்" }
   - id: maize_leaf_grasshopper
     crop: maize
     organ: leaf
@@ -203,7 +203,7 @@ classes:
     severity: false
     weather_rule: none
     evidence: limited
-    names: { en: "Grasshopper damage" }
+    names: { en: "Grasshopper damage", kn: "ಮಿಡತೆ ಹಾನಿ", hi: "टिड्डे से नुकसान", ta: "வெட்டுக்கிளிச் சேதம்" }
   - id: maize_leaf_healthy
     crop: maize
     organ: leaf
@@ -212,7 +212,7 @@ classes:
     severity: false
     weather_rule: none
     evidence: strong
-    names: { en: "Healthy" }
+    names: { en: "Healthy", kn: "ಆರೋಗ್ಯಕರ", hi: "स्वस्थ", ta: "ஆரோக்கியமானது" }
   - id: potato_tuber_dry_rot
     crop: potato
     organ: tuber
@@ -221,7 +221,7 @@ classes:
     severity: false
     weather_rule: none
     evidence: limited
-    names: { en: "Dry rot" }
+    names: { en: "Dry rot", kn: "ಒಣ ಕೊಳೆ ರೋಗ", hi: "शुष्क सड़न", ta: "உலர் அழுகல்" }
   - id: potato_tuber_blackspot_bruising
     crop: potato
     organ: tuber
@@ -230,7 +230,7 @@ classes:
     severity: false
     weather_rule: none
     evidence: limited
-    names: { en: "Blackspot bruising" }
+    names: { en: "Blackspot bruising", kn: "ಕಪ್ಪು ಚುಕ್ಕೆ ಪೆಟ್ಟು", hi: "काला धब्बा चोट", ta: "கருப்புப் புள்ளி அடிக்காயம்" }
   - id: potato_tuber_healthy
     crop: potato
     organ: tuber
@@ -239,4 +239,4 @@ classes:
     severity: false
     weather_rule: none
     evidence: limited
-    names: { en: "Healthy" }
+    names: { en: "Healthy", kn: "ಆರೋಗ್ಯಕರ", hi: "स्वस्थ", ta: "ஆரோக்கியமானது" }

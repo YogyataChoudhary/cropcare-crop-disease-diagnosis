@@ -1,0 +1,35 @@
+class_id: potato_leaf_healthy
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "No disease or pest was found on this leaf. Keep following good practices to protect the crop."
+  kn: "ಈ ಎಲೆಯಲ್ಲಿ ಯಾವುದೇ ರೋಗ ಅಥವಾ ಕೀಟ ಕಂಡುಬಂದಿಲ್ಲ. ಬೆಳೆಯನ್ನು ರಕ್ಷಿಸಲು ಉತ್ತಮ ಕೃಷಿ ಪದ್ಧತಿಗಳನ್ನು ಮುಂದುವರಿಸಿ."
+  hi: "इस पत्ती पर कोई रोग या कीट नहीं मिला। फसल की रक्षा के लिए अच्छी कृषि पद्धतियाँ अपनाते रहें।"
+  ta: "இந்த இலையில் நோயோ பூச்சியோ காணப்படவில்லை. பயிரைப் பாதுகாக்க நல்ல வேளாண் முறைகளைத் தொடர்ந்து பின்பற்றுங்கள்."
+cultural:
+  - source: NHB-POT
+    text:
+      en: "Use disease-free seed tubers and apply nitrogen in balanced amounts."
+      kn: "ರೋಗಮುಕ್ತ ಬೀಜ ಗೆಡ್ಡೆಗಳನ್ನು ಬಳಸಿ ಮತ್ತು ಸಾರಜನಕವನ್ನು ಸಮತೋಲಿತ ಪ್ರಮಾಣದಲ್ಲಿ ನೀಡಿ."
+      hi: "रोगमुक्त बीज कंदों का उपयोग करें और नाइट्रोजन संतुलित मात्रा में दें।"
+      ta: "நோயற்ற விதைக் கிழங்குகளைப் பயன்படுத்தி, தழைச்சத்தைச் சரியான அளவில் இடுங்கள்."
+  - source: NHB-POT
+    text:
+      en: "Plant on high ridges and follow crop rotation."
+      kn: "ಎತ್ತರದ ಏರುಮಡಿಗಳಲ್ಲಿ ನೆಡಿ ಮತ್ತು ಬೆಳೆ ಸರದಿ ಅನುಸರಿಸಿ."
+      hi: "ऊँची मेड़ों पर रोपाई करें और फसल चक्र अपनाएँ।"
+      ta: "உயரமான பார்களில் நடவு செய்து பயிர் சுழற்சியைப் பின்பற்றுங்கள்."
+  - source: TN-POT
+    text:
+      en: "In blight-prone areas, spray mancozeb 2 g/L as a precaution at 45, 60 and 75 days after planting."
+      kn: "ಅಂಗಮಾರಿ ರೋಗ ಹೆಚ್ಚಿರುವ ಪ್ರದೇಶಗಳಲ್ಲಿ, ನಾಟಿಯ 45, 60 ಮತ್ತು 75 ದಿನಗಳ ನಂತರ ಮುನ್ನೆಚ್ಚರಿಕೆಯಾಗಿ mancozeb 2 g/L ಸಿಂಪಡಿಸಿ."
+      hi: "झुलसा-प्रवण क्षेत्रों में रोपाई के 45, 60 और 75 दिन बाद एहतियात के तौर पर mancozeb 2 g/L का छिड़काव करें।"
+      ta: "கருகல் நோய் அதிகம் வரும் பகுதிகளில், நடவு செய்த 45, 60, 75 நாட்களில் முன்னெச்சரிக்கையாக mancozeb 2 g/L தெளியுங்கள்."
+chemical_policy: none
+chemical: []
+loss:
+  type: none
+  cap_pct: null
+  slope: null
+  source_text: null
+storage_loss_text: null
+control_efficacy: 0

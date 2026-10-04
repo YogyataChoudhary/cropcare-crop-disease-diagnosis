@@ -1,0 +1,62 @@
+class_id: potato_leaf_late_blight
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "A fast-spreading disease that causes dark, water-soaked patches on leaves, with white growth underneath in damp weather. It can destroy the crop within days."
+  kn: "ವೇಗವಾಗಿ ಹರಡುವ ರೋಗ; ಎಲೆಗಳ ಮೇಲೆ ಕಪ್ಪು, ನೀರಿನಲ್ಲಿ ನೆನೆದಂತಹ ಕಲೆಗಳು ಮತ್ತು ತೇವದ ಹವಾಮಾನದಲ್ಲಿ ಕೆಳಭಾಗದಲ್ಲಿ ಬಿಳಿ ಬೂಸ್ಟು ಕಾಣುತ್ತದೆ. ಇದು ಕೆಲವೇ ದಿನಗಳಲ್ಲಿ ಬೆಳೆಯನ್ನು ನಾಶಮಾಡಬಹುದು."
+  hi: "तेज़ी से फैलने वाला रोग जिसमें पत्तियों पर गहरे, पानी से भीगे जैसे धब्बे बनते हैं और नम मौसम में नीचे सफ़ेद फफूंद दिखती है। यह कुछ ही दिनों में फसल नष्ट कर सकता है।"
+  ta: "வேகமாகப் பரவும் நோய்; இலைகளில் கருமையான, நீரில் நனைந்தது போன்ற திட்டுகளும், ஈரமான காலநிலையில் அடியில் வெண்ணிறப் பூஞ்சையும் தோன்றும். இது சில நாட்களில் பயிரை அழித்துவிடும்."
+cultural:
+  - source: TN-POTLB
+    text:
+      en: "Grow resistant varieties such as Kufri Naveen, Kufri Jeevan or Kufri Alankar."
+      kn: "ಕುಫ್ರಿ ನವೀನ್, ಕುಫ್ರಿ ಜೀವನ್ ಅಥವಾ ಕುಫ್ರಿ ಅಲಂಕಾರ್‌ನಂತಹ ನಿರೋಧಕ ತಳಿಗಳನ್ನು ಬೆಳೆಸಿ."
+      hi: "कुफरी नवीन, कुफरी जीवन या कुफरी अलंकार जैसी प्रतिरोधी किस्में उगाएँ।"
+      ta: "குஃப்ரி நவீன், குஃப்ரி ஜீவன் அல்லது குஃப்ரி அலங்கார் போன்ற எதிர்ப்புத் திறன் கொண்ட ரகங்களைப் பயிரிடுங்கள்."
+  - source: NHB-POT
+    text:
+      en: "Plant on high ridges."
+      kn: "ಎತ್ತರದ ಏರುಮಡಿಗಳಲ್ಲಿ ನೆಡಿ."
+      hi: "ऊँची मेड़ों पर रोपाई करें।"
+      ta: "உயரமான பார்களில் நடவு செய்யுங்கள்."
+  - source: NHB-POT
+    text:
+      en: "Stop irrigation in blight weather (10 to 20 °C and humidity above 80%)."
+      kn: "ಅಂಗಮಾರಿ ರೋಗಕ್ಕೆ ಅನುಕೂಲಕರ ಹವಾಮಾನದಲ್ಲಿ (10 ರಿಂದ 20 °C ಮತ್ತು 80% ಕ್ಕಿಂತ ಹೆಚ್ಚು ಆರ್ದ್ರತೆ) ನೀರು ಹಾಯಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಿ."
+      hi: "झुलसा के अनुकूल मौसम (10 से 20 °C और 80% से अधिक नमी) में सिंचाई बंद कर दें।"
+      ta: "கருகல் நோய்க்கு ஏற்ற காலநிலையில் (10 முதல் 20 °C, 80%-க்கு மேல் ஈரப்பதம்) நீர் பாய்ச்சுவதை நிறுத்துங்கள்."
+  - source: NHB-POT
+    text:
+      en: "When 75% of the foliage is affected, cut the haulms and bury them."
+      kn: "75% ಎಲೆಗಳು ಬಾಧಿತವಾದಾಗ, ಗಿಡದ ಮೇಲ್ಭಾಗದ ಕಾಂಡಗಳನ್ನು ಕತ್ತರಿಸಿ ಮಣ್ಣಿನಲ್ಲಿ ಹೂತುಹಾಕಿ."
+      hi: "जब 75% पत्तियाँ प्रभावित हो जाएँ, तो ऊपरी डंठल (हॉल्म) काटकर मिट्टी में दबा दें।"
+      ta: "75% இலைகள் பாதிக்கப்பட்டால், செடியின் மேற்பகுதித் தண்டுகளை வெட்டி மண்ணில் புதையுங்கள்."
+chemical_policy: list
+chemical:
+  - active: "Mancozeb"
+    formulation: "75% WP"
+    dose: "0.2% (2 g per L water) before the disease appears, every 8 to 10 days"
+    phi_days: null
+    cibrc: confirmed
+    source: NHB-POT
+    cibrc_source: CIB-F26
+  - active: "Cymoxanil + Mancozeb"
+    formulation: "8% + 64% WP"
+    dose: "1500 g per ha"
+    phi_days: 10
+    cibrc: confirmed
+    source: CIB-F26
+    cibrc_source: CIB-F26
+  - active: "Metalaxyl-M + Mancozeb"
+    formulation: "4% + 64% WP"
+    dose: "2500 g per ha"
+    phi_days: 24
+    cibrc: confirmed
+    source: CIB-F26
+    cibrc_source: CIB-F26
+loss:
+  type: yield
+  cap_pct: 75
+  slope: null
+  source_text: "Lal et al. 2016; Sharma, ICAR-CPRI"
+storage_loss_text: null
+control_efficacy: 0.6

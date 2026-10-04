@@ -1,0 +1,44 @@
+# Appendix A.3 lists control_efficacy 0.6; it is 0 because maize severity is off (Data Model 5.3 rule 6).
+class_id: maize_leaf_northern_leaf_blight
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "A fungal disease (turcicum leaf blight) that causes long, cigar-shaped grey-green to tan lesions on the leaves."
+  kn: "ಎಲೆಗಳ ಮೇಲೆ ಉದ್ದವಾದ, ಸಿಗಾರ್ ಆಕಾರದ ಬೂದು-ಹಸಿರು ಅಥವಾ ತಿಳಿ ಕಂದು ಕಲೆಗಳನ್ನು ಉಂಟುಮಾಡುವ ಶಿಲೀಂಧ್ರ ರೋಗ (ಟರ್ಸಿಕಮ್ ಎಲೆ ಅಂಗಮಾರಿ)."
+  hi: "एक फफूंद रोग (टर्सिकम पत्ती झुलसा) जिसमें पत्तियों पर लंबे, सिगार के आकार के धूसर-हरे से भूरे धब्बे बनते हैं।"
+  ta: "இலைகளில் நீளமான, சுருட்டு வடிவச் சாம்பல்-பச்சை முதல் வெளிர் பழுப்பு நிறப் புண்களை உண்டாக்கும் பூஞ்சை நோய் (டர்சிகம் இலைக் கருகல்)."
+cultural:
+  - source: TN-TLB
+    text:
+      en: "Destroy infected stubble by burying it."
+      kn: "ಸೋಂಕಿತ ಕೂಳೆಗಳನ್ನು ಮಣ್ಣಿನಲ್ಲಿ ಹೂತು ನಾಶಮಾಡಿ."
+      hi: "संक्रमित ठूँठों को मिट्टी में दबाकर नष्ट करें।"
+      ta: "பாதிக்கப்பட்ட அடிக்கட்டைகளை மண்ணில் புதைத்து அழித்துவிடுங்கள்."
+  - source: TNDA-MZ
+    text:
+      en: "Treat seed with Pseudomonas fluorescens 10 g/kg."
+      kn: "ಬೀಜವನ್ನು Pseudomonas fluorescens 10 g/kg ನಿಂದ ಉಪಚರಿಸಿ."
+      hi: "बीज को Pseudomonas fluorescens 10 g/kg से उपचारित करें।"
+      ta: "விதையை Pseudomonas fluorescens 10 g/kg கொண்டு நேர்த்தி செய்யுங்கள்."
+chemical_policy: list
+chemical:
+  - active: "Mancozeb"
+    formulation: "75% WP"
+    dose: "2.5 g per L water at 10-day intervals from the first symptoms"
+    phi_days: null
+    cibrc: confirmed
+    source: TN-TLB
+    cibrc_source: CIB-F26
+  - active: "Kresoxim-methyl"
+    formulation: "44.3% SC"
+    dose: "1 ml per L water"
+    phi_days: 25
+    cibrc: confirmed
+    source: TNDA-MZ
+    cibrc_source: CIB-F26
+loss:
+  type: yield
+  cap_pct: 91
+  slope: null
+  source_text: "Ali et al. 2024"
+storage_loss_text: null
+control_efficacy: 0

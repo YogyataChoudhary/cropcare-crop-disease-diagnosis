@@ -1,0 +1,42 @@
+# Appendix A.1: no chemical controls a contact-spread virus.
+class_id: tomato_leaf_mosaic_virus
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "A virus that causes light and dark green mottling and distorted leaves. It spreads by touch, tools and infected seed."
+  kn: "ಎಲೆಗಳ ಮೇಲೆ ತಿಳಿ ಮತ್ತು ಗಾಢ ಹಸಿರು ಮಚ್ಚೆಗಳು ಹಾಗೂ ವಿಕೃತ ಎಲೆಗಳನ್ನು ಉಂಟುಮಾಡುವ ವೈರಸ್ ರೋಗ. ಇದು ಸ್ಪರ್ಶ, ಉಪಕರಣಗಳು ಮತ್ತು ಸೋಂಕಿತ ಬೀಜದ ಮೂಲಕ ಹರಡುತ್ತದೆ."
+  hi: "एक विषाणु रोग जिसमें पत्तियों पर हल्के और गहरे हरे रंग के चितकबरे धब्बे बनते हैं और पत्तियाँ विकृत हो जाती हैं। यह छूने, औज़ारों और संक्रमित बीज से फैलता है।"
+  ta: "இலைகளில் வெளிர் மற்றும் அடர் பச்சைத் தேமல்களையும் உருமாறிய இலைகளையும் உண்டாக்கும் வைரஸ் நோய். இது தொடுதல், கருவிகள் மற்றும் பாதிக்கப்பட்ட விதைகள் மூலம் பரவும்."
+cultural:
+  - source: TN-MOS
+    text:
+      en: "Use disease-free seed."
+      kn: "ರೋಗಮುಕ್ತ ಬೀಜವನ್ನು ಬಳಸಿ."
+      hi: "रोगमुक्त बीज का उपयोग करें।"
+      ta: "நோயற்ற விதைகளைப் பயன்படுத்துங்கள்."
+  - source: TN-MOS
+    text:
+      en: "Remove and destroy infected plants."
+      kn: "ಸೋಂಕಿತ ಗಿಡಗಳನ್ನು ತೆಗೆದು ನಾಶಮಾಡಿ."
+      hi: "संक्रमित पौधों को हटाकर नष्ट करें।"
+      ta: "பாதிக்கப்பட்ட செடிகளை அகற்றி அழித்துவிடுங்கள்."
+  - source: TN-MOS
+    text:
+      en: "Practise crop rotation."
+      kn: "ಬೆಳೆ ಸರದಿ ಅನುಸರಿಸಿ."
+      hi: "फसल चक्र अपनाएँ।"
+      ta: "பயிர் சுழற்சியைப் பின்பற்றுங்கள்."
+  - source: RUT-TOBRFV
+    text:
+      en: "Wash hands and disinfect tools before handling plants; remove plants that show symptoms."
+      kn: "ಗಿಡಗಳನ್ನು ಮುಟ್ಟುವ ಮೊದಲು ಕೈ ತೊಳೆಯಿರಿ ಮತ್ತು ಉಪಕರಣಗಳನ್ನು ಸೋಂಕುರಹಿತಗೊಳಿಸಿ; ಲಕ್ಷಣಗಳಿರುವ ಗಿಡಗಳನ್ನು ತೆಗೆದುಹಾಕಿ."
+      hi: "पौधों को छूने से पहले हाथ धोएँ और औज़ारों को कीटाणुरहित करें; लक्षण दिखाने वाले पौधों को हटा दें।"
+      ta: "செடிகளைத் தொடும் முன் கைகளைக் கழுவி, கருவிகளைக் கிருமிநீக்கம் செய்யுங்கள்; அறிகுறி தெரியும் செடிகளை அகற்றுங்கள்."
+chemical_policy: none
+chemical: []
+loss:
+  type: yield
+  cap_pct: 90
+  slope: null
+  source_text: "Univ. of Illinois RPD 917, 1988. Not computed: systemic, severity not measured"
+storage_loss_text: null
+control_efficacy: 0

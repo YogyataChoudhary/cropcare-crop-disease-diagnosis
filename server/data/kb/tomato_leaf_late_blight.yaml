@@ -1,0 +1,56 @@
+class_id: tomato_leaf_late_blight
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "A fast-spreading disease that causes large, dark, water-soaked patches on leaves, often with white growth underneath in damp weather."
+  kn: "ವೇಗವಾಗಿ ಹರಡುವ ರೋಗ; ಎಲೆಗಳ ಮೇಲೆ ದೊಡ್ಡ, ಕಪ್ಪು, ನೀರಿನಲ್ಲಿ ನೆನೆದಂತಹ ಕಲೆಗಳು ಉಂಟಾಗುತ್ತವೆ; ತೇವದ ಹವಾಮಾನದಲ್ಲಿ ಎಲೆಯ ಕೆಳಭಾಗದಲ್ಲಿ ಬಿಳಿ ಬೂಸ್ಟು ಕಾಣಬಹುದು."
+  hi: "तेज़ी से फैलने वाला रोग जिसमें पत्तियों पर बड़े, गहरे, पानी से भीगे जैसे धब्बे बनते हैं; नम मौसम में पत्ती के नीचे अक्सर सफ़ेद फफूंद दिखती है।"
+  ta: "வேகமாகப் பரவும் நோய்; இலைகளில் பெரிய, கருமையான, நீரில் நனைந்தது போன்ற திட்டுகள் தோன்றும்; ஈரமான காலநிலையில் இலையின் அடியில் வெண்ணிறப் பூஞ்சை வளர்ச்சி காணப்படலாம்."
+cultural:
+  - source: TN-LB
+    text:
+      en: "Provide proper drainage; do not let water stand in the field."
+      kn: "ಹೊಲದಲ್ಲಿ ಸರಿಯಾದ ನೀರು ಬಸಿಯುವ ವ್ಯವಸ್ಥೆ ಮಾಡಿ; ನೀರು ನಿಲ್ಲಲು ಬಿಡಬೇಡಿ."
+      hi: "खेत में पानी की उचित निकासी रखें; पानी जमा न होने दें।"
+      ta: "வயலில் சரியான வடிகால் வசதி செய்யுங்கள்; நீர் தேங்க விடாதீர்கள்."
+  - source: TN-LB
+    text:
+      en: "Practise crop rotation."
+      kn: "ಬೆಳೆ ಸರದಿ ಅನುಸರಿಸಿ."
+      hi: "फसल चक्र अपनाएँ।"
+      ta: "பயிர் சுழற்சியைப் பின்பற்றுங்கள்."
+  - source: TN-LB
+    text:
+      en: "Apply Trichoderma asperellum to the soil at 1 kg/acre."
+      kn: "ಮಣ್ಣಿಗೆ Trichoderma asperellum ಅನ್ನು 1 kg/acre ಪ್ರಮಾಣದಲ್ಲಿ ಹಾಕಿ."
+      hi: "मिट्टी में Trichoderma asperellum 1 kg/acre की दर से डालें।"
+      ta: "மண்ணில் Trichoderma asperellum-ஐ 1 kg/acre என்ற அளவில் இடுங்கள்."
+chemical_policy: list
+chemical:
+  - active: "Cymoxanil + Mancozeb"
+    formulation: "8% + 64% WP"
+    dose: "1500 g per ha"
+    phi_days: 10
+    cibrc: confirmed
+    source: CIB-F26
+    cibrc_source: CIB-F26
+  - active: "Cyazofamid"
+    formulation: "34.5% SC"
+    dose: "80 ml per acre"
+    phi_days: 3
+    cibrc: confirmed
+    source: TN-LB
+    cibrc_source: CIB-F26
+  - active: "Mancozeb"
+    formulation: "35% SC"
+    dose: "1000 g per acre"
+    phi_days: 10
+    cibrc: confirmed
+    source: TN-LB
+    cibrc_source: CIB-F26
+loss:
+  type: yield
+  cap_pct: 79
+  slope: null
+  source_text: "Sandeep Kumar et al. 2022, ICAR-IIHR (75.5 to 79.5% on susceptible hybrids)"
+storage_loss_text: null
+control_efficacy: 0.6

@@ -1,0 +1,48 @@
+# Appendix A.1: last two steps follow TNAU Fusarium wilt guidance (no Indian Verticillium page found).
+class_id: tomato_leaf_verticillium_wilt
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "A soil-borne fungal disease. Lower leaves turn yellow in V-shaped patches and wilt, and the inside of the stem turns brown."
+  kn: "ಮಣ್ಣಿನಿಂದ ಹರಡುವ ಶಿಲೀಂಧ್ರ ರೋಗ. ಕೆಳಗಿನ ಎಲೆಗಳು V-ಆಕಾರದಲ್ಲಿ ಹಳದಿಯಾಗಿ ಬಾಡುತ್ತವೆ ಮತ್ತು ಕಾಂಡದ ಒಳಭಾಗ ಕಂದು ಬಣ್ಣಕ್ಕೆ ತಿರುಗುತ್ತದೆ."
+  hi: "मिट्टी से फैलने वाला फफूंद रोग। निचली पत्तियाँ V-आकार में पीली पड़कर मुरझाती हैं और तने का भीतरी भाग भूरा हो जाता है।"
+  ta: "மண் மூலம் பரவும் பூஞ்சை நோய். கீழ் இலைகள் V வடிவில் மஞ்சளாகி வாடும்; தண்டின் உட்பகுதி பழுப்பு நிறமாகும்."
+cultural:
+  - source: UC-VW
+    text:
+      en: "Grow resistant (race 1) varieties."
+      kn: "ನಿರೋಧಕ (ರೇಸ್ 1) ತಳಿಗಳನ್ನು ಬೆಳೆಸಿ."
+      hi: "प्रतिरोधी (रेस 1) किस्में उगाएँ।"
+      ta: "எதிர்ப்புத் திறன் கொண்ட (race 1) ரகங்களைப் பயிரிடுங்கள்."
+  - source: UC-VW
+    text:
+      en: "Rotate with cereals such as maize."
+      kn: "ಮೆಕ್ಕೆಜೋಳದಂತಹ ಧಾನ್ಯ ಬೆಳೆಗಳೊಂದಿಗೆ ಬೆಳೆ ಸರದಿ ಮಾಡಿ."
+      hi: "मक्का जैसी अनाज फसलों के साथ फसल चक्र अपनाएँ।"
+      ta: "மக்காச்சோளம் போன்ற தானியப் பயிர்களுடன் பயிர் சுழற்சி செய்யுங்கள்."
+  - source: UC-VW
+    text:
+      en: "Wash soil off equipment before moving it between fields."
+      kn: "ಒಂದು ಹೊಲದಿಂದ ಇನ್ನೊಂದಕ್ಕೆ ಕೊಂಡೊಯ್ಯುವ ಮೊದಲು ಉಪಕರಣಗಳಿಂದ ಮಣ್ಣನ್ನು ತೊಳೆಯಿರಿ."
+      hi: "एक खेत से दूसरे खेत में ले जाने से पहले उपकरणों से मिट्टी धो लें।"
+      ta: "ஒரு வயலில் இருந்து மற்றொன்றுக்குக் கொண்டு செல்லும் முன் கருவிகளில் உள்ள மண்ணைக் கழுவுங்கள்."
+  - source: TN-FW
+    text:
+      en: "Solarise the soil and remove infected plants."
+      kn: "ಮಣ್ಣಿನ ಸೌರೀಕರಣ ಮಾಡಿ ಮತ್ತು ಸೋಂಕಿತ ಗಿಡಗಳನ್ನು ತೆಗೆದುಹಾಕಿ."
+      hi: "मिट्टी का सौरीकरण करें और संक्रमित पौधों को हटाएँ।"
+      ta: "மண்ணைச் சூரிய வெப்பத்தால் நேர்த்தி செய்து, பாதிக்கப்பட்ட செடிகளை அகற்றுங்கள்."
+  - source: TN-FW
+    text:
+      en: "Dip seedling roots in Bacillus subtilis 5 g/L before transplanting."
+      kn: "ನಾಟಿ ಮಾಡುವ ಮೊದಲು ಸಸಿಗಳ ಬೇರುಗಳನ್ನು Bacillus subtilis 5 g/L ದ್ರಾವಣದಲ್ಲಿ ಅದ್ದಿ."
+      hi: "रोपाई से पहले पौध की जड़ों को Bacillus subtilis 5 g/L घोल में डुबोएँ।"
+      ta: "நடவுக்கு முன் நாற்றுகளின் வேர்களை Bacillus subtilis 5 g/L கரைசலில் நனையுங்கள்."
+chemical_policy: none
+chemical: []
+loss:
+  type: yield
+  cap_pct: null
+  slope: null
+  source_text: null
+storage_loss_text: null
+control_efficacy: 0

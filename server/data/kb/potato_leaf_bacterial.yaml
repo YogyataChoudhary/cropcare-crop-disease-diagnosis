@@ -1,0 +1,48 @@
+class_id: potato_leaf_bacterial
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "A bacterial infection, such as bacterial wilt, that makes plants wilt and leaves turn yellow. It spreads through infected seed tubers, soil and water."
+  kn: "ಗಿಡಗಳು ಬಾಡುವಂತೆ ಮತ್ತು ಎಲೆಗಳು ಹಳದಿಯಾಗುವಂತೆ ಮಾಡುವ ಬ್ಯಾಕ್ಟೀರಿಯಾ ಸೋಂಕು (ಉದಾ. ಬ್ಯಾಕ್ಟೀರಿಯಾ ಸೊರಗು ರೋಗ). ಇದು ಸೋಂಕಿತ ಬೀಜ ಗೆಡ್ಡೆಗಳು, ಮಣ್ಣು ಮತ್ತು ನೀರಿನ ಮೂಲಕ ಹರಡುತ್ತದೆ."
+  hi: "जीवाणु संक्रमण (जैसे जीवाणु म्लानि) जिससे पौधे मुरझाते हैं और पत्तियाँ पीली पड़ती हैं। यह संक्रमित बीज कंदों, मिट्टी और पानी से फैलता है।"
+  ta: "செடிகள் வாடவும் இலைகள் மஞ்சளாகவும் காரணமான பாக்டீரியா தொற்று (எ.கா. பாக்டீரிய வாடல் நோய்). இது பாதிக்கப்பட்ட விதைக் கிழங்குகள், மண், நீர் மூலம் பரவும்."
+cultural:
+  - source: NHB-POT
+    text:
+      en: "Use disease-free seed tubers from disease-free areas."
+      kn: "ರೋಗಮುಕ್ತ ಪ್ರದೇಶಗಳಿಂದ ತಂದ ರೋಗಮುಕ್ತ ಬೀಜ ಗೆಡ್ಡೆಗಳನ್ನು ಬಳಸಿ."
+      hi: "रोगमुक्त क्षेत्रों से लाए गए रोगमुक्त बीज कंदों का उपयोग करें।"
+      ta: "நோயற்ற பகுதிகளில் இருந்து பெற்ற நோயற்ற விதைக் கிழங்குகளைப் பயன்படுத்துங்கள்."
+  - source: NHB-POT
+    text:
+      en: "Plant whole seed tubers; do not cut them."
+      kn: "ಬೀಜ ಗೆಡ್ಡೆಗಳನ್ನು ಕತ್ತರಿಸದೆ ಸಂಪೂರ್ಣವಾಗಿ ನೆಡಿ."
+      hi: "पूरे बीज कंद लगाएँ; उन्हें काटें नहीं।"
+      ta: "விதைக் கிழங்குகளை வெட்டாமல் முழுதாக நடுங்கள்."
+  - source: NHB-POT
+    text:
+      en: "Follow a 2 to 3 year rotation with maize, cereals, onion or garlic."
+      kn: "ಮೆಕ್ಕೆಜೋಳ, ಧಾನ್ಯಗಳು, ಈರುಳ್ಳಿ ಅಥವಾ ಬೆಳ್ಳುಳ್ಳಿಯೊಂದಿಗೆ 2 ರಿಂದ 3 ವರ್ಷಗಳ ಬೆಳೆ ಸರದಿ ಅನುಸರಿಸಿ."
+      hi: "मक्का, अनाज, प्याज या लहसुन के साथ 2 से 3 साल का फसल चक्र अपनाएँ।"
+      ta: "மக்காச்சோளம், தானியங்கள், வெங்காயம் அல்லது பூண்டுடன் 2 முதல் 3 ஆண்டு பயிர் சுழற்சியைப் பின்பற்றுங்கள்."
+  - source: NHB-POT
+    text:
+      en: "Avoid excess irrigation and excess nitrogen."
+      kn: "ಅತಿಯಾದ ನೀರಾವರಿ ಮತ್ತು ಅತಿಯಾದ ಸಾರಜನಕವನ್ನು ತಪ್ಪಿಸಿ."
+      hi: "अधिक सिंचाई और अधिक नाइट्रोजन से बचें।"
+      ta: "அதிகப்படியான நீர்ப்பாசனத்தையும் அதிகப்படியான தழைச்சத்தையும் தவிருங்கள்."
+chemical_policy: list
+chemical:
+  - active: "Stable bleaching powder"
+    formulation: "Powder"
+    dose: "12 kg per ha, mixed with fertiliser in the furrows"
+    phi_days: null
+    cibrc: not_confirmed
+    source: NHB-POT
+    cibrc_source: CIB-F26
+loss:
+  type: yield
+  cap_pct: 80
+  slope: null
+  source_text: "Frontiers in Plant Science 2023"
+storage_loss_text: null
+control_efficacy: 0.3

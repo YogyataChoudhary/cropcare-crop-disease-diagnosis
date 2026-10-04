@@ -1,0 +1,75 @@
+# Appendix A.1: chemical lines control the whitefly vector only. Severity not measured (systemic), so no impact is computed.
+class_id: tomato_leaf_yellow_leaf_curl_virus
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "A virus spread by whiteflies. Leaves curl upwards, turn yellow at the edges and stay small; plants are stunted."
+  kn: "ಬಿಳಿನೊಣದಿಂದ ಹರಡುವ ವೈರಸ್ ರೋಗ. ಎಲೆಗಳು ಮೇಲ್ಮುಖವಾಗಿ ಮುದುಡುತ್ತವೆ, ಅಂಚುಗಳಲ್ಲಿ ಹಳದಿಯಾಗುತ್ತವೆ ಮತ್ತು ಚಿಕ್ಕದಾಗಿರುತ್ತವೆ; ಗಿಡಗಳು ಕುಂಠಿತಗೊಳ್ಳುತ್ತವೆ."
+  hi: "सफ़ेद मक्खी से फैलने वाला विषाणु रोग। पत्तियाँ ऊपर की ओर मुड़ जाती हैं, किनारों से पीली पड़ती हैं और छोटी रह जाती हैं; पौधे बौने रह जाते हैं।"
+  ta: "வெள்ளை ஈக்களால் பரவும் வைரஸ் நோய். இலைகள் மேல்நோக்கிச் சுருண்டு, ஓரங்களில் மஞ்சளாகி, சிறியதாகவே இருக்கும்; செடிகள் குட்டையாகும்."
+cultural:
+  - source: TN-TLCV
+    text:
+      en: "Raise seedlings in a protected, insect-proof nursery."
+      kn: "ಸಸಿಗಳನ್ನು ಸಂರಕ್ಷಿತ, ಕೀಟ ನಿರೋಧಕ ನರ್ಸರಿಯಲ್ಲಿ ಬೆಳೆಸಿ."
+      hi: "पौध को संरक्षित, कीट-रोधी नर्सरी में तैयार करें।"
+      ta: "நாற்றுகளைப் பாதுகாக்கப்பட்ட, பூச்சி புகாத நாற்றங்காலில் வளருங்கள்."
+  - source: TN-TLCV
+    text:
+      en: "Grow a barrier crop of maize or sorghum around the field."
+      kn: "ಹೊಲದ ಸುತ್ತ ಮೆಕ್ಕೆಜೋಳ ಅಥವಾ ಜೋಳದ ತಡೆ ಬೆಳೆ ಬೆಳೆಸಿ."
+      hi: "खेत के चारों ओर मक्का या ज्वार की अवरोधक फसल लगाएँ।"
+      ta: "வயலைச் சுற்றி மக்காச்சோளம் அல்லது சோளத்தைத் தடுப்புப் பயிராக வளருங்கள்."
+  - source: TN-TLCV
+    text:
+      en: "Use disease-free seed and remove the weed host Abutilon indicum."
+      kn: "ರೋಗಮುಕ್ತ ಬೀಜ ಬಳಸಿ ಮತ್ತು ಆತಿಥೇಯ ಕಳೆ Abutilon indicum ಅನ್ನು ತೆಗೆದುಹಾಕಿ."
+      hi: "रोगमुक्त बीज का उपयोग करें और परपोषी खरपतवार Abutilon indicum (कंघी) को हटाएँ।"
+      ta: "நோயற்ற விதைகளைப் பயன்படுத்துங்கள்; களைச்செடி Abutilon indicum (துத்தி)-ஐ அகற்றுங்கள்."
+  - source: TN-TLCV
+    text:
+      en: "Uproot and destroy diseased plants."
+      kn: "ರೋಗಪೀಡಿತ ಗಿಡಗಳನ್ನು ಕಿತ್ತು ನಾಶಮಾಡಿ."
+      hi: "रोगग्रस्त पौधों को उखाड़कर नष्ट करें।"
+      ta: "நோயுற்ற செடிகளைப் பிடுங்கி அழித்துவிடுங்கள்."
+  - source: TN-WF
+    text:
+      en: "Set up yellow sticky traps at 12/ha to catch whiteflies."
+      kn: "ಬಿಳಿನೊಣಗಳನ್ನು ಹಿಡಿಯಲು 12/ha ಪ್ರಮಾಣದಲ್ಲಿ ಹಳದಿ ಅಂಟು ಬಲೆಗಳನ್ನು ಇಡಿ."
+      hi: "सफ़ेद मक्खी पकड़ने के लिए 12/ha की दर से पीले चिपचिपे ट्रैप लगाएँ।"
+      ta: "வெள்ளை ஈக்களைப் பிடிக்க 12/ha என்ற அளவில் மஞ்சள் ஒட்டுப் பொறிகளை வையுங்கள்."
+  - source: TN-WF
+    text:
+      en: "The sprays below control the whitefly that spreads the virus; no spray cures an infected plant."
+      kn: "ಕೆಳಗಿನ ಸಿಂಪಡಣೆಗಳು ವೈರಸ್ ಹರಡುವ ಬಿಳಿನೊಣವನ್ನು ನಿಯಂತ್ರಿಸುತ್ತವೆ; ಯಾವುದೇ ಸಿಂಪಡಣೆ ಸೋಂಕಿತ ಗಿಡವನ್ನು ಗುಣಪಡಿಸುವುದಿಲ್ಲ."
+      hi: "नीचे दिए गए छिड़काव वायरस फैलाने वाली सफ़ेद मक्खी को नियंत्रित करते हैं; कोई भी छिड़काव संक्रमित पौधे को ठीक नहीं करता।"
+      ta: "கீழே உள்ள தெளிப்புகள் வைரஸைப் பரப்பும் வெள்ளை ஈயைக் கட்டுப்படுத்துகின்றன; எந்தத் தெளிப்பும் பாதிக்கப்பட்ட செடியைக் குணப்படுத்தாது."
+chemical_policy: list
+chemical:
+  - active: "Imidacloprid"
+    formulation: "17.8% SL"
+    dose: "3 ml per 10 L water"
+    phi_days: 3
+    cibrc: confirmed
+    source: TN-WF
+    cibrc_source: CIB-I26
+  - active: "Spiromesifen"
+    formulation: "22.9% SC"
+    dose: "1.25 ml per L water"
+    phi_days: 3
+    cibrc: confirmed
+    source: TN-WF
+    cibrc_source: CIB-I26
+  - active: "Thiamethoxam"
+    formulation: "25% WG"
+    dose: "200 g per ha"
+    phi_days: 5
+    cibrc: confirmed
+    source: CIB-I26
+    cibrc_source: CIB-I26
+loss:
+  type: yield
+  cap_pct: 98
+  slope: null
+  source_text: "Keerthana et al. 2024 (98.43% when infected at 30 DAT). Not computed: systemic, severity not measured"
+storage_loss_text: null
+control_efficacy: 0

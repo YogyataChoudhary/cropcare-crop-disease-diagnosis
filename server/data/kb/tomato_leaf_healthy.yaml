@@ -1,0 +1,29 @@
+class_id: tomato_leaf_healthy
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "No disease or pest was found on this leaf. Keep following good practices to protect the crop."
+  kn: "ಈ ಎಲೆಯಲ್ಲಿ ಯಾವುದೇ ರೋಗ ಅಥವಾ ಕೀಟ ಕಂಡುಬಂದಿಲ್ಲ. ಬೆಳೆಯನ್ನು ರಕ್ಷಿಸಲು ಉತ್ತಮ ಕೃಷಿ ಪದ್ಧತಿಗಳನ್ನು ಮುಂದುವರಿಸಿ."
+  hi: "इस पत्ती पर कोई रोग या कीट नहीं मिला। फसल की रक्षा के लिए अच्छी कृषि पद्धतियाँ अपनाते रहें।"
+  ta: "இந்த இலையில் நோயோ பூச்சியோ காணப்படவில்லை. பயிரைப் பாதுகாக்க நல்ல வேளாண் முறைகளைத் தொடர்ந்து பின்பற்றுங்கள்."
+cultural:
+  - source: TN-TOM
+    text:
+      en: "Treat seed with Trichoderma viride 4 g/kg or Pseudomonas fluorescens 10 g/kg."
+      kn: "ಬೀಜವನ್ನು Trichoderma viride 4 g/kg ಅಥವಾ Pseudomonas fluorescens 10 g/kg ನಿಂದ ಉಪಚರಿಸಿ."
+      hi: "बीज को Trichoderma viride 4 g/kg या Pseudomonas fluorescens 10 g/kg से उपचारित करें।"
+      ta: "விதையை Trichoderma viride 4 g/kg அல்லது Pseudomonas fluorescens 10 g/kg கொண்டு நேர்த்தி செய்யுங்கள்."
+  - source: TN-TOM
+    text:
+      en: "Set up yellow sticky traps at 12/ha to monitor pests."
+      kn: "ಕೀಟಗಳ ಮೇಲ್ವಿಚಾರಣೆಗಾಗಿ 12/ha ಪ್ರಮಾಣದಲ್ಲಿ ಹಳದಿ ಅಂಟು ಬಲೆಗಳನ್ನು ಇಡಿ."
+      hi: "कीटों की निगरानी के लिए 12/ha की दर से पीले चिपचिपे ट्रैप लगाएँ।"
+      ta: "பூச்சிகளைக் கண்காணிக்க 12/ha என்ற அளவில் மஞ்சள் ஒட்டுப் பொறிகளை வையுங்கள்."
+chemical_policy: none
+chemical: []
+loss:
+  type: none
+  cap_pct: null
+  slope: null
+  source_text: null
+storage_loss_text: null
+control_efficacy: 0

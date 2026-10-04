@@ -1,0 +1,49 @@
+class_id: potato_leaf_early_blight
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "A fungal disease that causes brown spots with rings, mostly on older leaves."
+  kn: "ಮುಖ್ಯವಾಗಿ ಹಳೆಯ ಎಲೆಗಳ ಮೇಲೆ ಉಂಗುರಗಳಿರುವ ಕಂದು ಚುಕ್ಕೆಗಳನ್ನು ಉಂಟುಮಾಡುವ ಶಿಲೀಂಧ್ರ ರೋಗ."
+  hi: "एक फफूंद रोग जिसमें मुख्य रूप से पुरानी पत्तियों पर छल्लेदार भूरे धब्बे बनते हैं।"
+  ta: "பெரும்பாலும் முதிர்ந்த இலைகளில் வளையங்களுடன் கூடிய பழுப்புப் புள்ளிகளை உண்டாக்கும் பூஞ்சை நோய்."
+cultural:
+  - source: NHB-POT
+    text:
+      en: "Plant disease-free seed tubers."
+      kn: "ರೋಗಮುಕ್ತ ಬೀಜ ಗೆಡ್ಡೆಗಳನ್ನು ನೆಡಿ."
+      hi: "रोगमुक्त बीज कंद लगाएँ।"
+      ta: "நோயற்ற விதைக் கிழங்குகளை நடுங்கள்."
+  - source: NHB-POT
+    text:
+      en: "Apply nitrogen fertiliser in balanced amounts."
+      kn: "ಸಾರಜನಕ ಗೊಬ್ಬರವನ್ನು ಸಮತೋಲಿತ ಪ್ರಮಾಣದಲ್ಲಿ ನೀಡಿ."
+      hi: "नाइट्रोजन उर्वरक संतुलित मात्रा में दें।"
+      ta: "தழைச்சத்து உரத்தைச் சரியான அளவில் இடுங்கள்."
+  - source: NHB-POT
+    text:
+      en: "Do not grow potato near crops of the same family, such as tomato, brinjal or chilli."
+      kn: "ಟೊಮೇಟೊ, ಬದನೆ ಅಥವಾ ಮೆಣಸಿನಕಾಯಿಯಂತಹ ಅದೇ ಕುಟುಂಬದ ಬೆಳೆಗಳ ಹತ್ತಿರ ಆಲೂಗಡ್ಡೆ ಬೆಳೆಯಬೇಡಿ."
+      hi: "आलू को टमाटर, बैंगन या मिर्च जैसी उसी कुल की फसलों के पास न उगाएँ।"
+      ta: "தக்காளி, கத்தரி, மிளகாய் போன்ற அதே குடும்பப் பயிர்களுக்கு அருகில் உருளைக்கிழங்கைப் பயிரிடாதீர்கள்."
+chemical_policy: list
+chemical:
+  - active: "Mancozeb"
+    formulation: "75% WP"
+    dose: "2 g per L water at 45, 60 and 75 days after planting"
+    phi_days: null
+    cibrc: confirmed
+    source: TN-POT
+    cibrc_source: CIB-F26
+  - active: "Copper oxychloride"
+    formulation: "50% WP"
+    dose: "2.5 kg per ha"
+    phi_days: null
+    cibrc: confirmed
+    source: CIB-F26
+    cibrc_source: CIB-F26
+loss:
+  type: yield
+  cap_pct: 40
+  slope: 0.26
+  source_text: "Bansode et al. 2020 (cap); Yellareddygari et al. 2018 (slope 0.20 to 0.32, midpoint)"
+storage_loss_text: null
+control_efficacy: 0.6

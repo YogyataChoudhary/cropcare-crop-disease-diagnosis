@@ -1,0 +1,222 @@
+# Knowledge base sources (03 Data Model 5.1; 01 TDD 8.1 and Appendix A).
+# Keys are referenced by `source` / `cibrc_source` in server/data/kb/<class_id>.yaml.
+# CIBRC list entries carry `list_date`; the app shows it next to the CIBRC status.
+# Re-verification record: docs/checklists/cibrc_verification.md
+
+TN-EB:
+  title: "TNAU Agritech Portal: Tomato early blight"
+  publisher: "Tamil Nadu Agricultural University"
+  url: "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_2.html"
+  region: india
+  accessed: "2026-09-26"
+  list_date: null
+TN-SLS:
+  title: "TNAU Agritech Portal: Tomato Septoria leaf spot"
+  publisher: "Tamil Nadu Agricultural University"
+  url: "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_4.html"
+  region: india
+  accessed: "2026-09-26"
+  list_date: null
+TN-TLCV:
+  title: "TNAU Agritech Portal: Tomato leaf curl virus"
+  publisher: "Tamil Nadu Agricultural University"
+  url: "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_6.html"
+  region: india
+  accessed: "2026-09-26"
+  list_date: null
+TN-LB:
+  title: "TNAU Agritech Portal: Tomato late blight"
+  publisher: "Tamil Nadu Agricultural University"
+  url: "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_8.html"
+  region: india
+  accessed: "2026-09-26"
+  list_date: null
+TN-BLS:
+  title: "TNAU Agritech Portal: Tomato bacterial leaf spot"
+  publisher: "Tamil Nadu Agricultural University"
+  url: "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_11.html"
+  region: india
+  accessed: "2026-09-26"
+  list_date: null
+TN-MOS:
+  title: "TNAU Agritech Portal: Tomato mosaic"
+  publisher: "Tamil Nadu Agricultural University"
+  url: "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_12.html"
+  region: india
+  accessed: "2026-09-26"
+  list_date: null
+TN-FW:
+  title: "TNAU Agritech Portal: Tomato Fusarium wilt"
+  publisher: "Tamil Nadu Agricultural University"
+  url: "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_3.html"
+  region: india
+  accessed: "2026-09-26"
+  list_date: null
+TN-TOM:
+  title: "TNAU Agritech Portal: Tomato cultivation (horticulture)"
+  publisher: "Tamil Nadu Agricultural University"
+  url: "https://agritech.tnau.ac.in/horticulture/horti_vegetables_tomato.html"
+  region: india
+  accessed: "2026-09-26"
+  list_date: null
+TN-WF:
+  title: "TNAU Agritech Portal: Tomato whitefly"
+  publisher: "Tamil Nadu Agricultural University"
+  url: "https://agritech.tnau.ac.in/crop_protection/tomato/tomato_4.html"
+  region: india
+  accessed: "2026-09-26"
+  list_date: null
+TN-MITE:
+  title: "TNAU Agritech Portal: Tomato red spider mite"
+  publisher: "Tamil Nadu Agricultural University"
+  url: "https://agritech.tnau.ac.in/crop_protection/tomato/tomato_7.html"
+  region: india
+  accessed: "2026-09-26"
+  list_date: null
+TN-POT:
+  title: "TNAU Agritech Portal: Potato cultivation (horticulture)"
+  publisher: "Tamil Nadu Agricultural University"
+  url: "https://agritech.tnau.ac.in/horticulture/horti_vegetables_potato.html"
+  region: india
+  accessed: "2026-09-26"
+  list_date: null
+TN-POTLB:
+  title: "TNAU Agritech Portal: Potato late blight"
+  publisher: "Tamil Nadu Agricultural University"
+  url: "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_veg_potato_1.html"
+  region: india
+  accessed: "2026-09-26"
+  list_date: null
+TN-POTTC:
+  title: "TNAU Agritech Portal: Potato leaf-eating caterpillar"
+  publisher: "Tamil Nadu Agricultural University"
+  url: "https://agritech.tnau.ac.in/crop_protection/potato/potato_4.html"
+  region: india
+  accessed: "2026-09-26"
+  list_date: null
+TN-FAW:
+  title: "TNAU Agritech Portal: Maize fall armyworm"
+  publisher: "Tamil Nadu Agricultural University"
+  url: "https://agritech.tnau.ac.in/crop_protection/maize/crop_prot_maize_fall_armyworm.html"
+  region: india
+  accessed: "2026-09-26"
+  list_date: null
+TN-RUST:
+  title: "TNAU Agritech Portal: Maize rust"
+  publisher: "Tamil Nadu Agricultural University"
+  url: "https://agritech.tnau.ac.in/crop_protection/maize_disease_new/maize_4.html"
+  region: india
+  accessed: "2026-09-26"
+  list_date: null
+TN-TLB:
+  title: "TNAU Agritech Portal: Maize turcicum leaf blight"
+  publisher: "Tamil Nadu Agricultural University"
+  url: "https://agritech.tnau.ac.in/crop_protection/maize_disease_new/maize_2.html"
+  region: india
+  accessed: "2026-09-26"
+  list_date: null
+TNDA-MZ:
+  title: "Crop Production Guide: Maize"
+  publisher: "Department of Agriculture, Government of Tamil Nadu"
+  url: "https://tnagriculture.in/dashboard/CPG/02_%20Maize.pdf"
+  region: india
+  accessed: "2026-09-26"
+  list_date: null
+IIMR:
+  title: "Maize pest management advisory"
+  publisher: "ICAR-Indian Institute of Maize Research"
+  url: "https://iimr.icar.gov.in/?page_id=146"
+  region: india
+  accessed: "2026-09-26"
+  list_date: null
+NHB-POT:
+  title: "Potato: package of practices"
+  publisher: "National Horticulture Board"
+  url: "https://nhb.gov.in/pdf/vegetable/potato/pot002.pdf"
+  region: india
+  accessed: "2026-09-26"
+  list_date: null
+
+# CIBRC "Major Uses of Pesticides" lists.
+# CIB-F26 / CIB-I26 / CIB-BI26 are the lists current on ppqs.gov.in at the phase 4
+# re-verification (4 Oct 2026) and are the reference for every `cibrc` status.
+# CIB-F24 and CIB-I15 are the research-pass references (TDD Appendix A), kept for history.
+CIB-F26:
+  title: "CIBRC Major Uses of Pesticides: Fungicides (up to 31.03.2026)"
+  publisher: "Central Insecticides Board & Registration Committee, Government of India"
+  url: "https://ppqs.gov.in/sites/default/files/2._chemical_mup_fungicide_as_on_31.03.2026_0.pdf"
+  region: india
+  accessed: "2026-10-04"
+  list_date: "2026-03-31"
+CIB-I26:
+  title: "CIBRC Major Uses of Pesticides: Insecticides (up to 31.03.2026)"
+  publisher: "Central Insecticides Board & Registration Committee, Government of India"
+  url: "https://ppqs.gov.in/sites/default/files/updated_mup_insecticide_as_on_31.03.2026_c.pdf"
+  region: india
+  accessed: "2026-10-04"
+  list_date: "2026-03-31"
+CIB-BI26:
+  title: "CIBRC Major Uses of Pesticides: Bio-insecticides (up to 31.03.2026)"
+  publisher: "Central Insecticides Board & Registration Committee, Government of India"
+  url: "https://ppqs.gov.in/sites/default/files/6._mup_bio_insecticide_31.03.2026.pdf"
+  region: india
+  accessed: "2026-10-04"
+  list_date: "2026-03-31"
+CIB-F24:
+  title: "CIBRC Major Uses of Pesticides: Fungicides (up to 31.03.2024)"
+  publisher: "Central Insecticides Board & Registration Committee, Government of India"
+  url: "https://ppqs.gov.in/sites/default/files/fungicides_31.03.2024.pdf"
+  region: india
+  accessed: "2026-10-04"
+  list_date: "2024-03-31"
+CIB-I15:
+  title: "CIBRC Major Uses of Insecticides (up to 31.08.2015, TNAU mirror)"
+  publisher: "Central Insecticides Board & Registration Committee, Government of India"
+  url: "https://agritech.tnau.ac.in/crop_protection/pdf/mupi2012%20(1).pdf"
+  region: india
+  accessed: "2026-09-26"
+  list_date: "2015-08-31"
+
+# Non-Indian extension sources: used only where no Indian source was found (TDD 8.1 rule 3).
+UMN-LM:
+  title: "Tomato leaf mold"
+  publisher: "University of Minnesota Extension"
+  url: "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+  region: non_india
+  accessed: "2026-09-26"
+  list_date: null
+SL-TS:
+  title: "Potential chemical control for target spot disease of tomato caused by Corynespora cassiicola"
+  publisher: "Herald Open Access"
+  url: "https://heraldopenaccess.us/openaccess/potential-chemical-control-for-target-spot-disease-of-tomato-caused-by-corynespora-cassiicola"
+  region: non_india
+  accessed: "2026-09-26"
+  list_date: null
+UC-VW:
+  title: "UC IPM: Tomato Verticillium wilt"
+  publisher: "University of California Agriculture and Natural Resources"
+  url: "https://ipm.ucanr.edu/agriculture/tomato/verticillium-wilt/"
+  region: non_india
+  accessed: "2026-09-26"
+  list_date: null
+RUT-TOBRFV:
+  title: "Understanding tomato brown rugose fruit virus"
+  publisher: "Rutgers Plant and Pest Advisory"
+  url: "https://plant-pest-advisory.rutgers.edu/understanding-tomato-brown-rugose-fruit-virus/"
+  region: non_india
+  accessed: "2026-09-26"
+  list_date: null
+PW-GLS:
+  title: "Plantwise factsheet: Maize grey leaf spot"
+  publisher: "CABI Plantwise"
+  url: "https://factsheetadmin.plantwise.org/Uploads/PDFs/20147801404.pdf"
+  region: non_india
+  accessed: "2026-09-26"
+  list_date: null
+PNW-BS:
+  title: "PNW Plant Disease Management Handbook: Potato blackspot bruise"
+  publisher: "Pacific Northwest Extension"
+  url: "https://pnwhandbooks.org/node/3318/print"
+  region: non_india
+  accessed: "2026-09-26"
+  list_date: null

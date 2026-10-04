@@ -1,0 +1,36 @@
+# Appendix A.1: no Indian dose found.
+class_id: tomato_leaf_target_spot
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "A fungal disease that causes brown spots with light and dark rings, which can merge and make leaves fall early."
+  kn: "ತಿಳಿ ಮತ್ತು ಗಾಢ ಉಂಗುರಗಳಿರುವ ಕಂದು ಚುಕ್ಕೆಗಳನ್ನು ಉಂಟುಮಾಡುವ ಶಿಲೀಂಧ್ರ ರೋಗ; ಚುಕ್ಕೆಗಳು ಒಂದಾಗಿ ಎಲೆಗಳು ಬೇಗ ಉದುರಬಹುದು."
+  hi: "एक फफूंद रोग जिसमें हल्के और गहरे छल्लों वाले भूरे धब्बे बनते हैं; ये आपस में मिल सकते हैं और पत्तियाँ जल्दी गिर सकती हैं।"
+  ta: "வெளிர் மற்றும் அடர் வளையங்களுடன் கூடிய பழுப்புப் புள்ளிகளை உண்டாக்கும் பூஞ்சை நோய்; புள்ளிகள் ஒன்றிணைந்து இலைகள் முன்கூட்டியே உதிரலாம்."
+cultural:
+  - source: SL-TS
+    text:
+      en: "Remove affected plants and weeds that can host the disease."
+      kn: "ರೋಗಪೀಡಿತ ಗಿಡಗಳನ್ನು ಮತ್ತು ರೋಗಕ್ಕೆ ಆಶ್ರಯ ನೀಡುವ ಕಳೆಗಳನ್ನು ತೆಗೆದುಹಾಕಿ."
+      hi: "प्रभावित पौधों और रोग को आश्रय देने वाले खरपतवारों को हटाएँ।"
+      ta: "பாதிக்கப்பட்ட செடிகளையும் நோய்க்கு இடமளிக்கும் களைகளையும் அகற்றுங்கள்."
+  - source: SL-TS
+    text:
+      en: "Follow a crop rotation of adequate length."
+      kn: "ಸಾಕಷ್ಟು ಅವಧಿಯ ಬೆಳೆ ಸರದಿ ಅನುಸರಿಸಿ."
+      hi: "पर्याप्त अवधि का फसल चक्र अपनाएँ।"
+      ta: "போதுமான கால அளவிலான பயிர் சுழற்சியைப் பின்பற்றுங்கள்."
+  - source: SL-TS
+    text:
+      en: "Check plants often so that the disease is found early."
+      kn: "ರೋಗವನ್ನು ಬೇಗ ಗುರುತಿಸಲು ಗಿಡಗಳನ್ನು ಆಗಾಗ ಪರಿಶೀಲಿಸಿ."
+      hi: "पौधों की बार-बार जाँच करें ताकि रोग जल्दी पकड़ में आए।"
+      ta: "நோயை முன்கூட்டியே கண்டறிய செடிகளை அடிக்கடி சோதியுங்கள்."
+chemical_policy: consult
+chemical: []
+loss:
+  type: yield
+  cap_pct: 50
+  slope: null
+  source_text: "Pernezny et al. (computed from marketable-yield loss)"
+storage_loss_text: null
+control_efficacy: 0

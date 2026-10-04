@@ -1,0 +1,58 @@
+# Appendix A.2: chemical lines control the aphid vector only. Dimethoate passed the phase 4
+# restriction check (S.O. 4294(E), 3 Oct 2023 bans it only on fruits and vegetables eaten raw);
+# its dose is the CIBRC label dose (TNAU's 2 ml/L exceeds it). See docs/checklists/cibrc_verification.md.
+class_id: potato_leaf_viral
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "A virus infection, spread mainly by aphids and infected seed tubers. Leaves show mosaic, curling or crinkling, and plants are stunted."
+  kn: "ಮುಖ್ಯವಾಗಿ ಹೇನುಗಳು ಮತ್ತು ಸೋಂಕಿತ ಬೀಜ ಗೆಡ್ಡೆಗಳಿಂದ ಹರಡುವ ವೈರಸ್ ಸೋಂಕು. ಎಲೆಗಳಲ್ಲಿ ಮಚ್ಚೆ, ಮುದುಡುವಿಕೆ ಅಥವಾ ಸುಕ್ಕು ಕಾಣುತ್ತದೆ ಮತ್ತು ಗಿಡಗಳು ಕುಂಠಿತಗೊಳ್ಳುತ್ತವೆ."
+  hi: "विषाणु संक्रमण, जो मुख्य रूप से माहू (एफिड) और संक्रमित बीज कंदों से फैलता है। पत्तियों पर चितकबरापन, मुड़ना या सिकुड़न दिखती है और पौधे बौने रह जाते हैं।"
+  ta: "முக்கியமாக அசுவினிகள் மற்றும் பாதிக்கப்பட்ட விதைக் கிழங்குகள் மூலம் பரவும் வைரஸ் தொற்று. இலைகளில் தேமல், சுருள் அல்லது சுருக்கம் தோன்றும்; செடிகள் குட்டையாகும்."
+cultural:
+  - source: NHB-POT
+    text:
+      en: "Use virus-free seed potatoes."
+      kn: "ವೈರಸ್‌ಮುಕ್ತ ಬೀಜ ಆಲೂಗಡ್ಡೆಯನ್ನು ಬಳಸಿ."
+      hi: "विषाणु-मुक्त बीज आलू का उपयोग करें।"
+      ta: "வைரஸ் இல்லாத விதை உருளைக்கிழங்குகளைப் பயன்படுத்துங்கள்."
+  - source: NHB-POT
+    text:
+      en: "Multiply seed only in aphid-free areas."
+      kn: "ಬೀಜೋತ್ಪಾದನೆಯನ್ನು ಹೇನುಮುಕ್ತ ಪ್ರದೇಶಗಳಲ್ಲಿ ಮಾತ್ರ ಮಾಡಿ."
+      hi: "बीज का उत्पादन केवल माहू-मुक्त क्षेत्रों में करें।"
+      ta: "விதைப் பெருக்கத்தை அசுவினி இல்லாத பகுதிகளில் மட்டுமே செய்யுங்கள்."
+  - source: NHB-POT
+    text:
+      en: "Pull out and destroy infected plants."
+      kn: "ಸೋಂಕಿತ ಗಿಡಗಳನ್ನು ಕಿತ್ತು ನಾಶಮಾಡಿ."
+      hi: "संक्रमित पौधों को उखाड़कर नष्ट करें।"
+      ta: "பாதிக்கப்பட்ட செடிகளைப் பிடுங்கி அழித்துவிடுங்கள்."
+  - source: TN-POT
+    text:
+      en: "The sprays below control the aphids that spread the virus; no spray cures an infected plant."
+      kn: "ಕೆಳಗಿನ ಸಿಂಪಡಣೆಗಳು ವೈರಸ್ ಹರಡುವ ಹೇನುಗಳನ್ನು ನಿಯಂತ್ರಿಸುತ್ತವೆ; ಯಾವುದೇ ಸಿಂಪಡಣೆ ಸೋಂಕಿತ ಗಿಡವನ್ನು ಗುಣಪಡಿಸುವುದಿಲ್ಲ."
+      hi: "नीचे दिए गए छिड़काव वायरस फैलाने वाले माहू को नियंत्रित करते हैं; कोई भी छिड़काव संक्रमित पौधे को ठीक नहीं करता।"
+      ta: "கீழே உள்ள தெளிப்புகள் வைரஸைப் பரப்பும் அசுவினிகளைக் கட்டுப்படுத்துகின்றன; எந்தத் தெளிப்பும் பாதிக்கப்பட்ட செடியைக் குணப்படுத்தாது."
+chemical_policy: list
+chemical:
+  - active: "Dimethoate"
+    formulation: "30% EC"
+    dose: "660 ml per ha in 500 to 1000 L water"
+    phi_days: null
+    cibrc: confirmed
+    source: CIB-I26
+    cibrc_source: CIB-I26
+  - active: "Thiamethoxam"
+    formulation: "25% WG"
+    dose: "100 g per ha"
+    phi_days: 77
+    cibrc: confirmed
+    source: CIB-I26
+    cibrc_source: CIB-I26
+loss:
+  type: yield
+  cap_pct: 80
+  slope: null
+  source_text: "Bhat et al.; Univ. of Maine Bulletin 2492. Not computed: systemic, severity not measured"
+storage_loss_text: null
+control_efficacy: 0

@@ -1,0 +1,42 @@
+# Appendix A.3: no Indian dose or CIBRC entry found. Maize severity is off since phase 3b, so no impact is computed.
+class_id: maize_leaf_gray_leaf_spot
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "A fungal disease that causes long, narrow, rectangular grey to tan spots between the leaf veins."
+  kn: "ಎಲೆಯ ನಾಳಗಳ ನಡುವೆ ಉದ್ದವಾದ, ಕಿರಿದಾದ, ಆಯತಾಕಾರದ ಬೂದು ಅಥವಾ ತಿಳಿ ಕಂದು ಚುಕ್ಕೆಗಳನ್ನು ಉಂಟುಮಾಡುವ ಶಿಲೀಂಧ್ರ ರೋಗ."
+  hi: "एक फफूंद रोग जिसमें पत्ती की शिराओं के बीच लंबे, पतले, आयताकार धूसर से भूरे धब्बे बनते हैं।"
+  ta: "இலை நரம்புகளுக்கு இடையே நீளமான, குறுகிய, செவ்வக வடிவச் சாம்பல் முதல் வெளிர் பழுப்பு நிறப் புள்ளிகளை உண்டாக்கும் பூஞ்சை நோய்."
+cultural:
+  - source: PW-GLS
+    text:
+      en: "Rotate with legumes or with cereals other than maize."
+      kn: "ದ್ವಿದಳ ಧಾನ್ಯಗಳು ಅಥವಾ ಮೆಕ್ಕೆಜೋಳವಲ್ಲದ ಇತರ ಧಾನ್ಯ ಬೆಳೆಗಳೊಂದಿಗೆ ಬೆಳೆ ಸರದಿ ಮಾಡಿ."
+      hi: "दलहनी फसलों या मक्का के अलावा अन्य अनाजों के साथ फसल चक्र अपनाएँ।"
+      ta: "பயறு வகைகள் அல்லது மக்காச்சோளம் அல்லாத பிற தானியங்களுடன் பயிர் சுழற்சி செய்யுங்கள்."
+  - source: PW-GLS
+    text:
+      en: "Grow resistant varieties."
+      kn: "ನಿರೋಧಕ ತಳಿಗಳನ್ನು ಬೆಳೆಸಿ."
+      hi: "प्रतिरोधी किस्में उगाएँ।"
+      ta: "எதிர்ப்புத் திறன் கொண்ட ரகங்களைப் பயிரிடுங்கள்."
+  - source: PW-GLS
+    text:
+      en: "Sow on time."
+      kn: "ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಬಿತ್ತನೆ ಮಾಡಿ."
+      hi: "समय पर बुवाई करें।"
+      ta: "சரியான நேரத்தில் விதைப்பு செய்யுங்கள்."
+  - source: PW-GLS
+    text:
+      en: "Bury crop residue after harvest."
+      kn: "ಕೊಯ್ಲಿನ ನಂತರ ಬೆಳೆ ಉಳಿಕೆಗಳನ್ನು ಮಣ್ಣಿನಲ್ಲಿ ಹೂತುಹಾಕಿ."
+      hi: "कटाई के बाद फसल अवशेषों को मिट्टी में दबा दें।"
+      ta: "அறுவடைக்குப் பின் பயிர்க் கழிவுகளை மண்ணில் புதையுங்கள்."
+chemical_policy: consult
+chemical: []
+loss:
+  type: yield
+  cap_pct: 50
+  slope: null
+  source_text: "Nebraska Extension G1902"
+storage_loss_text: null
+control_efficacy: 0

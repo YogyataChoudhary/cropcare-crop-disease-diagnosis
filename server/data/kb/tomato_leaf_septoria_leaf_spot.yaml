@@ -1,0 +1,36 @@
+class_id: tomato_leaf_septoria_leaf_spot
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "A fungal disease that causes many small round spots with grey centres and dark borders, starting on the lower leaves."
+  kn: "ಕೆಳಗಿನ ಎಲೆಗಳಿಂದ ಆರಂಭವಾಗಿ, ಬೂದು ನಡುಭಾಗ ಮತ್ತು ಕಪ್ಪು ಅಂಚಿನ ಅನೇಕ ಸಣ್ಣ ದುಂಡಗಿನ ಚುಕ್ಕೆಗಳನ್ನು ಉಂಟುಮಾಡುವ ಶಿಲೀಂಧ್ರ ರೋಗ."
+  hi: "एक फफूंद रोग जिसमें निचली पत्तियों से शुरू होकर कई छोटे गोल धब्बे बनते हैं, जिनका बीच का भाग धूसर और किनारा गहरा होता है।"
+  ta: "கீழ் இலைகளில் தொடங்கி, சாம்பல் நிற நடுப்பகுதியும் கருமையான ஓரமும் கொண்ட பல சிறிய வட்டப் புள்ளிகளை உண்டாக்கும் பூஞ்சை நோய்."
+cultural:
+  - source: TN-SLS
+    text:
+      en: "Remove and destroy affected plant parts."
+      kn: "ರೋಗಪೀಡಿತ ಗಿಡದ ಭಾಗಗಳನ್ನು ತೆಗೆದು ನಾಶಮಾಡಿ."
+      hi: "प्रभावित पौधों के हिस्सों को हटाकर नष्ट करें।"
+      ta: "பாதிக்கப்பட்ட செடிப் பாகங்களை அகற்றி அழித்துவிடுங்கள்."
+  - source: TN-SLS
+    text:
+      en: "Treat seed with Trichoderma asperellum 4 g/kg seed."
+      kn: "ಬೀಜವನ್ನು Trichoderma asperellum 4 g/kg ಬೀಜದ ಪ್ರಮಾಣದಲ್ಲಿ ಉಪಚರಿಸಿ."
+      hi: "बीज को Trichoderma asperellum 4 g/kg बीज की दर से उपचारित करें।"
+      ta: "விதையை Trichoderma asperellum 4 g/kg விதை என்ற அளவில் நேர்த்தி செய்யுங்கள்."
+chemical_policy: list
+chemical:
+  - active: "Fluxapyroxad + Pyraclostrobin"
+    formulation: "250 g/l + 250 g/l SC"
+    dose: "200 to 250 ml per ha"
+    phi_days: 10
+    cibrc: confirmed
+    source: TN-SLS
+    cibrc_source: CIB-F26
+loss:
+  type: yield
+  cap_pct: 50
+  slope: null
+  source_text: "Horticulturae 2024, 10:1299"
+storage_loss_text: null
+control_efficacy: 0.6

@@ -1,0 +1,50 @@
+class_id: tomato_leaf_spider_mite
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "Tiny mites on the underside of leaves suck sap, causing fine yellow speckles and webbing; leaves may dry up."
+  kn: "ಎಲೆಯ ಕೆಳಭಾಗದಲ್ಲಿರುವ ಅತಿ ಸಣ್ಣ ನುಸಿಗಳು ರಸ ಹೀರುತ್ತವೆ; ಇದರಿಂದ ಸಣ್ಣ ಹಳದಿ ಚುಕ್ಕೆಗಳು ಮತ್ತು ಬಲೆ ಉಂಟಾಗುತ್ತವೆ; ಎಲೆಗಳು ಒಣಗಬಹುದು."
+  hi: "पत्तियों की निचली सतह पर रहने वाली बहुत छोटी माइट (मकड़ी) रस चूसती हैं, जिससे बारीक पीले धब्बे और जाले बनते हैं; पत्तियाँ सूख सकती हैं।"
+  ta: "இலையின் அடிப்பகுதியில் உள்ள மிகச் சிறிய சிலந்திப் பேன்கள் சாற்றை உறிஞ்சுவதால் நுண்ணிய மஞ்சள் புள்ளிகளும் வலைப்பின்னலும் தோன்றும்; இலைகள் காய்ந்துவிடலாம்."
+cultural:
+  - source: TN-MITE
+    text:
+      en: "Remove and destroy heavily infested leaves."
+      kn: "ಹೆಚ್ಚು ಬಾಧಿತ ಎಲೆಗಳನ್ನು ತೆಗೆದು ನಾಶಮಾಡಿ."
+      hi: "अधिक प्रभावित पत्तियों को हटाकर नष्ट करें।"
+      ta: "அதிகம் பாதிக்கப்பட்ட இலைகளை அகற்றி அழித்துவிடுங்கள்."
+  - source: TN-MITE
+    text:
+      en: "Avoid water stress; irrigate regularly."
+      kn: "ಗಿಡಗಳಿಗೆ ನೀರಿನ ಕೊರತೆಯಾಗದಂತೆ ನೋಡಿಕೊಳ್ಳಿ; ನಿಯಮಿತವಾಗಿ ನೀರು ಹಾಯಿಸಿ."
+      hi: "पौधों को पानी की कमी न होने दें; नियमित सिंचाई करें।"
+      ta: "செடிகளுக்கு நீர்ப் பற்றாக்குறை ஏற்படாமல் பார்த்துக்கொள்ளுங்கள்; முறையாக நீர் பாய்ச்சுங்கள்."
+chemical_policy: list
+chemical:
+  - active: "Fenazaquin"
+    formulation: "10% EC"
+    dose: "1250 ml per ha"
+    phi_days: 7
+    cibrc: confirmed
+    source: CIB-I26
+    cibrc_source: CIB-I26
+  - active: "Spiromesifen"
+    formulation: "22.9% SC"
+    dose: "625 ml per ha"
+    phi_days: 3
+    cibrc: confirmed
+    source: CIB-I26
+    cibrc_source: CIB-I26
+  - active: "Wettable sulphur"
+    formulation: "50% WP"
+    dose: "2 g per L water"
+    phi_days: null
+    cibrc: not_confirmed
+    source: TN-MITE
+    cibrc_source: CIB-F26
+loss:
+  type: yield
+  cap_pct: null
+  slope: null
+  source_text: null
+storage_loss_text: null
+control_efficacy: 0

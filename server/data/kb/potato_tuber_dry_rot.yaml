@@ -1,0 +1,53 @@
+# Appendix A.4. Tuber mode is disabled (data freeze); the file exists so enabling it needs no KB work.
+class_id: potato_tuber_dry_rot
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "A fungal storage rot. Tubers show sunken, wrinkled patches, and the inside becomes dry, brown and hollow."
+  kn: "ಸಂಗ್ರಹಣೆಯಲ್ಲಿ ಉಂಟಾಗುವ ಶಿಲೀಂಧ್ರ ಕೊಳೆ ರೋಗ. ಗೆಡ್ಡೆಗಳ ಮೇಲೆ ತಗ್ಗಾದ, ಸುಕ್ಕುಗಟ್ಟಿದ ಕಲೆಗಳು ಕಾಣುತ್ತವೆ ಮತ್ತು ಒಳಭಾಗ ಒಣಗಿ, ಕಂದಾಗಿ, ಟೊಳ್ಳಾಗುತ್ತದೆ."
+  hi: "भंडारण में होने वाला फफूंद सड़न रोग। कंदों पर धँसे, सिकुड़े धब्बे बनते हैं और भीतर का भाग सूखा, भूरा और खोखला हो जाता है।"
+  ta: "சேமிப்பின் போது ஏற்படும் பூஞ்சை அழுகல் நோய். கிழங்குகளில் குழிந்த, சுருங்கிய திட்டுகள் தோன்றும்; உட்பகுதி காய்ந்து, பழுப்பாகி, குழிவாகும்."
+cultural:
+  - source: NHB-POT
+    text:
+      en: "Plant clean, healthy seed tubers."
+      kn: "ಸ್ವಚ್ಛ, ಆರೋಗ್ಯಕರ ಬೀಜ ಗೆಡ್ಡೆಗಳನ್ನು ನೆಡಿ."
+      hi: "साफ़ और स्वस्थ बीज कंद लगाएँ।"
+      ta: "சுத்தமான, ஆரோக்கியமான விதைக் கிழங்குகளை நடுங்கள்."
+  - source: NHB-POT
+    text:
+      en: "Avoid injuring tubers during harvest and storage."
+      kn: "ಕೊಯ್ಲು ಮತ್ತು ಸಂಗ್ರಹಣೆಯ ಸಮಯದಲ್ಲಿ ಗೆಡ್ಡೆಗಳಿಗೆ ಗಾಯವಾಗದಂತೆ ನೋಡಿಕೊಳ್ಳಿ."
+      hi: "खुदाई और भंडारण के दौरान कंदों को चोट लगने से बचाएँ।"
+      ta: "அறுவடை மற்றும் சேமிப்பின் போது கிழங்குகளில் காயம் படாமல் பார்த்துக்கொள்ளுங்கள்."
+  - source: NHB-POT
+    text:
+      en: "In the plains, keep tubers in cold storage."
+      kn: "ಬಯಲು ಪ್ರದೇಶಗಳಲ್ಲಿ ಗೆಡ್ಡೆಗಳನ್ನು ಶೀತಲ ಗೃಹದಲ್ಲಿ (ಕೋಲ್ಡ್ ಸ್ಟೋರೇಜ್) ಇಡಿ."
+      hi: "मैदानी क्षेत्रों में कंदों को शीत भंडार (कोल्ड स्टोरेज) में रखें।"
+      ta: "சமவெளிப் பகுதிகளில் கிழங்குகளைக் குளிர்பதனக் கிடங்கில் வையுங்கள்."
+  - source: NHB-POT
+    text:
+      en: "Remove rotting tubers from storage regularly."
+      kn: "ಸಂಗ್ರಹಣೆಯಿಂದ ಕೊಳೆತ ಗೆಡ್ಡೆಗಳನ್ನು ನಿಯಮಿತವಾಗಿ ತೆಗೆದುಹಾಕಿ."
+      hi: "भंडार से सड़े कंदों को नियमित रूप से निकालते रहें।"
+      ta: "சேமிப்பில் இருந்து அழுகிய கிழங்குகளைத் தொடர்ந்து அகற்றுங்கள்."
+chemical_policy: list
+chemical:
+  - active: "Mancozeb"
+    formulation: "Not stated in source"
+    dose: "1 kg in 450 L water; dip seed tubers for 10 minutes (seed tubers only)"
+    phi_days: null
+    cibrc: not_confirmed
+    source: NHB-POT
+    cibrc_source: CIB-F26
+loss:
+  type: storage
+  cap_pct: null
+  slope: null
+  source_text: "Xue et al. 2023"
+storage_loss_text:
+  en: "6 to 25%, up to 60% in injured tubers"
+  kn: "6 ರಿಂದ 25%, ಗಾಯಗೊಂಡ ಗೆಡ್ಡೆಗಳಲ್ಲಿ 60% ವರೆಗೆ"
+  hi: "6 से 25%, चोटिल कंदों में 60% तक"
+  ta: "6 முதல் 25%, காயமடைந்த கிழங்குகளில் 60% வரை"
+control_efficacy: 0

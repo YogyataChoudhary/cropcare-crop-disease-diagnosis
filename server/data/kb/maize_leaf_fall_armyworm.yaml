@@ -1,0 +1,84 @@
+# Appendix A.3 marked all four lines not_confirmed only because the CIBRC insecticide list could not be
+# opened. Phase 4 found chlorantraniliprole and spinetoram registered for maize fall armyworm (CIB-I26),
+# so they are confirmed; azadirachtin and emamectin benzoate are not registered for maize.
+class_id: maize_leaf_fall_armyworm
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "Damage by fall armyworm caterpillars: ragged holes in the leaves and sawdust-like droppings in the whorl."
+  kn: "ಫಾಲ್ ಸೈನಿಕ ಹುಳುವಿನ ಹಾನಿ: ಎಲೆಗಳಲ್ಲಿ ಹರಿದಂತಹ ರಂಧ್ರಗಳು ಮತ್ತು ಸುಳಿಯಲ್ಲಿ ಮರದ ಪುಡಿಯಂತಹ ಹಿಕ್ಕೆ."
+  hi: "फॉल आर्मीवर्म इल्लियों से नुकसान: पत्तियों में फटे-कटे छेद और गोभ (पोंगली) में बुरादे जैसा मल।"
+  ta: "படைப்புழு சேதம்: இலைகளில் கிழிந்த துளைகளும், குருத்தில் மரத்தூள் போன்ற எச்சமும் காணப்படும்."
+cultural:
+  - source: TN-FAW
+    text:
+      en: "Plough deeply before sowing."
+      kn: "ಬಿತ್ತನೆಗೆ ಮೊದಲು ಆಳವಾಗಿ ಉಳುಮೆ ಮಾಡಿ."
+      hi: "बुवाई से पहले गहरी जुताई करें।"
+      ta: "விதைப்புக்கு முன் ஆழமாக உழவு செய்யுங்கள்."
+  - source: TN-FAW
+    text:
+      en: "Apply neem cake at 250 kg/ha at the last ploughing."
+      kn: "ಕೊನೆಯ ಉಳುಮೆಯ ಸಮಯದಲ್ಲಿ ಬೇವಿನ ಹಿಂಡಿಯನ್ನು 250 kg/ha ಪ್ರಮಾಣದಲ್ಲಿ ಹಾಕಿ."
+      hi: "अंतिम जुताई के समय नीम की खली 250 kg/ha की दर से डालें।"
+      ta: "கடைசி உழவின் போது வேப்பம் புண்ணாக்கை 250 kg/ha என்ற அளவில் இடுங்கள்."
+  - source: TN-FAW
+    text:
+      en: "Grow 3 border rows of cowpea or sunflower."
+      kn: "ಹೊಲದ ಅಂಚಿನಲ್ಲಿ ಅಲಸಂದೆ ಅಥವಾ ಸೂರ್ಯಕಾಂತಿಯ 3 ಸಾಲುಗಳನ್ನು ಬೆಳೆಸಿ."
+      hi: "खेत के किनारे लोबिया या सूरजमुखी की 3 कतारें लगाएँ।"
+      ta: "வயலின் ஓரத்தில் தட்டைப்பயறு அல்லது சூரியகாந்தியை 3 வரிசைகளாக வளருங்கள்."
+  - source: TN-FAW
+    text:
+      en: "Set up pheromone traps at 12/ha."
+      kn: "12/ha ಪ್ರಮಾಣದಲ್ಲಿ ಫೆರೋಮೋನ್ ಬಲೆಗಳನ್ನು ಇಡಿ."
+      hi: "12/ha की दर से फेरोमोन ट्रैप लगाएँ।"
+      ta: "12/ha என்ற அளவில் இனக்கவர்ச்சிப் பொறிகளை வையுங்கள்."
+  - source: IIMR
+    text:
+      en: "Put a mix of sand and lime (9:1) into the whorls."
+      kn: "ಸುಳಿಗಳಿಗೆ ಮರಳು ಮತ್ತು ಸುಣ್ಣದ 9:1 ಮಿಶ್ರಣವನ್ನು ಹಾಕಿ."
+      hi: "गोभ (पोंगली) में रेत और चूने का 9:1 मिश्रण डालें।"
+      ta: "குருத்துகளில் மணல் மற்றும் சுண்ணாம்பு 9:1 கலவையை இடுங்கள்."
+  - source: IIMR
+    text:
+      en: "Spray only when more than 10% of plants are damaged in the early stage, or more than 20% from the 7-leaf stage."
+      kn: "ಆರಂಭಿಕ ಹಂತದಲ್ಲಿ 10% ಕ್ಕಿಂತ ಹೆಚ್ಚು ಅಥವಾ 7-ಎಲೆ ಹಂತದಿಂದ 20% ಕ್ಕಿಂತ ಹೆಚ್ಚು ಗಿಡಗಳು ಹಾನಿಗೊಳಗಾದಾಗ ಮಾತ್ರ ಸಿಂಪಡಿಸಿ."
+      hi: "छिड़काव तभी करें जब शुरुआती अवस्था में 10% से अधिक पौधे, या 7-पत्ती अवस्था के बाद 20% से अधिक पौधे क्षतिग्रस्त हों।"
+      ta: "ஆரம்ப நிலையில் 10%-க்கு மேல் அல்லது 7-இலை நிலையில் இருந்து 20%-க்கு மேல் செடிகள் சேதமடைந்தால் மட்டுமே தெளியுங்கள்."
+chemical_policy: list
+chemical:
+  - active: "Azadirachtin"
+    formulation: "1500 ppm"
+    dose: "5 ml per L water"
+    phi_days: null
+    cibrc: not_confirmed
+    source: IIMR
+    cibrc_source: CIB-BI26
+  - active: "Chlorantraniliprole"
+    formulation: "18.5% SC"
+    dose: "0.4 ml per L water"
+    phi_days: 10
+    cibrc: confirmed
+    source: IIMR
+    cibrc_source: CIB-I26
+  - active: "Spinetoram"
+    formulation: "11.7% SC"
+    dose: "0.5 ml per L water"
+    phi_days: 32
+    cibrc: confirmed
+    source: IIMR
+    cibrc_source: CIB-I26
+  - active: "Emamectin benzoate"
+    formulation: "5% SG"
+    dose: "0.4 g per L water"
+    phi_days: null
+    cibrc: not_confirmed
+    source: IIMR
+    cibrc_source: CIB-I26
+loss:
+  type: yield
+  cap_pct: null
+  slope: null
+  source_text: null
+storage_loss_text: null
+control_efficacy: 0

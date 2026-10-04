@@ -1,0 +1,29 @@
+class_id: maize_leaf_grasshopper
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "Damage by grasshoppers, which chew irregular pieces from the leaf edges."
+  kn: "ಮಿಡತೆಗಳಿಂದಾದ ಹಾನಿ; ಇವು ಎಲೆಗಳ ಅಂಚುಗಳಿಂದ ಅನಿಯಮಿತ ತುಂಡುಗಳನ್ನು ಕಚ್ಚಿ ತಿನ್ನುತ್ತವೆ."
+  hi: "टिड्डों (फुदकों) से हुआ नुकसान, जो पत्तियों के किनारों से अनियमित टुकड़े चबा जाते हैं।"
+  ta: "வெட்டுக்கிளிகளால் ஏற்படும் சேதம்; இவை இலை ஓரங்களில் ஒழுங்கற்ற துண்டுகளைக் கடித்துத் தின்னும்."
+cultural:
+  - source: IIMR
+    text:
+      en: "Trim the sides of field bunds to expose egg masses to birds."
+      kn: "ಮೊಟ್ಟೆಗಳ ಗುಂಪುಗಳು ಪಕ್ಷಿಗಳಿಗೆ ಕಾಣುವಂತೆ ಬದುಗಳ ಬದಿಗಳನ್ನು ಕೆತ್ತಿ ಸ್ವಚ್ಛಗೊಳಿಸಿ."
+      hi: "मेड़ों के किनारों को छीलें ताकि अंडों के समूह पक्षियों के सामने आ जाएँ।"
+      ta: "முட்டைக் குவியல்கள் பறவைகளுக்குத் தெரியும்படி வரப்புகளின் பக்கங்களைச் செதுக்குங்கள்."
+  - source: IIMR
+    text:
+      en: "Plough the field in summer."
+      kn: "ಬೇಸಿಗೆಯಲ್ಲಿ ಹೊಲವನ್ನು ಉಳುಮೆ ಮಾಡಿ."
+      hi: "गर्मियों में खेत की जुताई करें।"
+      ta: "கோடையில் வயலை உழவு செய்யுங்கள்."
+chemical_policy: consult
+chemical: []
+loss:
+  type: yield
+  cap_pct: null
+  slope: null
+  source_text: null
+storage_loss_text: null
+control_efficacy: 0

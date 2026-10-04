@@ -1,0 +1,35 @@
+class_id: potato_tuber_healthy
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "No disease or damage was found on this tuber. Store it with care."
+  kn: "ಈ ಗೆಡ್ಡೆಯಲ್ಲಿ ಯಾವುದೇ ರೋಗ ಅಥವಾ ಹಾನಿ ಕಂಡುಬಂದಿಲ್ಲ. ಇದನ್ನು ಜಾಗರೂಕತೆಯಿಂದ ಸಂಗ್ರಹಿಸಿ."
+  hi: "इस कंद पर कोई रोग या क्षति नहीं मिली। इसे सावधानी से भंडारित करें।"
+  ta: "இந்தக் கிழங்கில் நோயோ சேதமோ காணப்படவில்லை. இதைக் கவனமாகச் சேமியுங்கள்."
+cultural:
+  - source: NHB-POT
+    text:
+      en: "Avoid injuring tubers at harvest."
+      kn: "ಕೊಯ್ಲಿನ ಸಮಯದಲ್ಲಿ ಗೆಡ್ಡೆಗಳಿಗೆ ಗಾಯವಾಗದಂತೆ ನೋಡಿಕೊಳ್ಳಿ."
+      hi: "खुदाई के समय कंदों को चोट न लगने दें।"
+      ta: "அறுவடையின் போது கிழங்குகளில் காயம் படாமல் பார்த்துக்கொள்ளுங்கள்."
+  - source: NHB-POT
+    text:
+      en: "Destroy the haulms a few days before harvest, and harvest after the skins have set."
+      kn: "ಕೊಯ್ಲಿಗೆ ಕೆಲವು ದಿನ ಮೊದಲು ಗಿಡದ ಮೇಲ್ಭಾಗವನ್ನು ನಾಶಮಾಡಿ ಮತ್ತು ಸಿಪ್ಪೆ ಗಟ್ಟಿಯಾದ ನಂತರ ಕೊಯ್ಲು ಮಾಡಿ."
+      hi: "खुदाई से कुछ दिन पहले ऊपरी डंठल (हॉल्म) नष्ट करें और छिलका पक्का होने के बाद खुदाई करें।"
+      ta: "அறுவடைக்குச் சில நாட்களுக்கு முன் செடியின் மேற்பகுதியை அழித்து, தோல் கெட்டியான பின் அறுவடை செய்யுங்கள்."
+  - source: NHB-POT
+    text:
+      en: "Sort tubers before storage and remove damaged ones."
+      kn: "ಸಂಗ್ರಹಣೆಗೆ ಮೊದಲು ಗೆಡ್ಡೆಗಳನ್ನು ವಿಂಗಡಿಸಿ ಮತ್ತು ಹಾನಿಗೊಳಗಾದವುಗಳನ್ನು ತೆಗೆದುಹಾಕಿ."
+      hi: "भंडारण से पहले कंदों की छँटाई करें और क्षतिग्रस्त कंद अलग करें।"
+      ta: "சேமிப்புக்கு முன் கிழங்குகளைத் தரம் பிரித்து, சேதமடைந்தவற்றை நீக்குங்கள்."
+chemical_policy: none
+chemical: []
+loss:
+  type: none
+  cap_pct: null
+  slope: null
+  source_text: null
+storage_loss_text: null
+control_efficacy: 0

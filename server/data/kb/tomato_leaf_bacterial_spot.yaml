@@ -1,0 +1,36 @@
+# Appendix A.1. TNAU lists Streptocycline, which is excluded (antibiotic, banned in agriculture from 1 Jan 2024).
+class_id: tomato_leaf_bacterial_spot
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "A bacterial disease that causes small, dark, water-soaked spots on leaves, which may turn yellow around the edges."
+  kn: "ಎಲೆಗಳ ಮೇಲೆ ಸಣ್ಣ, ಕಪ್ಪು, ನೀರಿನಲ್ಲಿ ನೆನೆದಂತಹ ಚುಕ್ಕೆಗಳನ್ನು ಉಂಟುಮಾಡುವ ಬ್ಯಾಕ್ಟೀರಿಯಾ ರೋಗ; ಚುಕ್ಕೆಗಳ ಅಂಚು ಹಳದಿಯಾಗಬಹುದು."
+  hi: "एक जीवाणु रोग जिसमें पत्तियों पर छोटे, गहरे, पानी से भीगे जैसे धब्बे बनते हैं, जिनके किनारे पीले पड़ सकते हैं।"
+  ta: "இலைகளில் சிறிய, கருமையான, நீரில் நனைந்தது போன்ற புள்ளிகளை உண்டாக்கும் பாக்டீரியா நோய்; புள்ளிகளின் ஓரங்கள் மஞ்சளாகலாம்."
+cultural:
+  - source: TN-BLS
+    text:
+      en: "Use disease-free seed."
+      kn: "ರೋಗಮುಕ್ತ ಬೀಜವನ್ನು ಬಳಸಿ."
+      hi: "रोगमुक्त बीज का उपयोग करें।"
+      ta: "நோயற்ற விதைகளைப் பயன்படுத்துங்கள்."
+  - source: TN-BLS
+    text:
+      en: "Rotate with non-host crops and remove weeds."
+      kn: "ಆತಿಥೇಯವಲ್ಲದ ಬೆಳೆಗಳೊಂದಿಗೆ ಬೆಳೆ ಸರದಿ ಮಾಡಿ ಮತ್ತು ಕಳೆಗಳನ್ನು ತೆಗೆದುಹಾಕಿ."
+      hi: "गैर-परपोषी फसलों के साथ फसल चक्र अपनाएँ और खरपतवार हटाएँ।"
+      ta: "இந்நோய் தாக்காத பயிர்களுடன் பயிர் சுழற்சி செய்து களைகளை அகற்றுங்கள்."
+  - source: TN-BLS
+    text:
+      en: "Disinfect tools after working among affected plants."
+      kn: "ರೋಗಪೀಡಿತ ಗಿಡಗಳ ನಡುವೆ ಕೆಲಸ ಮಾಡಿದ ನಂತರ ಉಪಕರಣಗಳನ್ನು ಸೋಂಕುರಹಿತಗೊಳಿಸಿ."
+      hi: "प्रभावित पौधों के बीच काम करने के बाद औज़ारों को कीटाणुरहित करें।"
+      ta: "பாதிக்கப்பட்ட செடிகளிடையே வேலை செய்த பின் கருவிகளைக் கிருமிநீக்கம் செய்யுங்கள்."
+chemical_policy: consult
+chemical: []
+loss:
+  type: yield
+  cap_pct: 50
+  slope: null
+  source_text: "Somashetty et al. 2023, Plant Archives"
+storage_loss_text: null
+control_efficacy: 0

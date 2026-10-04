@@ -1,0 +1,50 @@
+# Appendix A.2. Chlorpyriphos passed the phase 4 restriction check (S.O. 4294(E), 3 Oct 2023 bans it
+# only on ber, citrus and tobacco) but is not in the CIBRC list for potato, so it stays not_confirmed.
+class_id: potato_leaf_insect_pest
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "Damage from leaf-eating caterpillars or sap-sucking insects: holes, chewed edges or curled leaves."
+  kn: "ಎಲೆ ತಿನ್ನುವ ಕಂಬಳಿಹುಳುಗಳು ಅಥವಾ ರಸ ಹೀರುವ ಕೀಟಗಳಿಂದಾದ ಹಾನಿ: ಎಲೆಗಳಲ್ಲಿ ರಂಧ್ರಗಳು, ಕಚ್ಚಿದ ಅಂಚುಗಳು ಅಥವಾ ಮುದುಡಿದ ಎಲೆಗಳು."
+  hi: "पत्ती खाने वाली इल्लियों या रस चूसने वाले कीटों से हुआ नुकसान: पत्तियों में छेद, कुतरे हुए किनारे या मुड़ी हुई पत्तियाँ।"
+  ta: "இலை தின்னும் புழுக்கள் அல்லது சாறு உறிஞ்சும் பூச்சிகளால் ஏற்படும் சேதம்: இலைகளில் துளைகள், கடிக்கப்பட்ட ஓரங்கள் அல்லது சுருண்ட இலைகள்."
+cultural:
+  - source: TN-POTTC
+    text:
+      en: "Plough deeply to expose pupae to birds and sun."
+      kn: "ಕೋಶಾವಸ್ಥೆಯ ಕೀಟಗಳು ಪಕ್ಷಿಗಳು ಮತ್ತು ಬಿಸಿಲಿಗೆ ತೆರೆದುಕೊಳ್ಳುವಂತೆ ಆಳವಾಗಿ ಉಳುಮೆ ಮಾಡಿ."
+      hi: "गहरी जुताई करें ताकि प्यूपा पक्षियों और धूप के संपर्क में आएँ।"
+      ta: "கூட்டுப்புழுக்கள் பறவைகளுக்கும் வெயிலுக்கும் வெளிப்படும்படி ஆழமாக உழவு செய்யுங்கள்."
+  - source: TN-POTTC
+    text:
+      en: "Grow castor as a trap crop on the field borders."
+      kn: "ಹೊಲದ ಅಂಚುಗಳಲ್ಲಿ ಹರಳನ್ನು ಆಕರ್ಷಕ ಬೆಳೆಯಾಗಿ ಬೆಳೆಸಿ."
+      hi: "खेत की मेड़ों पर अरंडी को ट्रैप फसल के रूप में उगाएँ।"
+      ta: "வயல் ஓரங்களில் ஆமணக்கைக் கவர்ச்சிப் பயிராக வளருங்கள்."
+  - source: TN-POTTC
+    text:
+      en: "Set up light traps at 1/ha and pheromone traps at 15/ha."
+      kn: "1/ha ಪ್ರಮಾಣದಲ್ಲಿ ಬೆಳಕಿನ ಬಲೆ ಮತ್ತು 15/ha ಪ್ರಮಾಣದಲ್ಲಿ ಫೆರೋಮೋನ್ ಬಲೆಗಳನ್ನು ಇಡಿ."
+      hi: "1/ha की दर से प्रकाश ट्रैप और 15/ha की दर से फेरोमोन ट्रैप लगाएँ।"
+      ta: "1/ha என்ற அளவில் விளக்குப் பொறியும் 15/ha என்ற அளவில் இனக்கவர்ச்சிப் பொறிகளும் வையுங்கள்."
+  - source: TN-POTTC
+    text:
+      en: "Spray SlNPV at 1.5 × 10^12 POBs/ha against tobacco caterpillar."
+      kn: "ತಂಬಾಕು ಕಂಬಳಿಹುಳುವಿನ ವಿರುದ್ಧ SlNPV 1.5 × 10^12 POBs/ha ಸಿಂಪಡಿಸಿ."
+      hi: "तंबाकू इल्ली के विरुद्ध SlNPV 1.5 × 10^12 POBs/ha का छिड़काव करें।"
+      ta: "புகையிலைப் புழுவுக்கு எதிராக SlNPV 1.5 × 10^12 POBs/ha தெளியுங்கள்."
+chemical_policy: list
+chemical:
+  - active: "Chlorpyriphos"
+    formulation: "20% EC"
+    dose: "2 L per ha, for leaf-eating caterpillars"
+    phi_days: null
+    cibrc: not_confirmed
+    source: TN-POTTC
+    cibrc_source: CIB-I26
+loss:
+  type: yield
+  cap_pct: null
+  slope: null
+  source_text: null
+storage_loss_text: null
+control_efficacy: 0

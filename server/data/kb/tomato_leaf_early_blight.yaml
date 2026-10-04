@@ -1,0 +1,56 @@
+class_id: tomato_leaf_early_blight
+reviewed: { en: true, kn: false, hi: false, ta: false }
+summary:
+  en: "A fungal disease that causes brown spots with rings, mostly on older leaves."
+  kn: "ಮುಖ್ಯವಾಗಿ ಹಳೆಯ ಎಲೆಗಳ ಮೇಲೆ ಉಂಗುರಗಳಿರುವ ಕಂದು ಚುಕ್ಕೆಗಳನ್ನು ಉಂಟುಮಾಡುವ ಶಿಲೀಂಧ್ರ ರೋಗ."
+  hi: "एक फफूंद रोग जिसमें मुख्य रूप से पुरानी पत्तियों पर छल्लेदार भूरे धब्बे बनते हैं।"
+  ta: "பெரும்பாலும் முதிர்ந்த இலைகளில் வளையங்களுடன் கூடிய பழுப்புப் புள்ளிகளை உண்டாக்கும் பூஞ்சை நோய்."
+cultural:
+  - source: TN-EB
+    text:
+      en: "Remove and destroy crop debris after harvest."
+      kn: "ಕೊಯ್ಲಿನ ನಂತರ ಬೆಳೆಯ ಉಳಿಕೆಗಳನ್ನು ತೆಗೆದು ನಾಶಮಾಡಿ."
+      hi: "कटाई के बाद फसल के अवशेष हटाकर नष्ट करें।"
+      ta: "அறுவடைக்குப் பின் பயிர்க் கழிவுகளை அகற்றி அழித்துவிடுங்கள்."
+  - source: TN-EB
+    text:
+      en: "Practise crop rotation with crops other than tomato, potato, chilli and brinjal."
+      kn: "ಟೊಮೇಟೊ, ಆಲೂಗಡ್ಡೆ, ಮೆಣಸಿನಕಾಯಿ ಮತ್ತು ಬದನೆ ಹೊರತುಪಡಿಸಿದ ಬೆಳೆಗಳೊಂದಿಗೆ ಬೆಳೆ ಸರದಿ ಮಾಡಿ."
+      hi: "टमाटर, आलू, मिर्च और बैंगन के अलावा अन्य फसलों के साथ फसल चक्र अपनाएँ।"
+      ta: "தக்காளி, உருளைக்கிழங்கு, மிளகாய், கத்தரி அல்லாத பயிர்களுடன் பயிர் சுழற்சி செய்யுங்கள்."
+  - source: TN-EB
+    text:
+      en: "Treat seed with Trichoderma asperellum 4 g/kg seed."
+      kn: "ಬೀಜವನ್ನು Trichoderma asperellum 4 g/kg ಬೀಜದ ಪ್ರಮಾಣದಲ್ಲಿ ಉಪಚರಿಸಿ."
+      hi: "बीज को Trichoderma asperellum 4 g/kg बीज की दर से उपचारित करें।"
+      ta: "விதையை Trichoderma asperellum 4 g/kg விதை என்ற அளவில் நேர்த்தி செய்யுங்கள்."
+chemical_policy: list
+chemical:
+  - active: "Mancozeb"
+    formulation: "35% SC"
+    dose: "1 kg per acre"
+    phi_days: 10
+    cibrc: confirmed
+    source: TN-EB
+    cibrc_source: CIB-F26
+  - active: "Azoxystrobin"
+    formulation: "23% SC"
+    dose: "200 ml per acre"
+    phi_days: 3
+    cibrc: confirmed
+    source: TN-EB
+    cibrc_source: CIB-F26
+  - active: "Azoxystrobin + Difenoconazole"
+    formulation: "18.2% + 11.4% SC"
+    dose: "200 ml per acre"
+    phi_days: 5
+    cibrc: confirmed
+    source: TN-EB
+    cibrc_source: CIB-F26
+loss:
+  type: yield
+  cap_pct: 79
+  slope: null
+  source_text: "Sahu et al. 2014; Adhikari et al. 2017"
+storage_loss_text: null
+control_efficacy: 0.6
