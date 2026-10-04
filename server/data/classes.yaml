@@ -1,5 +1,5 @@
 # Taxonomy: 03 Data Model section 4. Class order within a head is fixed (heads.pt).
-# Names in kn/hi/ta: machine-drafted in phase 4, native review pending (KB `reviewed` flags).
+# Names in kn/hi/ta: machine-drafted in phase 4, native-reviewed 2026-10-04.
 version: 1
 organs:
   tomato: { leaf: { enabled: true } }

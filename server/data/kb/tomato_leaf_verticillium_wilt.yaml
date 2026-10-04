@@ -1,6 +1,6 @@
 # Appendix A.1: last two steps follow TNAU Fusarium wilt guidance (no Indian Verticillium page found).
 class_id: tomato_leaf_verticillium_wilt
-reviewed: { en: true, kn: false, hi: false, ta: false }
+reviewed: { en: true, kn: true, hi: true, ta: true }
 summary:
   en: "A soil-borne fungal disease. Lower leaves turn yellow in V-shaped patches and wilt, and the inside of the stem turns brown."
   kn: "ಮಣ್ಣಿನಿಂದ ಹರಡುವ ಶಿಲೀಂಧ್ರ ರೋಗ. ಕೆಳಗಿನ ಎಲೆಗಳು V-ಆಕಾರದಲ್ಲಿ ಹಳದಿಯಾಗಿ ಬಾಡುತ್ತವೆ ಮತ್ತು ಕಾಂಡದ ಒಳಭಾಗ ಕಂದು ಬಣ್ಣಕ್ಕೆ ತಿರುಗುತ್ತದೆ."

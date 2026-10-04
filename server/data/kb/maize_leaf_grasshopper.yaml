@@ -1,5 +1,5 @@
 class_id: maize_leaf_grasshopper
-reviewed: { en: true, kn: false, hi: false, ta: false }
+reviewed: { en: true, kn: true, hi: true, ta: true }
 summary:
   en: "Damage by grasshoppers, which chew irregular pieces from the leaf edges."
   kn: "ಮಿಡತೆಗಳಿಂದಾದ ಹಾನಿ; ಇವು ಎಲೆಗಳ ಅಂಚುಗಳಿಂದ ಅನಿಯಮಿತ ತುಂಡುಗಳನ್ನು ಕಚ್ಚಿ ತಿನ್ನುತ್ತವೆ."

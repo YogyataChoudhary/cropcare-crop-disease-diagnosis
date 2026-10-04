@@ -2,7 +2,7 @@
 # 03 Data Model 5.3 rule 6 requires efficacy 0 for severity: false, so it is 0 here. Cap and slope
 # are kept for the portal (slope unused, TDD 9.6).
 class_id: maize_leaf_common_rust
-reviewed: { en: true, kn: false, hi: false, ta: false }
+reviewed: { en: true, kn: true, hi: true, ta: true }
 summary:
   en: "A fungal disease that causes small, raised, reddish-brown powdery pustules on both sides of the leaf."
   kn: "ಎಲೆಯ ಎರಡೂ ಬದಿಗಳಲ್ಲಿ ಸಣ್ಣ, ಉಬ್ಬಿದ, ಕೆಂಪು-ಕಂದು ಪುಡಿಯಂತಹ ಗುಳ್ಳೆಗಳನ್ನು ಉಂಟುಮಾಡುವ ಶಿಲೀಂಧ್ರ ರೋಗ."

@@ -1,6 +1,6 @@
 # Appendix A.1. TNAU lists Streptocycline, which is excluded (antibiotic, banned in agriculture from 1 Jan 2024).
 class_id: tomato_leaf_bacterial_spot
-reviewed: { en: true, kn: false, hi: false, ta: false }
+reviewed: { en: true, kn: true, hi: true, ta: true }
 summary:
   en: "A bacterial disease that causes small, dark, water-soaked spots on leaves, which may turn yellow around the edges."
   kn: "ಎಲೆಗಳ ಮೇಲೆ ಸಣ್ಣ, ಕಪ್ಪು, ನೀರಿನಲ್ಲಿ ನೆನೆದಂತಹ ಚುಕ್ಕೆಗಳನ್ನು ಉಂಟುಮಾಡುವ ಬ್ಯಾಕ್ಟೀರಿಯಾ ರೋಗ; ಚುಕ್ಕೆಗಳ ಅಂಚು ಹಳದಿಯಾಗಬಹುದು."

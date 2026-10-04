@@ -1,6 +1,6 @@
 # Appendix A.1: no CIBRC entry matching tomato leaf mold was found (re-checked 4 Oct 2026, CIB-F26).
 class_id: tomato_leaf_leaf_mold
-reviewed: { en: true, kn: false, hi: false, ta: false }
+reviewed: { en: true, kn: true, hi: true, ta: true }
 summary:
   en: "A fungal disease of humid conditions: pale yellow patches on the upper leaf surface, with olive-green to brown mould underneath."
   kn: "ಆರ್ದ್ರ ವಾತಾವರಣದ ಶಿಲೀಂಧ್ರ ರೋಗ: ಎಲೆಯ ಮೇಲ್ಭಾಗದಲ್ಲಿ ತಿಳಿ ಹಳದಿ ಕಲೆಗಳು ಮತ್ತು ಕೆಳಭಾಗದಲ್ಲಿ ಆಲಿವ್-ಹಸಿರು ಅಥವಾ ಕಂದು ಬೂಸ್ಟು."

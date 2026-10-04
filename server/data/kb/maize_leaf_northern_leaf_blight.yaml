@@ -1,6 +1,6 @@
 # Appendix A.3 lists control_efficacy 0.6; it is 0 because maize severity is off (Data Model 5.3 rule 6).
 class_id: maize_leaf_northern_leaf_blight
-reviewed: { en: true, kn: false, hi: false, ta: false }
+reviewed: { en: true, kn: true, hi: true, ta: true }
 summary:
   en: "A fungal disease (turcicum leaf blight) that causes long, cigar-shaped grey-green to tan lesions on the leaves."
   kn: "ಎಲೆಗಳ ಮೇಲೆ ಉದ್ದವಾದ, ಸಿಗಾರ್ ಆಕಾರದ ಬೂದು-ಹಸಿರು ಅಥವಾ ತಿಳಿ ಕಂದು ಕಲೆಗಳನ್ನು ಉಂಟುಮಾಡುವ ಶಿಲೀಂಧ್ರ ರೋಗ (ಟರ್ಸಿಕಮ್ ಎಲೆ ಅಂಗಮಾರಿ)."

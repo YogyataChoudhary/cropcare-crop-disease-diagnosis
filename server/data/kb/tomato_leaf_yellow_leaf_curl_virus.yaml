@@ -1,6 +1,6 @@
 # Appendix A.1: chemical lines control the whitefly vector only. Severity not measured (systemic), so no impact is computed.
 class_id: tomato_leaf_yellow_leaf_curl_virus
-reviewed: { en: true, kn: false, hi: false, ta: false }
+reviewed: { en: true, kn: true, hi: true, ta: true }
 summary:
   en: "A virus spread by whiteflies. Leaves curl upwards, turn yellow at the edges and stay small; plants are stunted."
   kn: "ಬಿಳಿನೊಣದಿಂದ ಹರಡುವ ವೈರಸ್ ರೋಗ. ಎಲೆಗಳು ಮೇಲ್ಮುಖವಾಗಿ ಮುದುಡುತ್ತವೆ, ಅಂಚುಗಳಲ್ಲಿ ಹಳದಿಯಾಗುತ್ತವೆ ಮತ್ತು ಚಿಕ್ಕದಾಗಿರುತ್ತವೆ; ಗಿಡಗಳು ಕುಂಠಿತಗೊಳ್ಳುತ್ತವೆ."

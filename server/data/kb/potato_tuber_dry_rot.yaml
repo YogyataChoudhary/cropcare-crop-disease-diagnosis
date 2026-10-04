@@ -1,6 +1,6 @@
 # Appendix A.4. Tuber mode is disabled (data freeze); the file exists so enabling it needs no KB work.
 class_id: potato_tuber_dry_rot
-reviewed: { en: true, kn: false, hi: false, ta: false }
+reviewed: { en: true, kn: true, hi: true, ta: true }
 summary:
   en: "A fungal storage rot. Tubers show sunken, wrinkled patches, and the inside becomes dry, brown and hollow."
   kn: "ಸಂಗ್ರಹಣೆಯಲ್ಲಿ ಉಂಟಾಗುವ ಶಿಲೀಂಧ್ರ ಕೊಳೆ ರೋಗ. ಗೆಡ್ಡೆಗಳ ಮೇಲೆ ತಗ್ಗಾದ, ಸುಕ್ಕುಗಟ್ಟಿದ ಕಲೆಗಳು ಕಾಣುತ್ತವೆ ಮತ್ತು ಒಳಭಾಗ ಒಣಗಿ, ಕಂದಾಗಿ, ಟೊಳ್ಳಾಗುತ್ತದೆ."

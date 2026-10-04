@@ -1,5 +1,5 @@
 class_id: potato_leaf_late_blight
-reviewed: { en: true, kn: false, hi: false, ta: false }
+reviewed: { en: true, kn: true, hi: true, ta: true }
 summary:
   en: "A fast-spreading disease that causes dark, water-soaked patches on leaves, with white growth underneath in damp weather. It can destroy the crop within days."
   kn: "ವೇಗವಾಗಿ ಹರಡುವ ರೋಗ; ಎಲೆಗಳ ಮೇಲೆ ಕಪ್ಪು, ನೀರಿನಲ್ಲಿ ನೆನೆದಂತಹ ಕಲೆಗಳು ಮತ್ತು ತೇವದ ಹವಾಮಾನದಲ್ಲಿ ಕೆಳಭಾಗದಲ್ಲಿ ಬಿಳಿ ಬೂಸ್ಟು ಕಾಣುತ್ತದೆ. ಇದು ಕೆಲವೇ ದಿನಗಳಲ್ಲಿ ಬೆಳೆಯನ್ನು ನಾಶಮಾಡಬಹುದು."

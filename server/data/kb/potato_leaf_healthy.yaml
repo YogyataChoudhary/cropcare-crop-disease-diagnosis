@@ -1,5 +1,5 @@
 class_id: potato_leaf_healthy
-reviewed: { en: true, kn: false, hi: false, ta: false }
+reviewed: { en: true, kn: true, hi: true, ta: true }
 summary:
   en: "No disease or pest was found on this leaf. Keep following good practices to protect the crop."
   kn: "ಈ ಎಲೆಯಲ್ಲಿ ಯಾವುದೇ ರೋಗ ಅಥವಾ ಕೀಟ ಕಂಡುಬಂದಿಲ್ಲ. ಬೆಳೆಯನ್ನು ರಕ್ಷಿಸಲು ಉತ್ತಮ ಕೃಷಿ ಪದ್ಧತಿಗಳನ್ನು ಮುಂದುವರಿಸಿ."

@@ -1,7 +1,7 @@
 # Appendix A.2. Chlorpyriphos passed the phase 4 restriction check (S.O. 4294(E), 3 Oct 2023 bans it
 # only on ber, citrus and tobacco) but is not in the CIBRC list for potato, so it stays not_confirmed.
 class_id: potato_leaf_insect_pest
-reviewed: { en: true, kn: false, hi: false, ta: false }
+reviewed: { en: true, kn: true, hi: true, ta: true }
 summary:
   en: "Damage from leaf-eating caterpillars or sap-sucking insects: holes, chewed edges or curled leaves."
   kn: "ಎಲೆ ತಿನ್ನುವ ಕಂಬಳಿಹುಳುಗಳು ಅಥವಾ ರಸ ಹೀರುವ ಕೀಟಗಳಿಂದಾದ ಹಾನಿ: ಎಲೆಗಳಲ್ಲಿ ರಂಧ್ರಗಳು, ಕಚ್ಚಿದ ಅಂಚುಗಳು ಅಥವಾ ಮುದುಡಿದ ಎಲೆಗಳು."

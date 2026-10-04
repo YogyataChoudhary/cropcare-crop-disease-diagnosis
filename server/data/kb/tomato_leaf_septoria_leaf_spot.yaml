@@ -1,5 +1,5 @@
 class_id: tomato_leaf_septoria_leaf_spot
-reviewed: { en: true, kn: false, hi: false, ta: false }
+reviewed: { en: true, kn: true, hi: true, ta: true }
 summary:
   en: "A fungal disease that causes many small round spots with grey centres and dark borders, starting on the lower leaves."
   kn: "ಕೆಳಗಿನ ಎಲೆಗಳಿಂದ ಆರಂಭವಾಗಿ, ಬೂದು ನಡುಭಾಗ ಮತ್ತು ಕಪ್ಪು ಅಂಚಿನ ಅನೇಕ ಸಣ್ಣ ದುಂಡಗಿನ ಚುಕ್ಕೆಗಳನ್ನು ಉಂಟುಮಾಡುವ ಶಿಲೀಂಧ್ರ ರೋಗ."

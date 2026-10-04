@@ -1,5 +1,5 @@
 class_id: tomato_leaf_spider_mite
-reviewed: { en: true, kn: false, hi: false, ta: false }
+reviewed: { en: true, kn: true, hi: true, ta: true }
 summary:
   en: "Tiny mites on the underside of leaves suck sap, causing fine yellow speckles and webbing; leaves may dry up."
   kn: "ಎಲೆಯ ಕೆಳಭಾಗದಲ್ಲಿರುವ ಅತಿ ಸಣ್ಣ ನುಸಿಗಳು ರಸ ಹೀರುತ್ತವೆ; ಇದರಿಂದ ಸಣ್ಣ ಹಳದಿ ಚುಕ್ಕೆಗಳು ಮತ್ತು ಬಲೆ ಉಂಟಾಗುತ್ತವೆ; ಎಲೆಗಳು ಒಣಗಬಹುದು."

@@ -1,5 +1,5 @@
 class_id: potato_leaf_bacterial
-reviewed: { en: true, kn: false, hi: false, ta: false }
+reviewed: { en: true, kn: true, hi: true, ta: true }
 summary:
   en: "A bacterial infection, such as bacterial wilt, that makes plants wilt and leaves turn yellow. It spreads through infected seed tubers, soil and water."
   kn: "ಗಿಡಗಳು ಬಾಡುವಂತೆ ಮತ್ತು ಎಲೆಗಳು ಹಳದಿಯಾಗುವಂತೆ ಮಾಡುವ ಬ್ಯಾಕ್ಟೀರಿಯಾ ಸೋಂಕು (ಉದಾ. ಬ್ಯಾಕ್ಟೀರಿಯಾ ಸೊರಗು ರೋಗ). ಇದು ಸೋಂಕಿತ ಬೀಜ ಗೆಡ್ಡೆಗಳು, ಮಣ್ಣು ಮತ್ತು ನೀರಿನ ಮೂಲಕ ಹರಡುತ್ತದೆ."

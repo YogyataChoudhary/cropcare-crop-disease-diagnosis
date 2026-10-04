@@ -1,6 +1,6 @@
 # Appendix A.4: mechanical and physiological disorder; no reliable loss % found.
 class_id: potato_tuber_blackspot_bruising
-reviewed: { en: true, kn: false, hi: false, ta: false }
+reviewed: { en: true, kn: true, hi: true, ta: true }
 summary:
   en: "Not a disease: grey-blue to black bruises under the skin, caused by knocks during harvest and handling."
   kn: "ಇದು ರೋಗವಲ್ಲ: ಕೊಯ್ಲು ಮತ್ತು ಸಾಗಣೆಯ ಸಮಯದಲ್ಲಿ ಪೆಟ್ಟು ಬಿದ್ದು ಸಿಪ್ಪೆಯ ಕೆಳಗೆ ಉಂಟಾಗುವ ಬೂದು-ನೀಲಿ ಅಥವಾ ಕಪ್ಪು ಗಾಯದ ಗುರುತುಗಳು."

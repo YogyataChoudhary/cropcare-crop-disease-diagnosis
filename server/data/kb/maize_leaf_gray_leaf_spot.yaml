@@ -1,6 +1,6 @@
 # Appendix A.3: no Indian dose or CIBRC entry found. Maize severity is off since phase 3b, so no impact is computed.
 class_id: maize_leaf_gray_leaf_spot
-reviewed: { en: true, kn: false, hi: false, ta: false }
+reviewed: { en: true, kn: true, hi: true, ta: true }
 summary:
   en: "A fungal disease that causes long, narrow, rectangular grey to tan spots between the leaf veins."
   kn: "ಎಲೆಯ ನಾಳಗಳ ನಡುವೆ ಉದ್ದವಾದ, ಕಿರಿದಾದ, ಆಯತಾಕಾರದ ಬೂದು ಅಥವಾ ತಿಳಿ ಕಂದು ಚುಕ್ಕೆಗಳನ್ನು ಉಂಟುಮಾಡುವ ಶಿಲೀಂಧ್ರ ರೋಗ."

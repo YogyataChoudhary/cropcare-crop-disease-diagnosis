@@ -2,7 +2,7 @@
 # opened. Phase 4 found chlorantraniliprole and spinetoram registered for maize fall armyworm (CIB-I26),
 # so they are confirmed; azadirachtin and emamectin benzoate are not registered for maize.
 class_id: maize_leaf_fall_armyworm
-reviewed: { en: true, kn: false, hi: false, ta: false }
+reviewed: { en: true, kn: true, hi: true, ta: true }
 summary:
   en: "Damage by fall armyworm caterpillars: ragged holes in the leaves and sawdust-like droppings in the whorl."
   kn: "ಫಾಲ್ ಸೈನಿಕ ಹುಳುವಿನ ಹಾನಿ: ಎಲೆಗಳಲ್ಲಿ ಹರಿದಂತಹ ರಂಧ್ರಗಳು ಮತ್ತು ಸುಳಿಯಲ್ಲಿ ಮರದ ಪುಡಿಯಂತಹ ಹಿಕ್ಕೆ."

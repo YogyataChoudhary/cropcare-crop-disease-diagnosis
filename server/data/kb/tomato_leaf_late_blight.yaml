@@ -1,5 +1,5 @@
 class_id: tomato_leaf_late_blight
-reviewed: { en: true, kn: false, hi: false, ta: false }
+reviewed: { en: true, kn: true, hi: true, ta: true }
 summary:
   en: "A fast-spreading disease that causes large, dark, water-soaked patches on leaves, often with white growth underneath in damp weather."
   kn: "ವೇಗವಾಗಿ ಹರಡುವ ರೋಗ; ಎಲೆಗಳ ಮೇಲೆ ದೊಡ್ಡ, ಕಪ್ಪು, ನೀರಿನಲ್ಲಿ ನೆನೆದಂತಹ ಕಲೆಗಳು ಉಂಟಾಗುತ್ತವೆ; ತೇವದ ಹವಾಮಾನದಲ್ಲಿ ಎಲೆಯ ಕೆಳಭಾಗದಲ್ಲಿ ಬಿಳಿ ಬೂಸ್ಟು ಕಾಣಬಹುದು."

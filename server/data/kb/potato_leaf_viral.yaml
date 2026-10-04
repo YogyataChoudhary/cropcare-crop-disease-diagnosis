@@ -1,7 +1,7 @@
 # Appendix A.2: chemical lines control the aphid vector only. Dimethoate removed 2026-10-04 (user decision:
 # WHO class II organophosphate, restricted in India by S.O. 4294(E); thiamethoxam covers the aphid vector).
 class_id: potato_leaf_viral
-reviewed: { en: true, kn: false, hi: false, ta: false }
+reviewed: { en: true, kn: true, hi: true, ta: true }
 summary:
   en: "A virus infection, spread mainly by aphids and infected seed tubers. Leaves show mosaic, curling or crinkling, and plants are stunted."
   kn: "ಮುಖ್ಯವಾಗಿ ಹೇನುಗಳು ಮತ್ತು ಸೋಂಕಿತ ಬೀಜ ಗೆಡ್ಡೆಗಳಿಂದ ಹರಡುವ ವೈರಸ್ ಸೋಂಕು. ಎಲೆಗಳಲ್ಲಿ ಮಚ್ಚೆ, ಮುದುಡುವಿಕೆ ಅಥವಾ ಸುಕ್ಕು ಕಾಣುತ್ತದೆ ಮತ್ತು ಗಿಡಗಳು ಕುಂಠಿತಗೊಳ್ಳುತ್ತವೆ."

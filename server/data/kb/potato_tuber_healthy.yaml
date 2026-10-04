@@ -1,5 +1,5 @@
 class_id: potato_tuber_healthy
-reviewed: { en: true, kn: false, hi: false, ta: false }
+reviewed: { en: true, kn: true, hi: true, ta: true }
 summary:
   en: "No disease or damage was found on this tuber. Store it with care."
   kn: "ಈ ಗೆಡ್ಡೆಯಲ್ಲಿ ಯಾವುದೇ ರೋಗ ಅಥವಾ ಹಾನಿ ಕಂಡುಬಂದಿಲ್ಲ. ಇದನ್ನು ಜಾಗರೂಕತೆಯಿಂದ ಸಂಗ್ರಹಿಸಿ."

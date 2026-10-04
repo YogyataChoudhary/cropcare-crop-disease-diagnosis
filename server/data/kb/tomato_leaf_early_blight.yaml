@@ -1,5 +1,5 @@
 class_id: tomato_leaf_early_blight
-reviewed: { en: true, kn: false, hi: false, ta: false }
+reviewed: { en: true, kn: true, hi: true, ta: true }
 summary:
   en: "A fungal disease that causes brown spots with rings, mostly on older leaves."
   kn: "ಮುಖ್ಯವಾಗಿ ಹಳೆಯ ಎಲೆಗಳ ಮೇಲೆ ಉಂಗುರಗಳಿರುವ ಕಂದು ಚುಕ್ಕೆಗಳನ್ನು ಉಂಟುಮಾಡುವ ಶಿಲೀಂಧ್ರ ರೋಗ."

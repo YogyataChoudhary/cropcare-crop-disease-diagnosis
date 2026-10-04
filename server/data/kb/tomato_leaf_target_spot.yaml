@@ -1,6 +1,6 @@
 # Appendix A.1: no Indian dose found.
 class_id: tomato_leaf_target_spot
-reviewed: { en: true, kn: false, hi: false, ta: false }
+reviewed: { en: true, kn: true, hi: true, ta: true }
 summary:
   en: "A fungal disease that causes brown spots with light and dark rings, which can merge and make leaves fall early."
   kn: "ತಿಳಿ ಮತ್ತು ಗಾಢ ಉಂಗುರಗಳಿರುವ ಕಂದು ಚುಕ್ಕೆಗಳನ್ನು ಉಂಟುಮಾಡುವ ಶಿಲೀಂಧ್ರ ರೋಗ; ಚುಕ್ಕೆಗಳು ಒಂದಾಗಿ ಎಲೆಗಳು ಬೇಗ ಉದುರಬಹುದು."
