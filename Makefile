@@ -1,7 +1,7 @@
 PY := .venv/bin/python
 export PYTORCH_ENABLE_MPS_FALLBACK := 1
 
-.PHONY: setup data train eval test serve tunnel mobile-env bench portal seed sample check-mps cache-weights
+.PHONY: setup data train eval test serve tunnel mobile-env bench soak portal seed sample check-mps cache-weights
 
 setup:
 	uv venv -p python3.11 .venv
@@ -56,13 +56,19 @@ tunnel:
 mobile-env:
 	scripts/mobile_env.sh
 
+# Against a running `make serve` (real models): 50 timed POST /diagnoses -> data/reports/latency.json (E13).
 bench:
 	$(PY) ml/bench_serve.py
+
+# Phase 7 soak (NFR-07): 200 diagnoses over 30 minutes against a running server -> data/reports/soak.json.
+soak:
+	$(PY) ml/soak.py
 
 portal:
 	cd web && npx vite build
 	rm -rf server/static/portal/* && cp -R web/dist/* server/static/portal/
 
+# Officers + sample_farmer, 2 plots, 40 seeded diagnoses (FR-S06). FAKE=1: fake pipeline, no models needed.
 seed:
 	cd server && ../$(PY) seed.py --sample $(if $(FAKE),--fake,)
 

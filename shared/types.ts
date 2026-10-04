@@ -77,7 +77,7 @@ export interface DiagnosisResult {
   weather: WeatherRisk | null;
   referred: boolean; review: Review | null; seeded: boolean;
   model_version: string; latency_ms: number;
-  scores: { blur: number; brightness: number; foreground_frac: number | null;
+  scores: { blur: number | null; brightness: number | null; foreground_frac: number | null;   // null: status error before decoding
             plant_prob: number | null; ood_score: number | null; ood_threshold: number | null };
 }
 
@@ -95,7 +95,8 @@ export interface OverviewStats { total: number; by_status: Record<Status, number
 export interface MapPoint { region: Region; count: number; dominant_class_id: string | null;
   dominant_class_name: string | null; worst_band: Band | null; unknown_rate: number; }
 export interface TrendWeek { week_start: string; by_band: Record<Band, number>;
-  unknown: number; total: number; by_class: Record<string, number>; }
+  unknown: number; total: number; unknown_rate: number | null;   // Data Model 9.3 definition; null for an empty week
+  by_class: Record<string, number>; }
 export interface ModelReport { eval: unknown /* eval_report.json as-is */;
   accepted_fallbacks: Record<string, { measured: number; action: string; date: string }>;
   expert_agreement: number | null; reviews: number; }

@@ -113,6 +113,10 @@ def main():
         rep.setdefault("severity", {}).update(
             mae_pp=R["E10"], band_within_1=R["E11"], n_images=sv.get("n"),
             mean_signed_err_pp=sv.get("mean_signed_err_pp"), protocol=sv.get("protocol"))
+    if (rp / "latency.json").exists():                    # bench_serve.py against the running API (TDD 6.12)
+        lat = json.loads((rp / "latency.json").read_text())
+        R["E13"] = lat["p95_s"]
+        rep["latency"] = {"p50_s": lat["p50_s"], "p95_s": lat["p95_s"], "n": lat["n"], "measured": lat.get("measured")}
     if "thresholds" in extra:
         b = extra["thresholds"]["blur"]
         R["E12"] = [b["E12_heldout"]["blurred_rejected"], b["E12_heldout"]["sharp_rejected"]]
@@ -143,6 +147,8 @@ def main():
         st["E8"] = "pass" if R["E8"] >= TARGETS["E8"] else "fail"
     if "E9" in R:
         st["E9"] = "pass" if R["E9"] >= TARGETS["E9"] else "fail"
+    if "E13" in R:
+        st["E13"] = "pass" if R["E13"] <= TARGETS["E13"] else "fail"
     if "E10" in R:
         st["E10"] = "pass" if R["E10"] <= TARGETS["E10"] else "fail"
     if "E11" in R:
