@@ -1,0 +1,139 @@
+source,state,source_district,des_district
+agmarknet,Andhra Pradesh,Anakapally,Anakapalli
+agmarknet,Andhra Pradesh,Chittor,Chittoor
+agmarknet,Andhra Pradesh,Dr.B.R.A.Konaseema,Dr. B.R. Ambedkar Konaseema
+agmarknet,Andhra Pradesh,SPSR Nellore,Sri Potti Sriramulu Nellore
+agmarknet,Andhra Pradesh,Tirupathi,Tirupati
+agmarknet,Andhra Pradesh,Vijayanagaram,Vizianagaram
+agmarknet,Arunachal Pradesh,Papum Pore,Papum Pare
+agmarknet,Assam,Mangaldoi,Darrang
+agmarknet,Assam,North Cachar Hills,Dima Hasao
+agmarknet,Assam,Sibsagar,Sivasagar
+agmarknet,Assam,Sribhumi,Karimganj
+agmarknet,Bihar,Chhapra,Saran
+agmarknet,Bihar,East Champaran/ Motihari,East Champaran
+agmarknet,Bihar,Gopalgang,Gopalganj
+agmarknet,Bihar,Kaimur/Bhabhua,Kaimur
+agmarknet,Bihar,Kaithar,Katihar
+agmarknet,Bihar,Luckeesarai,Lakhisarai
+agmarknet,Bihar,Munghair,Munger
+agmarknet,Bihar,Purnea,Purnia
+agmarknet,Bihar,West Chambaran,West Champaran
+agmarknet,Chhattisgarh,Jagdalpur,Bastar
+agmarknet,Chhattisgarh,Kawardha,Kabirdham
+agmarknet,Chhattisgarh,North Bastar,Kanker
+agmarknet,Dadra and Nagar Haveli and Daman and Diu,Dadra & Nagar Haveli,Dadra and Nagar Haveli
+agmarknet,Dadra and Nagar Haveli and Daman and Diu,Silvassa,Dadra and Nagar Haveli
+agmarknet,Gujarat,Banaskanth,Banaskantha
+agmarknet,Gujarat,Junagarh,Junagadh
+agmarknet,Gujarat,Panchmahals,Panchmahal
+agmarknet,Gujarat,The Dangs,Dang
+agmarknet,Gujarat,Vadodara(Baroda),Vadodara
+agmarknet,Haryana,Gurgaon,Gurugram
+agmarknet,Haryana,Hissar,Hisar
+agmarknet,Haryana,Jhajar,Jhajjar
+agmarknet,Haryana,Mahendragarh-Narnaul,Mahendragarh
+agmarknet,Haryana,Mewat,Nuh
+agmarknet,Haryana,Yamuna Nagar,Yamunanagar
+agmarknet,Himachal Pradesh,Kangra (At Dharmashala),Kangra
+agmarknet,Himachal Pradesh,Kinnaur (At Kalpa),Kinnaur
+agmarknet,Himachal Pradesh,Lahul & Spiti,Lahaul and Spiti
+agmarknet,Himachal Pradesh,Sirmore,Sirmaur
+agmarknet,Jharkhand,Deogarh,Deoghar
+agmarknet,Jharkhand,Sahebgang,Sahebganj
+agmarknet,Jharkhand,Saraikela(Kharsanwa),Seraikela Kharsawan
+agmarknet,Jharkhand,West Singbhum,West Singhbhum
+agmarknet,Karnataka,Bellary,Ballari
+agmarknet,Karnataka,Bengaluru,Bengaluru Urban
+agmarknet,Karnataka,Ramanagar,Bengaluru South
+agmarknet,Kerala,Alleppey,Alappuzha
+agmarknet,Kerala,Calicut,Kozhikode
+agmarknet,Kerala,Kasargod,Kasaragod
+agmarknet,Kerala,Kozhikode(Calicut),Kozhikode
+agmarknet,Kerala,Palakad,Palakkad
+agmarknet,Kerala,Thirssur,Thrissur
+agmarknet,Lakshadweep,Kavaratti,Lakshadweep
+agmarknet,Madhya Pradesh,Anupur,Anuppur
+agmarknet,Madhya Pradesh,Badwani,Barwani
+agmarknet,Madhya Pradesh,Niwadi,Niwari
+agmarknet,Madhya Pradesh,Shehdol,Shahdol
+agmarknet,Madhya Pradesh,Singroli,Singrauli
+agmarknet,Madhya Pradesh,Umariya,Umaria
+agmarknet,Maharashtra,Amarawati,Amravati
+agmarknet,Maharashtra,Bandra(E),Mumbai
+agmarknet,Maharashtra,Chattrapati Sambhajinagar,Chhatrapati Sambhajinagar
+agmarknet,Maharashtra,Murum,Dharashiv
+agmarknet,Maharashtra,Osmanabad,Dharashiv
+agmarknet,Meghalaya,Nongpoh (R-Bhoi),Ri-Bhoi
+agmarknet,Mizoram,Lungli,Lunglei
+agmarknet,Mizoram,Saiha,Siaha
+agmarknet,Nagaland,Tsemenyu,Tseminyu
+agmarknet,Odisha,Berhampur,Ganjam
+agmarknet,Odisha,Bhubaneswar,Khordha
+agmarknet,Odisha,Bolangir,Balangir
+agmarknet,Odisha,Khurda,Khordha
+agmarknet,Odisha,Mayurbhanja,Mayurbhanj
+agmarknet,Odisha,Nowarangpur,Nabarangpur
+agmarknet,Odisha,Rourkela,Sundargarh
+agmarknet,Odisha,Sonepur,Subarnapur
+agmarknet,Odisha,Sundergarh,Sundargarh
+agmarknet,Puducherry,Pondicherry,Puducherry
+agmarknet,Punjab,Bhatinda,Bathinda
+agmarknet,Punjab,Fatehgarh,Fatehgarh Sahib
+agmarknet,Punjab,Ferozpur,Firozpur
+agmarknet,Punjab,Muktsar,Sri Muktsar Sahib
+agmarknet,Punjab,Nawanshahr,Shaheed Bhagat Singh Nagar
+agmarknet,Punjab,Ropar (Rupnagar),Rupnagar
+agmarknet,Punjab,Tarntaran,Tarn Taran
+agmarknet,Rajasthan,Deedwana Kuchaman,Didwana-Kuchaman
+agmarknet,Rajasthan,Ganganagar,Sri Ganganagar
+agmarknet,Rajasthan,Jhafarapatan,Jhalawar
+agmarknet,Rajasthan,Kotputli- Behror,Kotputli-Behror
+agmarknet,Rajasthan,Swai Madhopur,Sawai Madhopur
+agmarknet,Sikkim,East,Gangtok
+agmarknet,Sikkim,North Sikkim (Mangan),Mangan
+agmarknet,Sikkim,South Sikkim (Namchi),Namchi
+agmarknet,Sikkim,West Sikkim (Gyalsing),Gyalshing
+agmarknet,Tamil Nadu,Kallakuruchi,Kallakurichi
+agmarknet,Tamil Nadu,Kancheepuram,Kanchipuram
+agmarknet,Tamil Nadu,Nagercoil (Kannyiakumari),Kanyakumari
+agmarknet,Tamil Nadu,Thiruchirappalli,Tiruchirappalli
+agmarknet,Tamil Nadu,Thirunelveli,Tirunelveli
+agmarknet,Tamil Nadu,Thirupathur,Tirupathur
+agmarknet,Tamil Nadu,Thirupur,Tiruppur
+agmarknet,Tamil Nadu,Thiruvannamalai,Tiruvannamalai
+agmarknet,Tamil Nadu,Thiruvarur,Tiruvarur
+agmarknet,Tamil Nadu,Thiruvellore,Tiruvallur
+agmarknet,Tamil Nadu,Tuticorin,Thoothukudi
+agmarknet,Telangana,Asifabad,Kumuram Bheem Asifabad
+agmarknet,Telangana,Bhupalapally,Jayashankar Bhupalpally
+agmarknet,Telangana,Mahbubnagar,Mahabubnagar
+agmarknet,Tripura,Unokoti,Unakoti
+agmarknet,Tripura,West District,West Tripura
+agmarknet,Uttar Pradesh,Ambedkarnagar,Ambedkar Nagar
+agmarknet,Uttar Pradesh,Badaun,Budaun
+agmarknet,Uttar Pradesh,Bhadohi(Sant Ravi Nagar),Bhadohi
+agmarknet,Uttar Pradesh,Bulandshahar,Bulandshahr
+agmarknet,Uttar Pradesh,Chitrakut,Chitrakoot
+agmarknet,Uttar Pradesh,Farukhabad,Farrukhabad
+agmarknet,Uttar Pradesh,Gautam Budh Nagar,Gautam Buddha Nagar
+agmarknet,Uttar Pradesh,Jalaun (Orai),Jalaun
+agmarknet,Uttar Pradesh,Kannuj,Kannauj
+agmarknet,Uttar Pradesh,Kanpur,Kanpur Nagar
+agmarknet,Uttar Pradesh,Khiri (Lakhimpur),Lakhimpur Kheri
+agmarknet,Uttar Pradesh,Lakhimpur,Lakhimpur Kheri
+agmarknet,Uttar Pradesh,Mau(Maunathbhanjan),Mau
+agmarknet,Uttar Pradesh,Oraya,Auraiya
+agmarknet,Uttar Pradesh,Pillibhit,Pilibhit
+agmarknet,Uttar Pradesh,Raebarelli,Rae Bareli
+agmarknet,Uttarakhand,Chamoli (Gopeshwar),Chamoli
+agmarknet,Uttarakhand,Dehradoon,Dehradun
+agmarknet,Uttarakhand,Garhwal (Pauri),Pauri Garhwal
+agmarknet,Uttarakhand,Haldwani,Nainital
+agmarknet,Uttarakhand,Nanital,Nainital
+agmarknet,Uttarakhand,Udhamsinghnagar,Udham Singh Nagar
+agmarknet,West Bengal,Coochbehar,Cooch Behar
+agmarknet,West Bengal,Medinipur(E),Purba Medinipur
+agmarknet,West Bengal,Medinipur(W),Paschim Medinipur
+agmarknet,West Bengal,Puruliya,Purulia
+agmarknet,West Bengal,Sounth 24 Parganas,South 24 Parganas

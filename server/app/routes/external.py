@@ -55,8 +55,8 @@ def soil_snapshot(settings, lat: float, lon: float) -> dict | None:
     except Exception as e:                                        # noqa: BLE001
         log.warning("soil service unavailable (%s)", e)
         return None
-    s = call_with_budget("soil", settings.weather_budget_s, settings.db_path, soil.get_soil, lat, lon,
-                         timeout=settings.weather_budget_s)
+    s = call_with_budget("soil", settings.soil_budget_s, settings.db_path, soil.get_soil, lat, lon,
+                         timeout=settings.soil_budget_s)
     return s if isinstance(s, dict) else None
 
 

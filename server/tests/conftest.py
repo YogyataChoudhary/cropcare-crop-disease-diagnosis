@@ -163,7 +163,8 @@ def settings(tmp_path):
     (portal / "index.html").write_text("<!doctype html><title>portal</title>")
     (portal / "app.js").write_text("console.log(1)")
     return Settings(data_dir=tmp_path / "data", model_dir=models, static_data_dir=static, portal_dir=portal,
-                    fake_pipeline=True, fake_fixtures_dir=FIXTURES, weather_budget_s=1.0)
+                    fake_pipeline=True, fake_fixtures_dir=FIXTURES, weather_budget_s=1.0,
+                    soil_budget_s=1.0)
 
 
 @pytest.fixture

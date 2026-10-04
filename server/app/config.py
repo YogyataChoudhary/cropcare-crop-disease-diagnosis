@@ -54,6 +54,7 @@ class Settings:
     skip_cam_for_uncertain: bool = False                      # latency fallback 2
     start_price_thread: bool = True
     weather_budget_s: float = 3.0                             # TDD 9: one 3 s budget per external call
+    soil_budget_s: float = 10.0                               # SoilGrids takes 2.5-3.1 s; plot creation only, not the diagnosis path
     extra: dict = field(default_factory=dict)
 
     @property

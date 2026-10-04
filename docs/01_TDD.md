@@ -603,10 +603,11 @@ The API returns the rule, level and daily figures. The app builds the sentence f
 - Tomato: no national district dataset exists (not in DES APY). National yield: 25,100 kg/ha (Horticultural Statistics at a Glance 2021, 2020-21).
 - National values: potato 25,500 kg/ha (same source, 2020-21); maize 3,280 kg/ha (2023-24: production 356.73 lakh t ÷ area 108.87 lakh ha, ANGRAU Maize Outlook 2023-24).
 - The UI always names which level was used ("District average, 2018-19 to 2022-23, DES" or "National average, tomato, 2020-21, MoA&FW").
+- *Phase 4 result:* the DES portal was unreachable and the dataful.in mirrors need a signed-in account, so `yield_baselines.csv` holds the three national rows only (doc 06 fallback; 0 states covered). `ml/build_yield_baselines.py` implements the formula: drop DES or dataful CSVs into `data/external/des/` or `data/external/dataful/` and rerun it.
 
 ### 9.3 Region list
 
-`regions.csv` = every (state, district) pair present in the **latest crop year** of the maize or potato APY export, with a centroid. Using only the latest year avoids renamed or split districts appearing twice.
+`regions.csv` = every (state, district) pair present in the **latest crop year** of the maize or potato APY export, with a centroid. *(Phase 4: DES was unreachable, so the list is the Agmarknet 2.0 public district master, cleaned to official current names, 718 districts; 32 entries excluded (cities, markets, duplicates, 9 Rajasthan districts abolished Dec 2024), listed in `regions_unresolved.csv`. Nominatim results are validated: inside the right state and matching a district boundary, else the headquarters town, else a place whose address names the district.)* Using only the latest year avoids renamed or split districts appearing twice.
 
 Centroids are produced once by `ml/build_regions.py`:
 - It queries Nominatim (OpenStreetMap) as `"<district> district, <state>, India"` at 1 request per second and caches responses.
@@ -615,6 +616,8 @@ Centroids are produced once by `ml/build_regions.py`:
 District names are kept exactly as in DES. For yield lookups, a district's baseline is found by exact name; older years under a former name are not merged (the 3-year minimum and the state fallback cover this).
 
 ### 9.4 Mandi prices (Agmarknet via data.gov.in)
+
+*(Phase 4: `api.data.gov.in` refused connections, so the live source is the **Agmarknet 2.0 public API** (`api.agmarknet.gov.in/v1`: `dashboard-filters` for state/district ids, `dashboard-data` with `marketwise_price_arrival` / `statewise_price_arrival_sp`; browser User-Agent, 1 request/s; the captcha'd report endpoint is not used). It returns aggregated prices: national, per state, and per district for districts in use (users, plots, diagnoses of the last 90 days; at most 40). Cache keys, the 6-hour refresh, the fallback chain and `prices_seed.csv` are unchanged; `price_date` is the record's arrival date. State-name aliases live in `price.py`; `district_alias.csv` maps Agmarknet district names to `regions.csv` names.)*
 
 - `GET https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?api-key=KEY&format=json&limit=1000&offset=N&filters[commodity]=<Tomato|Potato|Maize>`, paginated until a page returns no records. Prices are ₹ per quintal; the API returns the current day only.
 - **Fetching never happens inside a diagnosis request.** A background thread started in the lifespan handler fetches all 3 commodities at startup and then every 6 hours, storing the day's records in `api_cache` (`price:<commodity>:<date>`) and in `price_last:<commodity>`.

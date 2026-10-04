@@ -1,0 +1,33 @@
+state,district,agmarknet_name,markets,reason
+Assam,Mangaldoi,Mangaldoi,0,"excluded: town, HQ of Darrang"
+Assam,Sribhumi,Sribhumi,0,"excluded: new name of Karimganj, no markets listed"
+Bihar,Chhapra,Chhapra,1,"excluded: town, HQ of Saran"
+Chhattisgarh,Jagdalpur,Jagdalpur,0,"excluded: town, HQ of Bastar"
+Chhattisgarh,Kawardha,Kawardha,0,excluded: old name of Kabirdham
+Chhattisgarh,North Bastar,North Bastar,0,excluded: old name of Kanker
+Dadra and Nagar Haveli and Daman and Diu,Silvassa,Silvassa,0,"excluded: town, HQ of Dadra and Nagar Haveli"
+Gujarat,The Dangs,The Dangs,1,excluded: duplicate of Dang
+Himachal Pradesh,Kangra (At Dharmashala),Kangra (At Dharmashala),0,excluded: duplicate of Kangra
+Karnataka,Ramanagar,Ramanagar,0,excluded: renamed Bengaluru South (2025)
+Kerala,Alleppey,Alleppey,0,excluded: old name of Alappuzha
+Kerala,Calicut,Calicut,0,excluded: old name of Kozhikode
+Maharashtra,Bandra(E),Bandra(E),0,excluded: market locality in Mumbai
+Maharashtra,Murum,Murum,0,excluded: town in Dharashiv
+Maharashtra,Osmanabad,Osmanabad,0,excluded: old name of Dharashiv
+Odisha,Berhampur,Berhampur,0,excluded: city in Ganjam
+Odisha,Bhubaneswar,Bhubaneswar,0,excluded: city in Khordha
+Odisha,Rourkela,Rourkela,0,excluded: city in Sundargarh
+Rajasthan,Anupgarh,Anupgarh,0,excluded: district abolished Dec 2024
+Rajasthan,Dudu,Dudu,0,excluded: district abolished Dec 2024
+Rajasthan,Gangapur City,Gangapur City,0,excluded: district abolished Dec 2024
+Rajasthan,Jaipur Rural,Jaipur Rural,0,excluded: district abolished Dec 2024
+Rajasthan,Jhafarapatan,Jhafarapatan,0,excluded: town (Jhalrapatan) in Jhalawar
+Rajasthan,Jodhpur Rural,Jodhpur Rural,0,excluded: district abolished Dec 2024
+Rajasthan,Kekri,Kekri,0,excluded: district abolished Dec 2024
+Rajasthan,Neem Ka Thana,Neem Ka Thana,0,excluded: district abolished Dec 2024
+Rajasthan,Sanchore,Sanchore,0,excluded: district abolished Dec 2024
+Rajasthan,Shahpura,Shahpura,0,excluded: district abolished Dec 2024
+Uttar Pradesh,Lakhimpur,Lakhimpur,3,excluded: duplicate of Lakhimpur Kheri
+Uttar Pradesh,Oraya,Oraya,0,excluded: duplicate of Auraiya
+Uttarakhand,Haldwani,Haldwani,0,excluded: city in Nainital
+West Bengal,Burdwan,Burdwan,0,excluded: split into Purba and Paschim Bardhaman (2017)
