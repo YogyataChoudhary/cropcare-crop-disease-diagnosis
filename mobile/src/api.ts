@@ -185,11 +185,13 @@ export function fileUrl(relative: string): string {
   return `${baseUrl ?? ''}${relative}`;
 }
 
-/** RN <Image source> for an API image: the token goes in a header (TDD 7.3). */
+/** RN <Image source> for an API image. Expo Go 57 on Android drops `headers` on <Image>, so the token also
+ *  goes in `?t=` (TDD 7.3; the server strips query strings from its access log). */
 export function imageSource(relative: string): { uri: string; headers?: Record<string, string> } {
-  return token
-    ? { uri: fileUrl(relative), headers: { Authorization: `Bearer ${token}` } }
-    : { uri: fileUrl(relative) };
+  if (!token) return { uri: fileUrl(relative) };
+  const url = fileUrl(relative);
+  const sep = url.includes('?') ? '&' : '?';
+  return { uri: `${url}${sep}t=${encodeURIComponent(token)}`, headers: { Authorization: `Bearer ${token}` } };
 }
 
 // ---------- multipart upload ----------
