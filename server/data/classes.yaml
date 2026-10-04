@@ -164,7 +164,7 @@ classes:
     organ: leaf
     kind: fungal
     healthy: false
-    severity: true
+    severity: false  # off at phase 3b: lesion head over-estimates maize by ~44 pp (decisions.md)
     weather_rule: humid_wet
     evidence: moderate
     names: { en: "Gray leaf spot" }
@@ -173,7 +173,7 @@ classes:
     organ: leaf
     kind: fungal
     healthy: false
-    severity: true
+    severity: false  # off at phase 3b: lesion head over-estimates maize by ~44 pp (decisions.md)
     weather_rule: humid_wet
     evidence: strong
     names: { en: "Common rust" }
@@ -182,7 +182,7 @@ classes:
     organ: leaf
     kind: fungal
     healthy: false
-    severity: true
+    severity: false  # off at phase 3b: lesion head over-estimates maize by ~44 pp (decisions.md)
     weather_rule: humid_wet
     evidence: strong
     names: { en: "Northern leaf blight" }

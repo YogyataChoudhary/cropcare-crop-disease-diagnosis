@@ -133,6 +133,10 @@ def select():
 
 def evaluate(partial):
     sel = json.loads((ANN / "selection.json").read_text())
+    classes = yaml.safe_load((ROOT / "server/data/classes.yaml").read_text())["classes"]
+    shown = {c["id"] for c in classes if c.get("severity")}
+    skipped = [s["image_id"] for s in sel if s["class_id"] not in shown]   # severity no longer shown (maize)
+    sel = [s for s in sel if s["class_id"] in shown]
     pipe = Pipeline.load(ROOT / "models", ROOT / "server/data/classes.yaml")
     pipe.warmup()
     per, missing, bad = [], [], []
@@ -166,7 +170,7 @@ def evaluate(partial):
         sys.exit("no annotated images")
     err = np.array([p["abs_err"] for p in per])
     within = np.array([p["band_diff"] <= 1 for p in per])
-    rep = {"n": len(per), "n_selected": len(sel), "missing": missing, "no_leaf": bad,
+    rep = {"n": len(per), "n_selected": len(sel), "skipped_severity_off": skipped, "missing": missing, "no_leaf": bad,
            "E10_mae_pp": round(float(err.mean()), 2), "E11_band_within_1": round(float(within.mean()), 3),
            "exact_band": round(float(np.mean([p["band_diff"] == 0 for p in per])), 3),
            "mean_signed_err_pp": round(float(np.mean([p["pred_pct"] - p["gt_pct"] for p in per])), 2),
@@ -176,7 +180,7 @@ def evaluate(partial):
                            "mae_pp": (round(float(np.mean(e)), 2) if (e := [p["abs_err"] for p in per if p["crop"] == c])
                                       else None)}
                        for c in ("tomato", "potato", "maize")},
-           "protocol": "single annotator, 30 images (decisions.md); pipeline severity measured independently of top-1",
+           "protocol": "single annotator, 30 images annotated, scored on classes with severity: true (maize off since phase 3b); pipeline severity measured independently of top-1",
            "images": per}
     REPORTS.mkdir(parents=True, exist_ok=True)
     (REPORTS / "severity_eval.json").write_text(json.dumps(rep, indent=1))

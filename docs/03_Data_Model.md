@@ -230,7 +230,7 @@ classes:
 | 27 | potato_tuber_blackspot_bruising | potato_tuber | Blackspot bruising | abiotic | false | none | limited |
 | 28 | potato_tuber_healthy | potato_tuber | Healthy | healthy | false | none | limited |
 
-`severity: true` means the leaf-area lesion percentage is measured and can drive the loss estimate. It is false for healthy classes (they report 0 by rule), insect and mite damage, systemic conditions (yellow leaf curl virus, mosaic virus, verticillium wilt, potato viral infection) and all tuber classes. The precedence is in 01 TDD, section 6.8.
+`severity: true` means the leaf-area lesion percentage is measured and can drive the loss estimate. It is false for healthy classes (they report 0 by rule), insect and mite damage, systemic conditions (yellow leaf curl virus, mosaic virus, verticillium wilt, potato viral infection), all tuber classes, and (since phase 3b) the three maize diseases, whose measured severity was off by about 44 pp; for these no loss estimate is computed. The precedence is in 01 TDD, section 6.8.
 
 Heads and sizes after the data freeze: `tomato_leaf` 11, `potato_leaf` 6, `maize_leaf` 6, `potato_tuber` 3 (tuber mode disabled). The head ID is `<crop>_<organ>`. Class order within a head is the order above and is fixed in `heads.pt`.
 

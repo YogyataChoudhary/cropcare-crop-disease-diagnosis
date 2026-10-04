@@ -650,7 +650,7 @@ treatment_delta   = rupees_untreated - rupees_treated
 ```
 
 - The default slope makes the loss reach its cap at 50% affected tissue, the start of the critical band. This follows the critical-point model form (James 1974: loss = b × severity).
-- Crop-specific slopes from the literature override it: maize common rust 0.47 (midpoint of 0.24 to 0.70% loss per 1% severity, Shah & Dillard 2006); potato early blight 0.26 (midpoint of 0.20 to 0.32, Yellareddygari et al. 2018).
+- Crop-specific slopes from the literature override it (the maize slope is unused since phase 3b, when maize severity was turned off): maize common rust 0.47 (midpoint of 0.24 to 0.70% loss per 1% severity, Shah & Dillard 2006); potato early blight 0.26 (midpoint of 0.20 to 0.32, Yellareddygari et al. 2018).
 - `control_efficacy` is a stated assumption per class (Appendix A), and matters only where impact is computed:
   - 0.6 for a fungal disease with a CIBRC-confirmed fungicide;
   - 0.3 for a bacterial disease with a sourced chemical line;
@@ -762,8 +762,8 @@ web/
 | E7 | Plant gate AUROC | COCO 1,000 vs plant 1,000 (in-distribution test) | ≥ 0.95 | yes |
 | E8 | Unknown detection AUROC (mean of 3 folds) | Held-out classes, section 12.3 | ≥ 0.80 | no |
 | E9 | Lesion IoU (lesion class only) | PlantSeg test, 12 in-scope classes | ≥ 0.50 | no |
-| E10 | Severity mean absolute error | 30 annotated test images | ≤ 8 percentage points | no |
-| E11 | Band within ±1 | Same 30 images | ≥ 85% | no |
+| E10 | Severity mean absolute error | annotated test images of classes with severity shown (20) | ≤ 8 percentage points | no |
+| E11 | Band within ±1 | Same 20 images | ≥ 85% | no |
 | E12 | Blur gate | Section 6.3, held-out 500 field images | ≥ 95% blurred rejected, ≤ 5% sharp rejected | no |
 | E13 | Server latency p95 | 50 requests, from `data/reports/latency.json` | ≤ 1.5 s | yes |
 
@@ -836,7 +836,7 @@ Triggered only if E4 < 60% after the ablations.
 
 ### 12.6 Annotated severity set
 
-30 images from the in-distribution test split (10 per crop, from classes with `severity: true`, stratified by the pipeline's measured band and spread across classes; sources showing whole plants or canopy, `shabrina` and `cornell_nlb`, excluded because there is no single leaf to outline), annotated in LabelMe with `leaf` and `lesion` polygons by one annotator (guide: `docs/checklists/severity_annotation.md`). Ground-truth severity = lesion area inside the leaf ÷ leaf area. The pipeline's severity is measured on the same upload-sized file independently of the top-1 class (`ml/severity_set.py`).
+30 images from the in-distribution test split (10 per crop, from classes with `severity: true`, stratified by the pipeline's measured band and spread across classes; sources showing whole plants or canopy, `shabrina` and `cornell_nlb`, excluded because there is no single leaf to outline), annotated in LabelMe with `leaf` and `lesion` polygons by one annotator; E10/E11 are scored on the classes whose severity is shown (20 tomato and potato images since maize severity was turned off in phase 3b) (guide: `docs/checklists/severity_annotation.md`). Ground-truth severity = lesion area inside the leaf ÷ leaf area. The pipeline's severity is measured on the same upload-sized file independently of the top-1 class (`ml/severity_set.py`).
 
 ---
 
