@@ -2,7 +2,7 @@
 
 PlantDoc is never used for a choice. This script refuses to run twice for the same model_version
 (models/version.json) unless --force; results go to data/reports/plantdoc_<model_version>.json and are read
-by evaluate.py.
+by evaluate.py. For the fine-tuned model: --model-dir ../models_ft --emb-dir ../data/emb_ft.
 
   E4 / E5     head top-1 / top-3 on every image (gates bypassed), pooled over the leaf heads (micro average),
               from the field_test embeddings, calibrated probabilities.
@@ -15,11 +15,12 @@ import json
 import sys
 from collections import Counter
 from datetime import datetime, timezone
+from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageOps
 
-from common import DATA, REPORTS, ROOT, read_manifest
+from common import DATA, EMB, REPORTS, ROOT, read_manifest
 from heads_lib import MODELS, ece, load_heads, load_split, logits, softmax, write_json
 
 sys.path.insert(0, str(ROOT / "server"))
@@ -46,10 +47,10 @@ def bootstrap_ci(hits, n_boot=1000, seed=42):
     return [round(float(np.percentile(s, 2.5)), 4), round(float(np.percentile(s, 97.5)), 4)]
 
 
-def head_metrics(heads):
+def head_metrics(heads, emb_dir=EMB):
     out, top1_all, top3_all = {}, [], []
     for head in LEAF:
-        h, d = heads[head], load_split("field_test", head)
+        h, d = heads[head], load_split("field_test", head, emb_dir=emb_dir)
         if d is None:
             continue
         p = softmax(logits(d["X"], h["W"], h["b"]), h["T"])
@@ -72,9 +73,9 @@ def head_metrics(heads):
     return out, pooled
 
 
-def coverage():
+def coverage(model_dir=MODELS):
     rows = [r for r in read_manifest() if r["split"] == "field_test" and r["head"] in LEAF]
-    pipe = Pipeline.load(ROOT / "models", ROOT / "server/data/classes.yaml")
+    pipe = Pipeline.load(model_dir, ROOT / "server/data/classes.yaml")
     pipe.warmup()
     res = {h: Counter() for h in LEAF}
     reasons = {h: Counter() for h in LEAF}
@@ -110,17 +111,19 @@ def coverage():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true", help="re-run for the same model_version (avoid)")
+    ap.add_argument("--model-dir", type=Path, default=MODELS)
+    ap.add_argument("--emb-dir", type=Path, default=EMB)
     args = ap.parse_args()
-    version = json.loads((MODELS / "version.json").read_text())
+    version = json.loads((args.model_dir / "version.json").read_text())
     out = REPORTS / f"plantdoc_{version['model_version']}.json"
     if out.exists() and not args.force:
         sys.exit(f"{out.name} exists: PlantDoc is used once per final model (TDD 5.1). --force to override")
-    heads = load_heads()
-    per_head, pooled = head_metrics(heads)
+    heads = load_heads(args.model_dir / "heads.pt")
+    per_head, pooled = head_metrics(heads, args.emb_dir)
     print(json.dumps(pooled), flush=True)
     rep = {"model_version": version["model_version"], "finetuned": version.get("finetuned", False),
            "created": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-           "pooled": pooled, "heads": per_head, "coverage": coverage()}
+           "pooled": pooled, "heads": per_head, "coverage": coverage(args.model_dir)}
     write_json(out, rep)
     print(json.dumps({"pooled": pooled, "coverage": rep["coverage"]["pooled"],
                       "heads": {h: {k: v[k] for k in ("n", "top1", "top3", "ece")} for h, v in per_head.items()}},

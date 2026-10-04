@@ -5,7 +5,10 @@ Gaussian-blurred copy (sigma 3). blur_min = smallest value rejecting >= 95% of b
 > 5% of sharp originals, use the value at exactly 5% sharp rejection. E12 on a different 500 images.
 Confidence: on val images that pass the plant gate and the energy gate (ood.py), >= 90% must be `ok` (top-1 >= confidence_min),
 for every head; start 0.60, step -0.05, floor 0.45.
+Options --model-dir / --emb-dir / --report-dir (defaults models/, data/emb, data/reports); lesion_min is always read
+from data/reports/lesion.json (the lesion head is shared, TDD 12.5).
 """
+import argparse
 import json
 from multiprocessing import Pool
 
@@ -14,7 +17,7 @@ import numpy as np
 import torch
 from PIL import Image, ImageOps
 
-from common import CFG, DATA, REPORTS, ROOT, read_manifest
+from common import CFG, DATA, MODELS, REPORTS, add_dir_args, read_manifest
 from heads_lib import load_heads, load_split, logits, softmax
 from ood import energy
 
@@ -61,12 +64,12 @@ def calibrate_blur(rng):
     return rep
 
 
-def check_confidence(ood_threshold):
-    heads = load_heads()
-    g = torch.load(ROOT / "models/plant_gate.pt")
+def check_confidence(ood_threshold, model_dir=MODELS, emb_dir=None):
+    heads = load_heads(model_dir / "heads.pt")
+    g = torch.load(model_dir / "plant_gate.pt")
     per = {}
     for head, h in heads.items():
-        va = load_split("val", head)
+        va = load_split("val", head, emb_dir=emb_dir)
         plant = torch.sigmoid(torch.from_numpy(va["X"]) @ g["W"].T + g["b"]).numpy()[:, 0] >= 0.5
         z = logits(va["X"], h["W"], h["b"])
         known = energy(z) <= ood_threshold[head]                  # uncalibrated logits, as the pipeline
@@ -84,16 +87,20 @@ def check_confidence(ood_threshold):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    add_dir_args(ap)
+    a = ap.parse_args()
     rng = np.random.default_rng(CFG["seed"])
-    ood = json.loads((ROOT / "models/ood.json").read_text())
+    ood = json.loads((a.model_dir / "ood.json").read_text())
     lesion = json.loads((REPORTS / "lesion.json").read_text())
     blur = calibrate_blur(rng)
-    conf = check_confidence(ood["ood_threshold"])
+    conf = check_confidence(ood["ood_threshold"], a.model_dir, a.emb_dir)
     th = {"blur_min": blur["blur_min"], "confidence_min": conf["confidence_min"], "plant_min": 0.5,
           "lesion_min": lesion["lesion_min"], "ood_method": ood["ood_method"],
           "ood_threshold": {h: round(v, 6) for h, v in ood["ood_threshold"].items()}}
-    (ROOT / "models/thresholds.json").write_text(json.dumps(th, indent=1))
-    (REPORTS / "thresholds.json").write_text(json.dumps({"blur": blur, "confidence": conf}, indent=1))
+    (a.model_dir / "thresholds.json").write_text(json.dumps(th, indent=1))
+    a.report_dir.mkdir(parents=True, exist_ok=True)
+    (a.report_dir / "thresholds.json").write_text(json.dumps({"blur": blur, "confidence": conf}, indent=1))
     print("thresholds.json", th)
 
 

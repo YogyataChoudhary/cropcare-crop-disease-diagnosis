@@ -6,10 +6,9 @@ import torch
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import f1_score
 
-from common import CFG, EMB, ROOT
+from common import CFG, EMB, MODELS, ROOT
 from embed import head_classes
 
-MODELS = ROOT / "models"
 C_GRID = [0.1, 0.3, 1, 3, 10]
 
 

@@ -16,6 +16,7 @@ CACHE = DATA / "cache" / "256"
 EMB = DATA / "emb"
 REPORTS = DATA / "reports"
 MANIFEST = DATA / "manifest.csv"
+MODELS = ROOT / "models"
 CFG = yaml.safe_load((ROOT / "ml" / "config.yaml").read_text())
 MEAN = (0.485, 0.456, 0.406)
 STD = (0.229, 0.224, 0.225)
@@ -51,10 +52,20 @@ def to_tensor(im: Image.Image, size: int) -> torch.Tensor:
     return (x - torch.tensor(MEAN)[:, None, None]) / torch.tensor(STD)[:, None, None]
 
 
-def load_backbone(name: str | None = None):
+def load_backbone(name: str | None = None, weights=None):
+    """timm backbone in eval mode; `weights` = a full state dict file (backbone_finetuned.pt, TDD 12.5)."""
     import timm
     m = timm.create_model(name or CFG["backbone"], pretrained=True, num_classes=0, dynamic_img_size=True)
+    if weights:
+        m.load_state_dict(torch.load(weights, map_location="cpu"))
     return m.eval().to(DEVICE)
+
+
+def add_dir_args(ap):
+    """--emb-dir / --model-dir / --report-dir; the defaults are the frozen model's (make train unchanged)."""
+    ap.add_argument("--emb-dir", type=Path, default=EMB)
+    ap.add_argument("--model-dir", type=Path, default=MODELS)
+    ap.add_argument("--report-dir", type=Path, default=REPORTS)
 
 
 def features(model, x: torch.Tensor) -> torch.Tensor:

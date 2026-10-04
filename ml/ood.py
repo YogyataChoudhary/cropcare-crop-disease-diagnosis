@@ -7,15 +7,16 @@ images as unknown vs the remaining test images, pooled over the leaf heads per f
 Baselines on the same folds: kNN (k = 5, CLS+mean, bank = real train images) and MSP (rebuilt head, T = 1).
 Also the wrong-organ flag rate and the Taiwan powdery-mildew (sample unknown) flag rate, both with energy, and the
 PlantDoc unknown rate (coverage, reported only, never used for a choice).
-Writes models/ood.json and data/reports/ood.json.
+Writes models/ood.json and data/reports/ood.json (--model-dir / --emb-dir / --report-dir for the fine-tuned model).
 """
+import argparse
 import json
 
 import numpy as np
 import torch
 from sklearn.metrics import roc_auc_score
 
-from common import EMB, REPORTS, ROOT, read_manifest
+from common import MODELS, add_dir_args, read_manifest
 from heads_lib import fit, head_classes, load_heads, load_split, logits, softmax
 
 K = 5                      # kNN baseline: k chosen on val folds (knn_select.py)
@@ -51,21 +52,21 @@ def knn_d(Q, bank, k=K, block=2048):
     return torch.cat(out).numpy()
 
 
-def fold_scores(removed, meta, classes, splits=("test",)):
+def fold_scores(removed, meta, classes, splits=("test",), emb_dir=None):
     """E8 protocol for one fold: per leaf head, rebuild head and bank without the removed classes, then score
     each split's images. Returns {split: {"y": {head: unknown 0/1}, "knn"|"msp"|"energy": {head: score}}};
     higher score = more unknown. MSP and energy use the rebuilt head at T = 1."""
     out = {s: {k: {} for k in ("y",) + METHODS} for s in splits}
     for head in LEAF:
         rm = [classes[head].index(c) for c in removed if c in classes[head]]
-        tr = load_split("train", head, comp=meta["compositing"])
+        tr = load_split("train", head, comp=meta["compositing"], emb_dir=emb_dir)
         keep_tr = ~np.isin(tr["y"], rm)
         real = np.array(["#comp" not in i for i in tr["ids"]])
         bank = tr["X"][keep_tr & real]
         _, W, b = fit(tr["X"][keep_tr], tr["y"][keep_tr], meta["heads"][head]["C"], len(classes[head]))
         b[rm] = -1e4
         for s in splits:
-            ev = load_split(s, head)
+            ev = load_split(s, head, emb_dir=emb_dir)
             z = logits(ev["X"], W, b)
             o = out[s]
             o["y"][head] = np.isin(ev["y"], rm).astype(int)
@@ -75,8 +76,8 @@ def fold_scores(removed, meta, classes, splits=("test",)):
     return out
 
 
-def plant_prob(X):
-    g = torch.load(ROOT / "models/plant_gate.pt")
+def plant_prob(X, model_dir=MODELS):
+    g = torch.load(model_dir / "plant_gate.pt")
     return torch.sigmoid(torch.from_numpy(X) @ g["W"].T + g["b"]).numpy()[:, 0]
 
 
@@ -85,24 +86,29 @@ def auroc(y, s):
 
 
 def main():
-    heads, classes = load_heads(), head_classes()
-    meta = json.loads((ROOT / "models/train_meta.json").read_text())
+    ap = argparse.ArgumentParser()
+    add_dir_args(ap)
+    ap.add_argument("--skip-field-test", action="store_true", help="do not load PlantDoc (field_test) at all")
+    a = ap.parse_args()
+    emb, mdir = a.emb_dir, a.model_dir
+    heads, classes = load_heads(mdir / "heads.pt"), head_classes()
+    meta = json.loads((mdir / "train_meta.json").read_text())
     thr, rep = {}, {"method": "energy", "rule": f"E = -logsumexp(uncalibrated logits); threshold = p{PCT} of E on val",
                     "compositing": meta["compositing"], "heads": {}, "folds": []}
     E = lambda X, h: energy(logits(X, heads[h]["W"], heads[h]["b"]))   # noqa: E731
     for head in heads:
-        va, te = load_split("val", head), load_split("test", head)
+        va, te = load_split("val", head, emb_dir=emb), load_split("test", head, emb_dir=emb)
         ev = E(va["X"], head)
         thr[head] = ood_threshold(ev)
         rep["heads"][head] = {"ood_threshold": round(thr[head], 4),
                               "val_known_pass": round(float((ev <= thr[head]).mean()), 4),
                               "test_known_pass": round(float((E(te["X"], head) <= thr[head]).mean()), 4)}
-        fd = load_split("field_test", head)
+        fd = None if a.skip_field_test else load_split("field_test", head, emb_dir=emb)
         if fd is not None:           # share of field photos held back as unknown (coverage, reported only)
             rep["heads"][head]["field_test_unknown_rate"] = round(float((E(fd["X"], head) > thr[head]).mean()), 4)
 
     for removed in FOLDS:
-        sc = fold_scores(removed, meta, classes, splits=("val", "test"))
+        sc = fold_scores(removed, meta, classes, splits=("val", "test"), emb_dir=emb)
         f = {"removed": removed}
         for s in ("test", "val"):
             Y = np.concatenate([sc[s]["y"][h] for h in LEAF])
@@ -118,21 +124,22 @@ def main():
 
     # Wrong organ: tuber test images sent to leaf heads and leaf test images sent to the tuber head.
     flags, n = 0, 0
-    tub = load_split("test", "potato_tuber")
-    pairs = [(tub["X"], h) for h in LEAF] + [(load_split("test", h)["X"], "potato_tuber") for h in LEAF]
+    tub = load_split("test", "potato_tuber", emb_dir=emb)
+    pairs = [(tub["X"], h) for h in LEAF] + [(load_split("test", h, emb_dir=emb)["X"], "potato_tuber") for h in LEAF]
     for X, h in pairs:
-        flags += int(((E(X, h) > thr[h]) | (plant_prob(X) < 0.5)).sum()); n += len(X)
+        flags += int(((E(X, h) > thr[h]) | (plant_prob(X, mdir) < 0.5)).sum()); n += len(X)
     rep["wrong_organ_flag_rate"] = round(flags / n, 4)
 
     # Sample unknown: Taiwan tomato powdery mildew through the tomato head.
     rows = [r for r in read_manifest() if r["class_id"] == "sample_unknown"]
-    z = np.load(EMB / "all.npz")
+    z = np.load(emb / "all.npz")
     F = dict(zip(z["ids"].tolist(), z["f"]))
     Xd = np.stack([F[r["image_id"]] for r in rows]).astype(np.float32)
     rep["sample_unknown_flag_rate"] = round(float((E(Xd, "tomato_leaf") > thr["tomato_leaf"]).mean()), 4)
 
-    (ROOT / "models/ood.json").write_text(json.dumps({"ood_method": "energy", "ood_threshold": thr}, indent=1))
-    (REPORTS / "ood.json").write_text(json.dumps(rep, indent=1))
+    (mdir / "ood.json").write_text(json.dumps({"ood_method": "energy", "ood_threshold": thr}, indent=1))
+    a.report_dir.mkdir(parents=True, exist_ok=True)
+    (a.report_dir / "ood.json").write_text(json.dumps(rep, indent=1))
     print({k: rep[k] for k in ("unknown_auroc_folds", "unknown_auroc_mean", "baselines", "val_auroc_mean",
                                "wrong_organ_flag_rate", "sample_unknown_flag_rate")})
     print(rep["heads"])

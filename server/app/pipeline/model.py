@@ -25,6 +25,7 @@ DEFAULT_BACKBONE = "vit_base_patch14_reg4_dinov2.lvd142m"
 IMG_SIZE = 224
 LESION_SIZE = 448
 FG_MIN = 0.10
+FINETUNED = "backbone_finetuned.pt"            # only if the fine-tuning fallback was taken (TDD 12.5)
 THRESHOLD_KEYS = ("blur_min", "confidence_min", "plant_min", "lesion_min", "ood_method", "ood_threshold")
 OOD_METHODS = ("energy",)
 
@@ -83,6 +84,11 @@ def _device() -> str:
 
 class Pipeline:
     def __init__(self, **kw):
+        # One backbone serves 224 and 448 unless a fine-tuned backbone is loaded: then `backbone` is the
+        # fine-tuned one (features, heads, plant gate, energy, Grad-CAM) and `lesion_backbone` the original
+        # timm weights for the 448 lesion path, which the lesion head was trained on (TDD 6.2, 12.5).
+        kw.setdefault("lesion_backbone", kw.get("backbone"))
+        kw.setdefault("finetuned", False)
         self.__dict__.update(kw)
 
     # ---------- loading ----------
@@ -120,6 +126,9 @@ class Pipeline:
         plant = attempt("plant_gate.pt", load_pt)
         lesion = attempt("lesion_head.pt", load_pt)
         th = attempt("thresholds.json", lambda p: json.loads(p.read_text()))
+        ft_path = model_dir / FINETUNED
+        if version is not None and version.get("finetuned") and not ft_path.exists():
+            problems.append(f"{ft_path}: missing (version.json says finetuned)")
 
         dim = None
         if heads is not None:
@@ -153,10 +162,20 @@ class Pipeline:
         import timm
         device = device or _device()
         name = version.get("backbone", DEFAULT_BACKBONE)
-        backbone = timm.create_model(name, pretrained=True, num_classes=0, dynamic_img_size=True).eval().to(device)
+        create = lambda: timm.create_model(name, pretrained=True, num_classes=0, dynamic_img_size=True)  # noqa: E731
+        backbone = create()
+        lesion_backbone, finetuned = None, ft_path.exists()
+        if finetuned:
+            try:
+                backbone.load_state_dict(torch.load(ft_path, map_location="cpu"))
+            except Exception as e:
+                raise ArtefactError([f"{ft_path}: invalid ({e})"]) from e
+            lesion_backbone = create().eval().to(device)               # original weights for the 448 lesion path
+        backbone = backbone.eval().to(device)
         dev = lambda t: t.detach().float().to(device)
         return cls(
             model_version=str(version["model_version"]), backbone_name=name, backbone=backbone, device=device,
+            lesion_backbone=lesion_backbone or backbone, finetuned=finetuned,
             classes=classes, enabled_heads=enabled, thresholds=th, skip_cam_for_uncertain=skip_cam_for_uncertain,
             heads={h: {"W": dev(v["W"]), "b": dev(v["b"]), "T": float(v["T"]), "classes": list(v["classes"])}
                    for h, v in heads.items()},
@@ -174,7 +193,7 @@ class Pipeline:
             x = to_tensor(im, IMG_SIZE)[None].to(self.device)
             with torch.inference_mode():
                 features(self.backbone, x)
-            lesion_map(self.backbone, self.lesion_W, self.lesion_b, im, self.device)
+            lesion_map(self.lesion_backbone, self.lesion_W, self.lesion_b, im, self.device)
             grad_cam(self.backbone, h["W"], h["b"], x, 0, im.size)
 
     # ---------- request ----------
@@ -226,7 +245,7 @@ class Pipeline:
         r.status, r.reason = decide_status(r.ood_score, r.ood_threshold, r.top[0]["prob"], th["confidence_min"])
         if r.status == "ok":
             sev = decide_severity(organ, self.classes[r.top[0]["class_id"]], fg,
-                                  lambda: lesion_map(self.backbone, self.lesion_W, self.lesion_b, im, self.device),
+                                  lambda: lesion_map(self.lesion_backbone, self.lesion_W, self.lesion_b, im, self.device),
                                   th["lesion_min"])
             r.severity_pct, r.severity_band, r.severity_note = sev.pct, sev.band, sev.note
             if sev.lesion_mask is not None:
