@@ -1,1 +1,31 @@
-{}
+{
+  "_status": "machine_draft",
+  "diagnose.title": "ರೋಗ ಪತ್ತೆ",
+  "diagnose.intro": "ಬೆಳೆ ಮತ್ತು ಸಸ್ಯದ ಭಾಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ, ನಂತರ ಫೋಟೋ ತೆಗೆಯಿರಿ.",
+  "diagnose.crop": "ಬೆಳೆ",
+  "diagnose.part": "ಸಸ್ಯದ ಭಾಗ",
+  "diagnose.partOff": "ಈಗ ಲಭ್ಯವಿಲ್ಲ",
+  "diagnose.partsFailed": "ಸಸ್ಯದ ಭಾಗಗಳನ್ನು ತೆರೆಯಲು ಆಗಲಿಲ್ಲ. ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ.",
+  "diagnose.plot": "ಜಮೀನು (ಐಚ್ಛಿಕ)",
+  "diagnose.choosePlot": "ಜಮೀನು ಆಯ್ಕೆಮಾಡಿ",
+  "diagnose.noPlot": "ಜಮೀನು ಇಲ್ಲ",
+  "diagnose.plotMeta": "{district} · {area} ha",
+  "diagnose.plotHelp": "ಬೆಲೆ ಮತ್ತು ಹವಾಮಾನಕ್ಕೆ ಜಮೀನಿನ ಜಿಲ್ಲೆಯನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.",
+  "diagnose.noPlotHelp": "ಜಮೀನು ಇಲ್ಲದಿದ್ದರೆ, CropCare ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ಅಥವಾ ನಿಮ್ಮ ಜಿಲ್ಲೆ {district} ಅನ್ನು ಬಳಸುತ್ತದೆ.",
+  "diagnose.noPlotHelpGps": "ಜಮೀನು ಇಲ್ಲದಿದ್ದರೆ, CropCare ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ಬಳಸುತ್ತದೆ.",
+  "diagnose.plotsFailed": "ನಿಮ್ಮ ಜಮೀನುಗಳನ್ನು ತೆರೆಯಲು ಆಗಲಿಲ್ಲ. ಜಮೀನು ಇಲ್ಲದೆಯೂ ಮುಂದುವರಿಯಬಹುದು.",
+  "diagnose.chooseFirst": "ಮುಂದುವರಿಯಲು ಬೆಳೆ ಮತ್ತು ಸಸ್ಯದ ಭಾಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+
+  "capture.preparing": "ಫೋಟೋ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ",
+  "capture.cameraDeniedTitle": "ಕ್ಯಾಮೆರಾಗೆ ಅನುಮತಿ ಇಲ್ಲ",
+  "capture.cameraDenied": "ಕ್ಯಾಮೆರಾ ಅನುಮತಿ ನೀಡಿಲ್ಲ. ಬದಲಿಗೆ ಗ್ಯಾಲರಿಯಿಂದ ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ.",
+  "capture.failedTitle": "ಫೋಟೋ ತೆರೆಯಲಿಲ್ಲ",
+  "capture.failed": "ಫೋಟೋ ತೆರೆಯಲು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+
+  "analysing.slowTitle": "ಇದಕ್ಕೆ ತುಂಬಾ ಸಮಯ ಹಿಡಿಯುತ್ತಿದೆ",
+  "analysing.slowBody": "ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. ನಿಮ್ಮ ಫೋಟೋ ಉಳಿದಿದೆ.",
+  "analysing.networkTitle": "ಸರ್ವರ್ ತಲುಪಲು ಆಗಲಿಲ್ಲ",
+  "analysing.networkBody": "ಲ್ಯಾಪ್‌ಟಾಪ್ ಮತ್ತು ಫೋನ್ ಒಂದೇ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿವೆಯೇ ಎಂದು ನೋಡಿ. ನಿಮ್ಮ ಫೋಟೋ ಉಳಿದಿದೆ.",
+  "analysing.failTitle": "ಫೋಟೋ ಪರಿಶೀಲನೆ ಆಗಲಿಲ್ಲ",
+  "analysing.retake": "ಬೇರೆ ಫೋಟೋ ತೆಗೆಯಿರಿ"
+}

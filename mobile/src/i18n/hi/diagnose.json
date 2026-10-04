@@ -1,1 +1,31 @@
-{}
+{
+  "_status": "machine_draft",
+  "diagnose.title": "रोग जाँच",
+  "diagnose.intro": "फ़सल और पौधे का भाग चुनें, फिर फ़ोटो लें।",
+  "diagnose.crop": "फ़सल",
+  "diagnose.part": "पौधे का भाग",
+  "diagnose.partOff": "अभी उपलब्ध नहीं",
+  "diagnose.partsFailed": "पौधे के भाग नहीं खुल सके। कनेक्शन जाँचें।",
+  "diagnose.plot": "खेत (वैकल्पिक)",
+  "diagnose.choosePlot": "खेत चुनें",
+  "diagnose.noPlot": "कोई खेत नहीं",
+  "diagnose.plotMeta": "{district} · {area} ha",
+  "diagnose.plotHelp": "भाव और मौसम के लिए खेत का ज़िला इस्तेमाल होता है।",
+  "diagnose.noPlotHelp": "खेत के बिना, CropCare आपकी लोकेशन या आपका ज़िला {district} इस्तेमाल करता है।",
+  "diagnose.noPlotHelpGps": "खेत के बिना, CropCare आपकी लोकेशन इस्तेमाल करता है।",
+  "diagnose.plotsFailed": "आपके खेत नहीं खुल सके। आप बिना खेत के आगे बढ़ सकते हैं।",
+  "diagnose.chooseFirst": "आगे बढ़ने के लिए फ़सल और पौधे का भाग चुनें।",
+
+  "capture.preparing": "फ़ोटो तैयार हो रही है",
+  "capture.cameraDeniedTitle": "कैमरे की अनुमति नहीं",
+  "capture.cameraDenied": "कैमरे की अनुमति नहीं दी गई। इसकी जगह गैलरी से फ़ोटो चुनें।",
+  "capture.failedTitle": "फ़ोटो नहीं खुली",
+  "capture.failed": "फ़ोटो नहीं खुल सकी। फिर से कोशिश करें।",
+
+  "analysing.slowTitle": "इसमें बहुत समय लग रहा है",
+  "analysing.slowBody": "कनेक्शन जाँचें और फिर से कोशिश करें। आपकी फ़ोटो सुरक्षित है।",
+  "analysing.networkTitle": "सर्वर से संपर्क नहीं हो सका",
+  "analysing.networkBody": "देखें कि लैपटॉप और फ़ोन एक ही नेटवर्क पर हैं। आपकी फ़ोटो सुरक्षित है।",
+  "analysing.failTitle": "फ़ोटो की जाँच नहीं हुई",
+  "analysing.retake": "दूसरी फ़ोटो लें"
+}

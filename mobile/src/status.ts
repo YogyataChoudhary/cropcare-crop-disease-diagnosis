@@ -2,7 +2,8 @@
 import {
   AlertTriangle, Bug, CameraOff, CircleDashed, HelpCircle, ImageOff, Leaf, type LucideIcon,
 } from 'lucide-react-native';
-import type { Status } from '@shared/types';
+import type { ClassKind, Status, Taxonomy } from '@shared/types';
+import { cachedTaxonomy } from './diagnose/taxonomy';
 import { color, neutral } from './theme';
 
 export type NeutralStatus = Exclude<Status, 'ok'>;
@@ -17,13 +18,15 @@ export const STATUS_STYLE: Record<NeutralStatus, StatusStyle> = {
   error: { fill: color.surface, ink: color.ink, Icon: AlertTriangle, labelKey: 'status.error' },
 };
 
-// /taxonomy does not expose classes.yaml `kind`; these are the `kind: pest` classes (ResultHeader icon).
-const PEST_CLASSES = new Set([
-  'tomato_leaf_spider_mite', 'potato_leaf_insect_pest', 'maize_leaf_fall_armyworm', 'maize_leaf_grasshopper',
-]);
-
 export type ResultKind = 'pest' | 'other';
-export function classKind(classId: string | null | undefined): ResultKind {
-  return classId && PEST_CLASSES.has(classId) ? 'pest' : 'other';
+
+/**
+ * Icon kind for a named result without severity, from the /taxonomy `kind` (ClassKind). Pass the taxonomy
+ * when you have it; otherwise the last one loaded by src/diagnose/taxonomy.ts is used.
+ */
+export function classKind(classId: string | null | undefined, taxonomy?: Taxonomy | null): ResultKind {
+  const tax = taxonomy ?? cachedTaxonomy();
+  const kind: ClassKind | undefined = classId ? tax?.classes.find((c) => c.id === classId)?.kind : undefined;
+  return kind === 'pest' ? 'pest' : 'other';
 }
 export const KIND_ICON: Record<ResultKind, LucideIcon> = { pest: Bug, other: Leaf };

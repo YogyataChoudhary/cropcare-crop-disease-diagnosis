@@ -1,8 +1,10 @@
 """Fake pipeline for API tests and `seed.py --sample --fake` (doc 06 phase 4): no models, same interface.
 
-Status comes from the regression fixtures: an upload byte-identical to `server/tests/fixtures/<name>.jpg`
-returns that fixture's expected result (expected.json), which covers ok, uncertain, unknown, not_plant and
-bad_quality. Bytes that do not decode give `error / internal`, as the real pipeline does. Any other image gives
+Status comes from the regression fixtures: an upload of `server/tests/fixtures/<name>.jpg` returns that
+fixture's expected result (expected.json), which covers ok, uncertain, unknown, not_plant and bad_quality.
+Uploads match byte-identically first, then by a 16 x 16 grayscale thumbnail (same aspect ratio within 3%,
+mean absolute difference <= THUMB_MAX_DIFF), so the fixtures still match after the app's resize and JPEG
+re-encode (TDD 10.2) when they are picked from a phone gallery. Bytes that do not decode give `error / internal`, as the real pipeline does. Any other image gives
 `ok` for the first diseased class of the requested head. Quality scores are measured for real; the other
 scores are canned. Overlays use the real renderers on synthetic masks.
 """
@@ -14,6 +16,7 @@ from pathlib import Path
 
 import numpy as np
 import yaml
+from PIL import Image
 
 from .model import MODEL_LOCK, PipelineResult
 from .quality import assess, decode
@@ -24,13 +27,25 @@ log = logging.getLogger(__name__)
 FAKE_VERSION = "fake"
 OOD_THRESHOLD = -6.0
 DEFAULT_PCT = 18                                         # moderate band for unmatched images
+THUMB_SIDE = 16
+THUMB_MAX_DIFF = 8.0                                     # gray levels (0-255); re-encodes differ by ~1 to 3
+ASPECT_TOL = 0.03
+
+
+def _thumb(im) -> tuple[float, np.ndarray]:
+    """(aspect ratio, 16 x 16 grayscale thumbnail as float32) of an EXIF-transposed RGB image."""
+    w, h = im.size
+    g = im.convert("L").resize((THUMB_SIDE, THUMB_SIDE), Image.BILINEAR)
+    return w / h, np.asarray(g, dtype=np.float32)
 
 
 class FakePipeline:
     model_version = FAKE_VERSION
 
-    def __init__(self, classes: dict, enabled_heads: list[str], fixtures: dict[str, dict]):
+    def __init__(self, classes: dict, enabled_heads: list[str], fixtures: dict[str, dict],
+                 thumbs: list[tuple[float, np.ndarray, dict]] | None = None):
         self.classes, self.enabled_heads, self.fixtures = classes, enabled_heads, fixtures
+        self.thumbs = thumbs or []
         self.calls = 0
 
     @classmethod
@@ -39,13 +54,32 @@ class FakePipeline:
         classes = {c["id"]: c for c in tax["classes"]}
         enabled = [f"{c}_{o}" for c, organs in tax["organs"].items() for o, v in organs.items() if v.get("enabled")]
         fixtures: dict[str, dict] = {}
+        thumbs: list[tuple[float, np.ndarray, dict]] = []
         exp_path = Path(fixtures_dir) / "expected.json"
         if exp_path.exists():
             for name, exp in json.loads(exp_path.read_text()).items():
                 f = Path(fixtures_dir) / f"{name}.jpg"
                 if "skipped" not in exp and f.exists():
-                    fixtures[hashlib.sha1(f.read_bytes()).hexdigest()] = {"name": name, **exp}
-        return cls(classes, enabled, fixtures)
+                    data = f.read_bytes()
+                    entry = {"name": name, **exp}
+                    fixtures[hashlib.sha1(data).hexdigest()] = entry
+                    thumbs.append((*_thumb(decode(data)), entry))
+        return cls(classes, enabled, fixtures, thumbs)
+
+    def match(self, image_bytes: bytes, im) -> dict | None:
+        """The fixture this upload is (exact bytes, else a near-identical thumbnail), or None."""
+        exp = self.fixtures.get(hashlib.sha1(image_bytes).hexdigest())
+        if exp is not None or not self.thumbs:
+            return exp
+        aspect, t = _thumb(im)
+        best, best_d = None, THUMB_MAX_DIFF
+        for a, ft, entry in self.thumbs:
+            if abs(a - aspect) > ASPECT_TOL * max(a, aspect):
+                continue
+            d = float(np.abs(ft - t).mean())
+            if d <= best_d:
+                best, best_d = entry, d
+        return best
 
     def warmup(self) -> None:
         pass
@@ -88,7 +122,7 @@ class FakePipeline:
         im = r.working_image = decode(image_bytes)                      # raises on garbage -> error/internal
         q = assess(im, 33.1)
         r.blur_score, r.brightness = q.blur_score, q.brightness
-        exp = self.fixtures.get(hashlib.sha1(image_bytes).hexdigest())
+        exp = self.match(image_bytes, im)
         if exp is None:
             exp = {"status": "ok", "reason": None, "top1": self._default_class(r.head)}
         status, top1 = exp["status"], exp.get("top1")

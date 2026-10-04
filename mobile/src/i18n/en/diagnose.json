@@ -1,1 +1,31 @@
-{}
+{
+  "_status": "source",
+  "diagnose.title": "Diagnose",
+  "diagnose.intro": "Choose the crop and the plant part, then take a photo.",
+  "diagnose.crop": "Crop",
+  "diagnose.part": "Plant part",
+  "diagnose.partOff": "Not available right now",
+  "diagnose.partsFailed": "Could not load the plant parts. Check the connection.",
+  "diagnose.plot": "Plot (optional)",
+  "diagnose.choosePlot": "Choose a plot",
+  "diagnose.noPlot": "No plot",
+  "diagnose.plotMeta": "{district} · {area} ha",
+  "diagnose.plotHelp": "The plot's district is used for prices and weather.",
+  "diagnose.noPlotHelp": "Without a plot, CropCare uses your location, or your district {district}.",
+  "diagnose.noPlotHelpGps": "Without a plot, CropCare uses your location.",
+  "diagnose.plotsFailed": "Could not load your plots. You can continue without a plot.",
+  "diagnose.chooseFirst": "Choose a crop and a plant part to continue.",
+
+  "capture.preparing": "Preparing the photo",
+  "capture.cameraDeniedTitle": "Camera not allowed",
+  "capture.cameraDenied": "Camera permission was not given. Choose a photo from the gallery instead.",
+  "capture.failedTitle": "Photo not opened",
+  "capture.failed": "Could not open the photo. Try again.",
+
+  "analysing.slowTitle": "This is taking too long",
+  "analysing.slowBody": "Check the connection and try again. Your photo is kept.",
+  "analysing.networkTitle": "Could not reach the server",
+  "analysing.networkBody": "Check that the laptop and phone are on the same network. Your photo is kept.",
+  "analysing.failTitle": "The photo was not checked",
+  "analysing.retake": "Take another photo"
+}
