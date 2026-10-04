@@ -109,8 +109,9 @@ const styles = StyleSheet.create({
   card: { backgroundColor: color.surface, borderRadius: radius.cardLg, padding: 22, gap: 10 },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap' },
   flex: { flex: 1 },
-  // grows to its natural width so the chip wraps below it instead of squeezing the title mid-word (Tamil)
-  titleText: { flexGrow: 1, flexShrink: 1 },
+  // keeps its natural width so the chip wraps below it instead of squeezing the title mid-word (Tamil);
+  // maxWidth lets a title wider than the whole row wrap between words
+  titleText: { flexShrink: 0, maxWidth: '100%' },
   figureRow: { gap: 2 },
   expander: {
     flexDirection: 'row', alignItems: 'center', minHeight: 48, gap: 8,

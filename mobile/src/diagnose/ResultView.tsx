@@ -4,7 +4,7 @@
 //  ok, not measured      : surface header with kind icon, "Severity is not measured", no band chip, no loss card
 //  ok, healthy           : sage "Looks healthy", photo | heatmap, prevention tips from the KB, no loss card
 //  uncertain             : neutral "Not sure", top-3, no treatment; Retake (primary) and Refer
-//  unknown               : neutral "We don't know this one", already referred
+//  unknown               : neutral "We don't know this one", already referred ("has reviewed" once a review exists)
 //  not_plant             : "This does not look like a plant", tip, Retake
 //  bad_quality           : one reason and one fix per reason code, Retake only
 //  error                 : "Something went wrong on the server", Retry; no technical detail
@@ -163,7 +163,9 @@ function Body({ result: r, taxonomy, onChange }: Omit<ResultViewProps, 'children
     case 'unknown':
       return (
         <>
-          <Text variant="body" color={color.inkSecondary}>{t('result.unknown.body')}</Text>
+          <Text variant="body" color={color.inkSecondary}>
+            {r.review ? t('result.unknown.bodyReviewed') : t('result.unknown.body')}
+          </Text>
           <ReferAction result={r} onChange={onChange} variant="text" />
           <ImageView photo={r.image_url} heatmap={r.cam_url} />
           <Button label={t('result.again')} icon={Camera} variant="outline" onPress={() => retake(r)} />
@@ -225,15 +227,17 @@ export function ReferAction({ result: r, onChange, variant }: {
   const { t } = useI18n();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
-  if (r.referred) {
+  if (r.referred || r.review) {
+    const head = r.review ? t('result.reviewed') : t('result.referred');
+    const note = r.review ? t('result.reviewedNote') : t('result.referredNote');
     return (
-      <View style={styles.referred} accessible accessibilityLabel={`${t('result.referred')}. ${t('result.referredNote')}`}
+      <View style={styles.referred} accessible accessibilityLabel={`${head}. ${note}`}
         testID="referred">
         <View style={styles.referredHead}>
           <Check size={22} color={color.sageDark} strokeWidth={2.25} />
-          <Text variant="rowTitle" color={color.sageDark}>{t('result.referred')}</Text>
+          <Text variant="rowTitle" color={color.sageDark}>{head}</Text>
         </View>
-        <Text variant="meta" color={color.inkSecondary}>{t('result.referredNote')}</Text>
+        <Text variant="meta" color={color.inkSecondary}>{note}</Text>
       </View>
     );
   }
