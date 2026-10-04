@@ -6,7 +6,6 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import numpy as np
 import torch
 import yaml
 from PIL import Image
@@ -26,7 +25,8 @@ DEFAULT_BACKBONE = "vit_base_patch14_reg4_dinov2.lvd142m"
 IMG_SIZE = 224
 LESION_SIZE = 448
 FG_MIN = 0.10
-THRESHOLD_KEYS = ("blur_min", "confidence_min", "plant_min", "lesion_min", "knn_k", "tau")
+THRESHOLD_KEYS = ("blur_min", "confidence_min", "plant_min", "lesion_min", "ood_method", "ood_threshold")
+OOD_METHODS = ("energy",)
 
 
 class ArtefactError(RuntimeError):
@@ -46,8 +46,8 @@ class PipelineResult:
     brightness: float | None = None
     foreground_frac: float | None = None
     plant_prob: float | None = None
-    knn_distance: float | None = None
-    knn_threshold: float | None = None
+    ood_score: float | None = None                # energy E = -logsumexp(uncalibrated logits); higher = more unknown
+    ood_threshold: float | None = None
     top: list[dict] = field(default_factory=list)  # [{"class_id", "prob"}] up to 3
     severity_pct: int | None = None
     severity_band: str | None = None
@@ -61,6 +61,20 @@ class PipelineResult:
 
 def _enabled_heads(taxonomy: dict) -> list[str]:
     return [f"{c}_{o}" for c, organs in taxonomy["organs"].items() for o, v in organs.items() if v.get("enabled")]
+
+
+def energy_score(z: torch.Tensor) -> torch.Tensor:
+    """Energy unknown score per row, E = -logsumexp(z), on the head's uncalibrated logits (T = 1)."""
+    return -torch.logsumexp(z.float(), dim=-1)
+
+
+def decide_status(ood_score: float, ood_threshold: float, top1_prob: float, confidence_min: float) -> tuple[str, str | None]:
+    """Status after the quality, foreground and plant gates: unknown before uncertain before ok (TDD 6.1)."""
+    if ood_score > ood_threshold:
+        return "unknown", "out_of_distribution"
+    if top1_prob < confidence_min:
+        return "uncertain", "low_confidence"
+    return "ok", None
 
 
 def _device() -> str:
@@ -127,17 +141,12 @@ class Pipeline:
             problems.append(f"{model_dir / 'lesion_head.pt'}: invalid (expected W {dim // 2}x1, b 1)")
         if th is not None:
             miss = [k for k in THRESHOLD_KEYS if k not in th]
-            miss += [f"tau.{h}" for h in enabled if h not in th.get("tau", {})]
+            miss += [f"ood_threshold.{h}" for h in enabled if h not in (th.get("ood_threshold") or {})]
             if miss:
                 problems.append(f"{model_dir / 'thresholds.json'}: invalid (missing {', '.join(miss)})")
-
-        def load_bank(p):
-            a = np.load(p)
-            if a.ndim != 2 or a.dtype != np.float16 or (dim and a.shape[1] != dim):
-                raise ValueError(f"expected float16 N x {dim}, got {a.dtype} {a.shape}")
-            return a
-
-        banks = {h: attempt(f"bank_{h}.npy", load_bank) for h in (list(heads) if heads is not None else enabled)}
+            elif th["ood_method"] not in OOD_METHODS:
+                problems.append(f"{model_dir / 'thresholds.json'}: invalid (ood_method {th['ood_method']!r}, "
+                                f"expected one of {OOD_METHODS})")
         if problems:
             raise ArtefactError(problems)
 
@@ -145,7 +154,6 @@ class Pipeline:
         device = device or _device()
         name = version.get("backbone", DEFAULT_BACKBONE)
         backbone = timm.create_model(name, pretrained=True, num_classes=0, dynamic_img_size=True).eval().to(device)
-        bank_dtype = torch.float16 if device != "cpu" else torch.float32
         dev = lambda t: t.detach().float().to(device)
         return cls(
             model_version=str(version["model_version"]), backbone_name=name, backbone=backbone, device=device,
@@ -154,7 +162,6 @@ class Pipeline:
                    for h, v in heads.items()},
             plant_W=dev(plant["W"]).reshape(1, -1), plant_b=dev(plant["b"]).reshape(1),
             lesion_W=dev(lesion["W"]), lesion_b=dev(lesion["b"]).reshape(1),
-            banks={h: torch.from_numpy(a).to(bank_dtype).to(device) for h, a in banks.items()},
             foreground=Foreground(rembg_model),
         )
 
@@ -200,7 +207,7 @@ class Pipeline:
             r.status, r.reason = "bad_quality", "no_subject"
             return
 
-        head, bank = self.heads[r.head], self.banks[r.head]
+        head = self.heads[r.head]
         x = to_tensor(im, IMG_SIZE)[None].to(self.device)
         with torch.inference_mode():
             f = features(self.backbone, x)                                           # (1, 2D), full image
@@ -208,21 +215,16 @@ class Pipeline:
             if r.plant_prob < th["plant_min"]:
                 r.status, r.reason = "not_plant", "not_plant"
                 return
-            probs = torch.softmax((f @ head["W"].T + head["b"]) / head["T"], dim=1)[0].float().cpu()
-            sims = (bank @ f[0].to(bank.dtype)).float()
-            s_k = torch.topk(sims, min(int(th["knn_k"]), sims.numel())).values[-1]
-            r.knn_distance = float(1.0 - s_k)
-        r.knn_threshold = float(th["tau"][r.head])
+            z = f @ head["W"].T + head["b"]                                          # uncalibrated logits
+            probs = torch.softmax(z / head["T"], dim=1)[0].float().cpu()
+            r.ood_score = float(energy_score(z)[0])                                  # T = 1, not calibrated
+        r.ood_threshold = float(th["ood_threshold"][r.head])
         p, idx = torch.topk(probs, min(3, probs.numel()))
         r.top = [{"class_id": head["classes"][i], "prob": float(v)} for v, i in zip(p.tolist(), idx.tolist())]
         top1 = int(idx[0])
 
-        if r.knn_distance > r.knn_threshold:
-            r.status, r.reason = "unknown", "out_of_distribution"
-        elif r.top[0]["prob"] < th["confidence_min"]:
-            r.status, r.reason = "uncertain", "low_confidence"
-        else:
-            r.status, r.reason = "ok", None
+        r.status, r.reason = decide_status(r.ood_score, r.ood_threshold, r.top[0]["prob"], th["confidence_min"])
+        if r.status == "ok":
             sev = decide_severity(organ, self.classes[r.top[0]["class_id"]], fg,
                                   lambda: lesion_map(self.backbone, self.lesion_W, self.lesion_b, im, self.device),
                                   th["lesion_min"])

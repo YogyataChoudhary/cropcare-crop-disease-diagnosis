@@ -5,9 +5,9 @@
   "status": "ok",
   "reason": null,
   "top1": "tomato_leaf_late_blight",
-  "severity_pct": 39,
+  "severity_pct": 5,
   "severity_note": null,
-  "source_path": "plantvillage/repo/raw/color/Tomato___Late_blight/0931f7e6-8481-4d03-8fe6-d4ae7637142d___RS_Late.B 4917.JPG",
+  "source_path": "plantvillage/repo/raw/color/Tomato___Late_blight/0c3153b2-0e64-41b6-902a-66eafbf7cae6___GHLB Leaf 4.1 Day 1.JPG",
   "edit": null
  },
  "tomato_leaf_healthy": {
@@ -59,10 +59,10 @@
   "organ": "leaf",
   "status": "uncertain",
   "reason": "low_confidence",
-  "top1": "tomato_leaf_septoria_leaf_spot",
+  "top1": "tomato_leaf_verticillium_wilt",
   "severity_pct": null,
   "severity_note": null,
-  "source_path": "ccmt/Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Tomato/septoria leaf spot/septoria leaf spot1431_.jpg",
+  "source_path": "ccmt/Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Tomato/septoria leaf spot/septoria leaf spot933_.jpg",
   "edit": null
  },
  "unknown": {
@@ -70,10 +70,10 @@
   "organ": "leaf",
   "status": "unknown",
   "reason": "out_of_distribution",
-  "top1": "tomato_leaf_spider_mite",
+  "top1": "tomato_leaf_late_blight",
   "severity_pct": null,
   "severity_note": null,
-  "source_path": "taiwan_tomato/taiwan/Preprocessed data/Test/powdery mildew/pm118.jpg",
+  "source_path": "taiwan_tomato/taiwan/Preprocessed data/Train/powdery mildew/pm123.jpg",
   "edit": null
  },
  "not_plant": {

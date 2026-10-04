@@ -104,8 +104,8 @@ CREATE TABLE IF NOT EXISTS diagnoses (
   brightness      REAL,
   foreground_frac REAL,
   plant_prob      REAL,
-  knn_distance    REAL,
-  knn_threshold   REAL,
+  ood_score       REAL,
+  ood_threshold   REAL,
   top1_class_id   TEXT,                                   -- NULL for not_plant, bad_quality, error
   top1_prob       REAL,
   top3_json       TEXT,                                   -- [{"class_id":..,"prob":..}] x3
@@ -252,7 +252,7 @@ A diseased class with measured severity below 1% is stored as 1 (mild).
 |---|---|---|
 | ok | null | Named result, advice shown |
 | uncertain | `low_confidence` | Top-1 below the confidence threshold; top-3 shown, no advice |
-| unknown | `out_of_distribution` | kNN distance above the head threshold; `referred` set to 1 automatically |
+| unknown | `out_of_distribution` | energy score above the head threshold (TDD 6.6); `referred` set to 1 automatically |
 | not_plant | `not_plant` | Plant gate rejected |
 | bad_quality | `blurry`, `too_dark`, `too_bright`, `no_subject` | Retake needed |
 | error | `internal` | Pipeline exception; logged |
@@ -421,8 +421,7 @@ Every source folder must be listed. Unlisted folders stop `manifest.py`.
 | `models/plant_gate.pt` | torch.save dict | `W` (1 × 2D), `b` (1) |
 | `models/lesion_head.pt` | torch.save dict | `W` (D × 1), `b` (1); always trained on frozen backbone tokens |
 | `models/backbone_finetuned.pt` | torch.save state_dict | only if the fine-tuning fallback was taken |
-| `models/bank_<head>.npy` | numpy float16 | N × 2D, L2-normalised |
-| `models/thresholds.json` | JSON | `{"blur_min": float, "confidence_min": float, "plant_min": 0.5, "lesion_min": float, "knn_k": 10, "tau": {"tomato_leaf": float, "potato_leaf": float, "maize_leaf": float, "potato_tuber": float}}` |
+| `models/thresholds.json` | JSON | `{"blur_min": float, "confidence_min": float, "plant_min": 0.5, "lesion_min": float, "ood_method": "energy", "ood_threshold": {"tomato_leaf": float, "potato_leaf": float, "maize_leaf": float, "potato_tuber": float}}` |
 | `models/accepted_fallbacks.json` | JSON | `{"E4": {"measured": 0.54, "action": "fine-tune done; frozen model kept", "date": "2026-10-03"}}`; empty object when none |
 | `models/eval_report.json` | JSON | section 8 |
 | `data/reports/latency.json` | JSON | `{"n": 50, "p50_s": float, "p95_s": float, "measured": "ISO time"}` |
@@ -454,18 +453,22 @@ Every source folder must be listed. Unlisted folders stop `manifest.py`.
       "loso": [{"class_id": "...", "held_out_source": "ccmt", "n": 0, "recall": 0.0}],
       "calibration": { "T": 1.0, "ece_before": 0.0, "ece_after": 0.0,
                        "bins": [{"conf": 0.0, "acc": 0.0, "n": 0}] },
-      "tau": 0.0
+      "ood_threshold": 0.0
     }
   },
   "ood": { "plant_gate_auroc": 0.0, "unknown_auroc_folds": [0.0, 0.0, 0.0], "unknown_auroc_mean": 0.0,
-           "wrong_organ_flag_rate": 0.0, "baselines": {"msp": 0.0, "energy": 0.0} },
-  "severity": { "lesion_iou": 0.0, "lesion_min": 0.5, "mae_pp": 0.0, "band_within_1": 0.0, "n_annotated": 60,
+           "val_auroc_mean": {"energy": 0.0, "msp": 0.0, "knn": 0.0},
+           "wrong_organ_flag_rate": 0.0, "sample_unknown_flag_rate": 0.0, "method": "energy",
+           "baselines": {"knn": 0.0, "msp": 0.0} },
+  "severity": { "lesion_iou": 0.0, "lesion_min": 0.5, "mae_pp": 0.0, "band_within_1": 0.0, "n_annotated": 30,
                 "note": "E10 and E11 measured on in-distribution test images" },
   "quality": { "blur_min": 80, "blurred_rejected": 0.0, "sharp_rejected": 0.0 },
   "latency": { "p50_s": 0.0, "p95_s": 0.0, "n": 50 },
   "probes": { "shortcut_border_acc": {"tomato_leaf": 0.0}, "chance": {"tomato_leaf": 0.0},
               "compositing_field_dev_top1": {"on": 0.0, "off": 0.0},
-              "backbone_field_dev_top1": {"vit_s": 0.0, "vit_b": 0.0} },
+              "backbone_field_dev_top1": {"vit_s": 0.0, "vit_b": 0.0},
+              "backbone_latency_ms": {"vit_b": 0.0, "vit_s": 0.0},
+              "unknown_detection_auroc": {"knn": 0.0, "msp": 0.0, "energy": 0.0}, "decisions": {} },
   "data": { "per_class_unique": {"tomato_leaf_early_blight": 0}, "dropped_classes": [], "c_same": 0.95,
             "tuber_enabled": true }
 }
@@ -558,7 +561,7 @@ export interface DiagnosisResult {
   referred: boolean; review: Review | null; seeded: boolean;
   model_version: string; latency_ms: number;
   scores: { blur: number; brightness: number; foreground_frac: number | null;
-            plant_prob: number | null; knn_distance: number | null; knn_threshold: number | null };
+            plant_prob: number | null; ood_score: number | null; ood_threshold: number | null };
 }
 
 export interface DiagnosisListItem { id: string; created_at: string; crop: Crop; organ: Organ;

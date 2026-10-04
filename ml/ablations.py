@@ -8,7 +8,7 @@
    train_heads.py --wide-grid (compositing on, C on val macro F1). Val accuracy per head, Tomato-Village top-1,
    and single-image 224 forward latency on MPS (median of 50 after warm-up). Rule (TDD 12.4): ViT-B kept unless
    ViT-S is within 1 point on both accuracies.
-3. kNN vs MSP vs energy: the E8 protocol of knn.py (3 held-out-class folds, fold_scores) scored on val and test.
+3. kNN vs MSP vs energy: the E8 protocol of ood.py (3 held-out-class folds, fold_scores) scored on val and test.
    The choice uses val only.
 
 PlantDoc (field_test) is never loaded here. Nothing in models/ is written.
@@ -27,7 +27,7 @@ from sklearn.metrics import roc_auc_score
 
 from common import CACHE, DATA, DEVICE, EMB, REPORTS, ROOT, CFG, embed_files, features, load_backbone
 from heads_lib import C_GRID, MODELS, fit, head_classes, load_heads, load_split, logits, macro_f1
-from knn import FOLDS, LEAF, METHODS, fold_scores
+from ood import FOLDS, LEAF, METHODS, fold_scores
 
 VIT_S = "vit_small_patch14_reg4_dinov2.lvd142m"
 EMB_S = EMB / "vit_s"
@@ -181,16 +181,16 @@ def unknown_detection():
         res[s]["mean_per_head"] = {h: {m: round(float(np.mean([f["per_head"][h][m] for f in F])), 4)
                                        for m in METHODS} for h in LEAF}
     best = max(METHODS, key=lambda m: res["val"]["mean_pooled"][m])
-    knn_rep = REPORTS / "knn.json"
+    ood_rep = REPORTS / "ood.json"
     check = None
-    if knn_rep.exists():                                  # test numbers must reproduce knn.py exactly
-        k = json.loads(knn_rep.read_text())
-        check = all(abs(f["pooled"][m] - kf[m]) < 1e-4 for f, kf in zip(res["test"]["folds"], k["folds"])
+    if ood_rep.exists():                                  # test numbers must reproduce ood.py exactly
+        k = json.loads(ood_rep.read_text())
+        check = all(abs(f["pooled"][m] - kf["test"][m]) < 1e-4 for f, kf in zip(res["test"]["folds"], k["folds"])
                     for m in METHODS)
     res["choice_on_val"] = best
-    res["test_matches_knn_report"] = check
+    res["test_matches_ood_report"] = check
     res["note"] = ("k = 5 and CLS+mean were themselves chosen on these val folds (knn_select.py), so val kNN is "
-                   "slightly optimistic; MSP/energy use the rebuilt head at T = 1, as in knn.py")
+                   "slightly optimistic; MSP/energy use the rebuilt head at T = 1, as in ood.py")
     return res
 
 
@@ -246,8 +246,8 @@ def write_md(rep):
     for s in ("val", "test"):
         for h, m in u[s]["mean_per_head"].items():
             L.append(f"| {s} | {h} | {m['knn']:.3f} | {m['msp']:.3f} | {m['energy']:.3f} |")
-    L += ["", f"Best on val: **{u['choice_on_val']}**. Test numbers reproduce data/reports/knn.json: "
-          f"{u['test_matches_knn_report']}. {u['note']}.", ""]
+    L += ["", f"Best on val: **{u['choice_on_val']}**. Test numbers reproduce data/reports/ood.json: "
+          f"{u.get('test_matches_ood_report', u.get('test_matches_knn_report'))}. {u['note']}.", ""]
     (REPORTS / "ablations.md").write_text("\n".join(L))
 
 

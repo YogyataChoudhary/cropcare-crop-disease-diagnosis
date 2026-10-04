@@ -3,7 +3,7 @@
 Blur: 500 field originals (long side >= 1,024; Tanzania, CCMT, TOM2024, Shabrina) downscaled to 1,024 plus a
 Gaussian-blurred copy (sigma 3). blur_min = smallest value rejecting >= 95% of blurred copies; if it rejects
 > 5% of sharp originals, use the value at exactly 5% sharp rejection. E12 on a different 500 images.
-Confidence: on val images that pass the plant gate and kNN, >= 90% must be `ok` (top-1 >= confidence_min),
+Confidence: on val images that pass the plant gate and the energy gate (ood.py), >= 90% must be `ok` (top-1 >= confidence_min),
 for every head; start 0.60, step -0.05, floor 0.45.
 """
 import json
@@ -16,7 +16,7 @@ from PIL import Image, ImageOps
 
 from common import CFG, DATA, REPORTS, ROOT, read_manifest
 from heads_lib import load_heads, load_split, logits, softmax
-from knn import knn_d
+from ood import energy
 
 BLUR_SOURCES = {"tanzania", "ccmt", "tom2024", "shabrina"}
 
@@ -61,15 +61,16 @@ def calibrate_blur(rng):
     return rep
 
 
-def check_confidence(tau):
+def check_confidence(ood_threshold):
     heads = load_heads()
     g = torch.load(ROOT / "models/plant_gate.pt")
     per = {}
     for head, h in heads.items():
-        va, tr = load_split("val", head), load_split("train", head)
+        va = load_split("val", head)
         plant = torch.sigmoid(torch.from_numpy(va["X"]) @ g["W"].T + g["b"]).numpy()[:, 0] >= 0.5
-        known = knn_d(va["X"], tr["X"]) <= tau[head]
-        per[head] = softmax(logits(va["X"][plant & known], h["W"], h["b"]), h["T"]).max(1)
+        z = logits(va["X"], h["W"], h["b"])
+        known = energy(z) <= ood_threshold[head]                  # uncalibrated logits, as the pipeline
+        per[head] = softmax(z[plant & known], h["T"]).max(1)
     c = 0.60
     while True:
         rates = {h: float((p >= c).mean()) for h, p in per.items()}
@@ -84,13 +85,13 @@ def check_confidence(tau):
 
 def main():
     rng = np.random.default_rng(CFG["seed"])
-    knn = json.loads((ROOT / "models/knn.json").read_text())
+    ood = json.loads((ROOT / "models/ood.json").read_text())
     lesion = json.loads((REPORTS / "lesion.json").read_text())
     blur = calibrate_blur(rng)
-    conf = check_confidence(knn["tau"])
+    conf = check_confidence(ood["ood_threshold"])
     th = {"blur_min": blur["blur_min"], "confidence_min": conf["confidence_min"], "plant_min": 0.5,
-          "lesion_min": lesion["lesion_min"], "knn_k": knn["knn_k"],
-          "tau": {h: round(v, 6) for h, v in knn["tau"].items()}}
+          "lesion_min": lesion["lesion_min"], "ood_method": ood["ood_method"],
+          "ood_threshold": {h: round(v, 6) for h, v in ood["ood_threshold"].items()}}
     (ROOT / "models/thresholds.json").write_text(json.dumps(th, indent=1))
     (REPORTS / "thresholds.json").write_text(json.dumps({"blur": blur, "confidence": conf}, indent=1))
     print("thresholds.json", th)

@@ -6,7 +6,7 @@ import numpy as np
 
 from common import REPORTS
 from heads_lib import head_classes, load_split
-from knn import FOLDS, LEAF, knn_d
+from ood import FOLDS, LEAF, knn_d
 
 
 def feat(X, kind):

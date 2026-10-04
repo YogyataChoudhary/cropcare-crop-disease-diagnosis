@@ -78,7 +78,7 @@ export interface DiagnosisResult {
   referred: boolean; review: Review | null; seeded: boolean;
   model_version: string; latency_ms: number;
   scores: { blur: number; brightness: number; foreground_frac: number | null;
-            plant_prob: number | null; knn_distance: number | null; knn_threshold: number | null };
+            plant_prob: number | null; ood_score: number | null; ood_threshold: number | null };
 }
 
 export interface DiagnosisListItem { id: string; created_at: string; crop: Crop; organ: Organ;

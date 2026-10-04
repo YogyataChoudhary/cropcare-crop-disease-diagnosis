@@ -181,7 +181,7 @@ Sources, per-class counts and licences are in 05 Data Scope Table. Per-class quo
 - Cornell NLB: use the handheld subset only (1,787 images) for training. An image is NLB-positive if it has at least one lesion annotation, otherwise it is maize healthy. A 50-image spot check of the negatives confirms this; if more than 5 of 50 show NLB lesions, the negatives are excluded from maize healthy.
 - Cornell NLB boom subset: the first 300 boom-camera images with no lesion annotations are downloaded only as compositing backgrounds (section 5.6).
 - CCMT: use the raw folder only. The augmented folder is never downloaded.
-- **Tomato-Village is the field development set.** It is the only field data used for choices between options: compositing on or off, ViT-S or ViT-B, frozen or fine-tuned. (kNN k is chosen on the in-distribution unknown-detection folds, section 12.3.) It is never used for training, calibration or thresholds.
+- **Tomato-Village is the field development set.** It is the only field data used for choices between options: compositing on or off, ViT-S or ViT-B, frozen or fine-tuned. (The unknown-detection score is chosen on the in-distribution unknown-detection folds, section 12.3.) It is never used for training, calibration or thresholds.
 - **PlantDoc is the field test set.** It is used once per final model, to report E4 and E5, and never for any choice.
 
 ### 5.2 Manifest
@@ -240,6 +240,7 @@ PlantVillage has a uniform studio background that models can use as a shortcut (
 - Background pool: 2,000 random 256 × 256 crops from the 300 Cornell NLB boom-camera images with no lesion annotations (maize canopy and soil).
 - Compositing is applied to training images only.
 - Ablation (section 12.4) keeps compositing only if it does not lower top-1 accuracy on the Tomato-Village field development set.
+- **Result (phase 3b): compositing is off.** It lowered Tomato-Village top-1 from 25.1% to 19.7%. Heads are trained with `train_heads.py --no-comp`.
 
 ### 5.7 Data freeze
 
@@ -263,7 +264,7 @@ flowchart TD
   F --> G{Plant gate p ≥ 0.5?}
   G -- no --> R2[status = not_plant]
   G -- yes --> H[Head for crop+organ<br/>temperature-scaled softmax]
-  H --> I{kNN distance ≤ τ_head?}
+  H --> I{energy score ≤ τ_head?}
   I -- no --> R3[status = unknown, referred = 1]
   I -- yes --> J{top-1 p ≥ confidence_min?}
   J -- no --> R4[status = uncertain]
@@ -321,12 +322,12 @@ The chosen value is written to `models/thresholds.json`.
 - Weights exported to PyTorch (`W`, `b`) so the head runs on MPS, and so Grad-CAM can backpropagate through it.
 - Temperature scaling: a single scalar `T_h` per head, fitted on the val split by minimising negative log-likelihood (LBFGS). Reported probabilities are `softmax(logits / T_h)`.
 
-### 6.6 Unknown detection (kNN)
+### 6.6 Unknown detection (energy score)
 
-- For each head, the bank is the L2-normalised `f` of all its train-split images, stored as float16 (`models/bank_<head>.npy`). About 25,000 × 1,536 values for the largest head, roughly 77 MB.
-- Score: `d = 1 - s_k`, where `s_k` is the k-th largest cosine similarity between the query and the bank, with k = 10.
-- Threshold `τ_head` is the 95th percentile of `d` on the val split: 95% of known val images pass.
-- `d > τ_head` → `unknown`.
+- Score: `E = -logsumexp(z)`, where `z = f·Wᵀ + b` are the head's logits before temperature scaling. Higher `E` = less like any known class. Stored as `ood_score`.
+- Threshold `τ_head` (`ood_threshold`) is the 95th percentile of `E` on the val split: 95% of known val images pass.
+- `E > τ_head` → `unknown`.
+- Chosen in phase 3b (section 12.4) over the originally planned kNN distance (k-th cosine similarity to a bank of train features) and MSP. Val AUROC on the section 12.3 folds: energy 0.91, MSP 0.86, kNN 0.78. MSP was rejected because its 95%-pass threshold (top-1 0.66 to 0.78) is above `confidence_min`, so `uncertain` (6.7) could never occur. No feature bank is stored.
 
 ### 6.7 Confidence rule
 
@@ -369,7 +370,7 @@ Why systemic conditions are excluded: the damage they do is set by infection tim
 
 ### 6.9 Tuber mode
 
-The tuber head uses the same backbone, gates and kNN. Severity is not measured; the result shows class, confidence, heatmap, handling advice and storage-loss range. Tuber mode is enabled only if the tuber gate in 05 Data Scope Table passes. The flag `organs.potato.tuber.enabled` in `classes.yaml` is served by `GET /taxonomy`, and the app hides the tuber option when it is false.
+The tuber head uses the same backbone, gates and unknown detection. Severity is not measured; the result shows class, confidence, heatmap, handling advice and storage-loss range. Tuber mode is enabled only if the tuber gate in 05 Data Scope Table passes. The flag `organs.potato.tuber.enabled` in `classes.yaml` is served by `GET /taxonomy`, and the app hides the tuber option when it is false.
 
 ### 6.10 Heatmap (Grad-CAM)
 
@@ -387,8 +388,7 @@ models/
   plant_gate.pt              {"W": Tensor, "b": Tensor}
   lesion_head.pt             {"W": Tensor(D,1), "b": Tensor}
   backbone_finetuned.pt      only if the fine-tuning fallback (12.5) was taken
-  bank_<head>.npy            float16, L2-normalised
-  thresholds.json            blur_min, confidence_min, plant_min, lesion_min, knn_k, tau per head
+  thresholds.json            blur_min, confidence_min, plant_min, lesion_min, ood_method, ood_threshold per head
   accepted_fallbacks.json    {target_id: {"measured": value, "action": "...", "date": "..."}}
   eval_report.json           schema in 03 Data Model, section 8
 ```
@@ -403,7 +403,7 @@ Loaded once in the FastAPI lifespan handler. Startup fails if any file is missin
 |---|---|---|
 | Decode, EXIF, quality | CPU | 60 ms |
 | rembg u2net | CPU (onnxruntime) | 450 ms |
-| DINOv2 at 224 + heads + kNN | MPS | 80 ms |
+| DINOv2 at 224 + heads + energy score | MPS | 80 ms |
 | DINOv2 at 448 + lesion head | MPS | 180 ms |
 | Grad-CAM (forward + backward) | MPS | 200 ms |
 | Overlays + JPEG writes | CPU | 80 ms |
@@ -438,7 +438,7 @@ server/
       diagnoses.py     /diagnoses*
       portal.py        /review-queue, /stats/*, /model/report, /reviews/export.csv
     pipeline/
-      model.py         backbone, heads, gate, kNN, lesion head, lock
+      model.py         backbone, heads, gate, unknown score, lesion head, lock
       quality.py       blur, brightness
       severity.py      rembg mask, lesion map, bands
       explain.py       Grad-CAM, overlays
@@ -801,7 +801,7 @@ E10 and E11 are measured on in-distribution test images, most of them lab photos
 
 ### 12.3 Unknown-detection protocol
 
-For each fold, the listed classes are removed from training, the head and bank are rebuilt, `τ` is recomputed on val, and AUROC is measured with the removed classes' test images as "unknown" against the remaining test images:
+For each fold, the listed classes are removed from training, the head is rebuilt, `τ` is recomputed on val, and AUROC is measured with the removed classes' test images as "unknown" against the remaining test images:
 
 | Fold | Removed classes |
 |---|---|
@@ -818,13 +818,13 @@ All choices between options are made on in-distribution val and the Tomato-Villa
 1. Compositing on vs off: Tomato-Village top-1.
 2. ViT-S vs ViT-B backbone: in-distribution val accuracy, Tomato-Village top-1, latency. ViT-B is kept unless ViT-S is within 1 point on both accuracies, or the latency fallback applies.
 3. Shortcut probe: logistic regression on the 8-pixel-wide border of 32 × 32 thumbnails, predicting class within each head. Accuracy vs chance is reported to show the dataset bias honestly.
-4. MSP and energy scores vs kNN for unknown detection (AUROC), to justify kNN.
+4. kNN vs MSP vs energy for unknown detection (AUROC on val folds). Result: energy (section 6.6).
 
 ### 12.5 Fallback: partial fine-tuning
 
 Triggered only if E4 < 60% after the ablations.
 
-- Fine-tune the last 4 transformer blocks plus the heads, compositing on.
+- Fine-tune the last 4 transformer blocks plus the heads, compositing as chosen in 12.4 (off).
 - AdamW: lr 1e-5 for the blocks, 1e-3 for the heads; weight decay 0.05; cosine schedule; 8 epochs; batch 32; fp32; label smoothing 0.1; class-balanced sampler.
 - Augmentations: random resized crop (0.6 to 1.0), horizontal and vertical flips, ±20° rotation, colour jitter (0.2).
 - Estimated 1.5 to 2.5 hours on the M3 Pro.
@@ -842,7 +842,7 @@ Triggered only if E4 < 60% after the ablations.
 
 | Level | Tool | What |
 |---|---|---|
-| Unit (Python) | pytest | quality metrics, band mapping and severity precedence, impact maths, scrypt, kNN scoring, weather rules, price fallback chain, name matching, KB validation (schema, sources exist, no excluded actives, every class has a KB file and all 4 languages) |
+| Unit (Python) | pytest | quality metrics, band mapping and severity precedence, impact maths, scrypt, energy unknown score, weather rules, price fallback chain, name matching, KB validation (schema, sources exist, no excluded actives, every class has a KB file and all 4 languages) |
 | API | pytest + FastAPI TestClient, `FakePipeline` fixture | every endpoint, role checks, validation errors, `POST /diagnoses` for each status, review rules |
 | Model regression | pytest, real models | the 12 fixture images below, with expected status and top-1 |
 | ML gates | `ml/evaluate.py` | section 12.1 |
@@ -927,7 +927,7 @@ Triggered only if E4 < 60% after the ablations.
 **Methods:**
 
 - DINOv2 (Oquab et al. 2023) and registers (Darcet et al. 2024)
-- kNN OOD detection (Sun et al., ICML 2022)
+- Energy-based OOD detection (Liu et al., NeurIPS 2020); kNN OOD baseline (Sun et al., ICML 2022)
 - Temperature scaling (Guo et al. 2017)
 - Grad-CAM (Selvaraju et al. 2017)
 - U²-Net (Qin et al. 2020)

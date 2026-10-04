@@ -24,11 +24,11 @@ data:
 
 train:
 	cd ml && ../$(PY) embed.py
-	cd ml && ../$(PY) train_heads.py --wide-grid
+	cd ml && ../$(PY) train_heads.py --wide-grid --no-comp
 	cd ml && ../$(PY) calibrate.py
 	cd ml && ../$(PY) loso.py
 	cd ml && ../$(PY) plant_gate.py
-	cd ml && ../$(PY) knn.py
+	cd ml && ../$(PY) ood.py
 	cd ml && ../$(PY) lesion.py
 	cd ml && ../$(PY) thresholds.py
 	cd ml && ../$(PY) version.py

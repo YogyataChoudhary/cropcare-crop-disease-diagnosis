@@ -8,8 +8,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 MODELS, CLASSES = ROOT / "models", ROOT / "server" / "data" / "classes.yaml"
-REQUIRED = ["version.json", "heads.pt", "plant_gate.pt", "lesion_head.pt", "thresholds.json",
-            "bank_tomato_leaf.npy", "bank_potato_leaf.npy", "bank_maize_leaf.npy"]
+REQUIRED = ["version.json", "heads.pt", "plant_gate.pt", "lesion_head.pt", "thresholds.json"]
 pytestmark = pytest.mark.skipif(not all((MODELS / f).exists() for f in REQUIRED), reason="model artefacts not built")
 
 STATUSES = {"ok", "uncertain", "unknown", "not_plant", "bad_quality", "error"}
@@ -45,6 +44,8 @@ def test_run_returns_valid_result(pipeline):
     assert r.working_image is not None and r.latency_ms > 0 and r.model_version
     if r.status in {"ok", "uncertain", "unknown"}:
         assert 1 <= len(r.top) <= 3 and r.top[0]["class_id"].startswith("tomato_leaf_")
+        assert r.ood_score is not None and r.ood_threshold is not None
+        assert (r.status == "unknown") == (r.ood_score > r.ood_threshold)
         assert r.cam_overlay.size == r.working_image.size
     if r.lesion_overlay is not None:
         assert r.lesion_overlay.size == r.working_image.size and 1 <= r.severity_pct <= 100

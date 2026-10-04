@@ -59,7 +59,7 @@ Bars span from the start of the first day to the start of the day after the last
 | 1 | Phase 0: environment, MPS check, weight caching, start all downloads | Phase 0, then phase 4: schema, auth, fake pipeline | Phase 0, then phase 5: Expo skeleton, tokens, fonts, i18n |
 | 2 | Phase 1: manifest, pre-resize, dedup, splits, data freeze | Plots, taxonomy, regions (build_regions), yield baselines | Server, language, login, register screens |
 | 3 | Phase 2: embeddings, heads, calibration, first evaluation | KB files (26 after freeze), weather, price thread, soil, impact | Diagnose flow and all result variants on the fake API |
-| 4 | Phase 3: plant gate, kNN, lesion head, Grad-CAM, thresholds, fixtures | Diagnoses, review, stats endpoints; `seed.py --sample --fake`; pipeline modules with A; CIBRC re-verification | Advice, history, plots, settings, TTS; mobile exit gate; portal shell |
+| 4 | Phase 3: plant gate, unknown detection, lesion head, Grad-CAM, thresholds, fixtures | Diagnoses, review, stats endpoints; `seed.py --sample --fake`; pipeline modules with A; CIBRC re-verification | Advice, history, plots, settings, TTS; mobile exit gate; portal shell |
 | 5 | Phase 3b: ablations, severity annotation (with B), fine-tune only if needed | Real pipeline integration; latency bench; severity annotation (30 images) | Portal: overview, diagnoses, detail, review queue |
 | 6 | Phase 3b: final evaluation report, model freeze | Seed script with real pipeline; soak script | Portal: map, trends, model report, KB viewer; portal exit gate |
 | 7 | Phase 7: E2E on the phone, sample image selection, bug fixing (all) | | |
@@ -80,7 +80,7 @@ cropcare/
   requirements.txt            pip freeze from day 1 (the pin)
   shared/                     tokens.ts, severity.ts, format.ts, types.ts
   ml/                         config.yaml, label_map.yaml, manifest.py, preresize.py, dedup.py, split.py,
-                              embed.py, train_heads.py, calibrate.py, plant_gate.py, knn.py, lesion.py,
+                              embed.py, train_heads.py, calibrate.py, plant_gate.py, ood.py, lesion.py,
                               evaluate.py, probe.py, finetune.py, build_regions.py, bench_serve.py
   server/                     app/, data/, static/portal/, tests/, seed.py
   mobile/                     Expo project (eas.json with a "preview" APK profile)
@@ -97,7 +97,7 @@ cropcare/
 |---|---|
 | `make setup` | venv, pip install -r requirements.txt, npm install in mobile and web |
 | `make data` | manifest → preresize → dedup → split → data freeze report |
-| `make train` | embed → heads → calibrate → plant gate → kNN banks → lesion head |
+| `make train` | embed → heads (`--no-comp`) → calibrate → LOSO → plant gate → unknown thresholds (`ood.py`) → lesion head → thresholds → version |
 | `make eval` | evaluate.py (exit rule in TDD 12.1) → probe.py |
 | `make test` | pytest server/tests ml/tests; tsc in mobile and web; i18n parity |
 | `make serve` | uvicorn on 0.0.0.0:8000 |
@@ -221,7 +221,7 @@ cropcare/
 - Data freeze done. Features from phase 1 are in `data/emb/`.
 
 **Build**
-1. `embed.py`: embed the composited copies of PlantVillage training images (TDD 5.6).
+1. `embed.py`: embed the composited copies of PlantVillage training images (TDD 5.6; compositing later switched off in phase 3b).
 2. `train_heads.py`: per head, logistic regression with C chosen on val macro F1; export `W` and `b` to `heads.pt`.
 3. `calibrate.py`: fit temperature `T` per head on val; compute ECE before and after.
 4. First `evaluate.py` run for E1, E2, E3 and E6, plus Tomato-Village top-1 and top-3 (field development). PlantDoc is not touched until phase 3b.
@@ -252,8 +252,8 @@ cropcare/
 
 **Build**
 1. `plant_gate.py`: train and evaluate the plant gate (E7).
-2. `knn.py`:
-   - build `bank_<head>.npy`;
+2. `knn.py` (renamed `ood.py` in phase 3b, energy score, TDD 6.6):
+   - build `bank_<head>.npy` (removed in phase 3b);
    - compute `τ` per head at 95% val TPR;
    - run the 3-fold held-out-class protocol (E8);
    - compute MSP and energy baselines;
