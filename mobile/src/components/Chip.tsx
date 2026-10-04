@@ -86,5 +86,6 @@ const styles = StyleSheet.create({
   },
   filter: { minHeight: 48, paddingHorizontal: 16 },
   // 13 px chip text without the Latin `label` caps (chips read as words, not section labels).
-  text: { textTransform: 'none', letterSpacing: 0, flexShrink: 1 },
+  // no fixed lineHeight: the label style's 13 x 1.4 clipped the second line of bold Devanagari chips (Hindi)
+  text: { textTransform: 'none', letterSpacing: 0, flexShrink: 1, lineHeight: undefined },
 });
