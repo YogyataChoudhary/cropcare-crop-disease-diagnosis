@@ -44,7 +44,7 @@ eval:
 test:
 	$(PY) -m pytest server/tests ml/tests
 	cd mobile && npx tsc --noEmit
-	cd web && npx tsc --noEmit
+	cd web && npx tsc -b
 	node scripts/i18n_parity.mjs
 
 serve:
@@ -65,8 +65,10 @@ bench:
 soak:
 	$(PY) ml/soak.py
 
+# Officer portal (phase 6): type-check + build, then FastAPI serves it at /portal with index.html deep links.
+# Check against a running server with seeded data: node scripts/portal_check.mjs [http://localhost:8000]
 portal:
-	cd web && npx vite build
+	cd web && npm run build
 	rm -rf server/static/portal/* && cp -R web/dist/* server/static/portal/
 
 # Officers + sample_farmer, 2 plots, 40 seeded diagnoses (FR-S06). FAKE=1: fake pipeline, no models needed.
