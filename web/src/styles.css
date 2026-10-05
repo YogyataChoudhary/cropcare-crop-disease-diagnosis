@@ -46,17 +46,30 @@ img { display: block; }
 .page-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px 22px; margin-bottom: 22px; }
 .page-title { font-size: 32px; font-weight: 600; }
 .page-sub { margin-top: 2px; font-size: 14px; color: var(--ink-muted); }
-.page-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.page-header > div:first-child { min-width: 0; }
+.page-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; min-width: 0; max-width: 100%; }
 .back-link { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; text-decoration: none; color: var(--accent-deep); margin-bottom: 6px; }
 .back-link:hover { text-decoration: underline; }
-.filterbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; }
+.filterbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; min-width: 0; max-width: 100%; }
 .filterbar .date-input { width: 150px; }
 
+/* Narrow main area (desktop side pane, small windows): the filter row moves under the title, full width,
+   left-aligned, and wraps instead of clipping (down to 600 px). */
+@media (max-width: 1100px) {
+  .page-actions { flex: 1 1 100%; justify-content: flex-start; }
+  .page-actions .filterbar { justify-content: flex-start; flex: 1 1 100%; }
+}
+@media (max-width: 760px) {
+  .main { padding: 22px 16px; }
+  .page-title { font-size: 28px; }
+}
+
 /* pill select (FilterBar, table filters) */
-.pill-select { position: relative; display: inline-flex; align-items: center; }
+.pill-select { position: relative; display: inline-flex; align-items: center; min-width: 0; max-width: min(240px, 100%); }
 .pill-select select {
   appearance: none; height: 40px; border-radius: var(--radius-pill); border: 1px solid var(--line-control);
-  background: var(--surface); color: var(--ink); padding: 0 34px 0 16px; font-size: 14px; cursor: pointer; max-width: 240px;
+  background: var(--surface); color: var(--ink); padding: 0 34px 0 16px; font-size: 14px; cursor: pointer; width: 100%; max-width: 100%;
+  min-width: 0; text-overflow: ellipsis; white-space: nowrap;
 }
 .pill-select.set select { background: var(--surface-pressed); font-weight: 600; border-color: var(--ink-muted); }
 .pill-select select:disabled { opacity: 0.5; cursor: default; }

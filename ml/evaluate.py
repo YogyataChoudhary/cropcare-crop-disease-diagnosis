@@ -22,6 +22,21 @@ GATED = {"E1", "E2", "E4", "E6", "E7", "E13"}
 LEAF = ("tomato_leaf", "potato_leaf", "maize_leaf")
 
 
+def data_block(classes):
+    """Data Model 8 `data`: dedup groups per class (train/val/test pool), dropped classes, c_same, tuber mode."""
+    import csv
+    groups = {}
+    with (DATA / "manifest.csv").open() as f:
+        for r in csv.DictReader(f):
+            if r["role"] == "pool" and r["split"] in ("train", "val", "test"):
+                groups.setdefault(r["class_id"], set()).add(r["group_id"])
+    dropped = yaml.safe_load((ROOT / "ml/dropped_classes.yaml").read_text()) or {}
+    dedup = json.loads((ROOT / "docs/freeze/dedup.json").read_text())
+    return {"per_class_unique": {c: len(g) for c, g in sorted(groups.items())},
+            "dropped_classes": [{"class_id": c, "reason": why} for c, why in dropped.items()],
+            "c_same": dedup.get("c_same"), "tuber_enabled": classes["organs"]["potato"]["tuber"]["enabled"]}
+
+
 def topk(probs, y, k):
     return float((np.argsort(-probs, 1)[:, :k] == y[:, None]).any(1).mean())
 
@@ -129,12 +144,17 @@ def main():
     if (rp / "ablations.json").exists():                   # ablations.py (TDD 12.4 items 1, 2, 4)
         ab = json.loads((rp / "ablations.json").read_text())
         probes.update(compositing_field_dev_top1=ab["compositing"]["field_dev_top1"],
-                      backbone_field_dev_top1={"vit_s": ab["backbone"]["field_dev_top1"]["vit_s"],
-                                               "vit_b": ab["backbone"]["field_dev_top1"]["vit_b"]},
+                      # the backbone decision was made with compositing off (decisions.md 2026-10-04)
+                      backbone_field_dev_top1=dict(ab.get("backbone_comp_off", ab["backbone"])["field_dev_top1"]),
+                      backbone_field_dev_top1_comp_on=dict(ab["backbone"]["field_dev_top1"]),
                       backbone_latency_ms={k: v["median_ms"] for k, v in ab["backbone"]["latency"].items()},
                       unknown_detection_auroc={s: ab["unknown_detection"][s]["mean_pooled"] for s in ("val", "test")},
-                      decisions={"compositing": ab["compositing"]["decision"], "backbone": ab["backbone"]["decision"],
-                                 "unknown_detection_best_on_val": ab["unknown_detection"]["choice_on_val"]})
+                      decisions={"compositing": ab["compositing"]["decision"],
+                                 "backbone": ab.get("backbone_comp_off", ab["backbone"])["decision"],
+                                 # ablations.py ran with compositing on (MSP best then); the final choice was made on
+                                 # the compositing-off heads, where energy ranks first on val (ood.json)
+                                 "unknown_detection": extra.get("ood", {}).get("method", "energy"),
+                                 "unknown_detection_best_on_val_comp_on": ab["unknown_detection"]["choice_on_val"]})
     if probes:
         rep["probes"] = probes
     st = rep["status"]
@@ -167,7 +187,7 @@ def main():
         if st.get(e) in ("fail", "not_measured"):
             st[e] = "fail_accepted"
     rep["accepted_fallbacks"] = accepted
-    rep["data"] = {"tuber_enabled": classes["organs"]["potato"]["tuber"]["enabled"]}
+    rep["data"] = data_block(classes)
     write_json(Path(args.out), rep)
 
     print(f"{'target':6} {'status':14} result")

@@ -105,7 +105,9 @@ export default function Review() {
             <div className="queue-list">
               {items.map((it) => (
                 <button key={it.id} type="button" className={`queue-item${it.id === current.id ? ' selected' : ''}`}
-                  aria-current={it.id === current.id ? 'true' : undefined} onClick={() => select(it.id)}>
+                  aria-current={it.id === current.id ? 'true' : undefined} aria-pressed={it.id === current.id}
+                  aria-label={`${QUEUE_REASON_LABEL[it.queue_reason]}, ${cropOrgan(it.crop, it.organ)}, ${it.region.district}, ${formatDateTime(it.created_at)}`}
+                  onClick={() => select(it.id)}>
                   <AuthImage path={it.thumb_url} alt="" />
                   <span>
                     <span className="cell-main" style={{ display: 'block' }}>{QUEUE_REASON_LABEL[it.queue_reason]}</span>

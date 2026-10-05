@@ -34,6 +34,24 @@ function FitBounds({ points }: { points: MapPoint[] }) {
   return null
 }
 
+/**
+ * Keeps Leaflet's size in step with its container: the map is created at one width and the pane can widen
+ * later (or the container is laid out after mount), which otherwise leaves tiles in a narrow strip.
+ */
+function AutoResize() {
+  const map = useMap()
+  useEffect(() => {
+    const el = map.getContainer()
+    const frame = requestAnimationFrame(() => map.invalidateSize())
+    if (typeof ResizeObserver === 'undefined') return () => cancelAnimationFrame(frame)
+    const ro = new ResizeObserver(() => map.invalidateSize())
+    ro.observe(el.parentElement ?? el)
+    ro.observe(el)
+    return () => { cancelAnimationFrame(frame); ro.disconnect() }
+  }, [map])
+  return null
+}
+
 interface Props {
   points: MapPoint[]
   colouring: MapColouring
@@ -51,6 +69,7 @@ export default function DistrictMap({ points, colouring, conditionName, onSelect
       attributionControl>
       <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" eventHandlers={tileEvents}
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' />
+      <AutoResize />
       <FitBounds points={points} />
       {sorted.map((p) => (
         <CircleMarker key={`${p.region.id}:${colouring}`} center={[p.region.lat, p.region.lon]} radius={circleRadius(p.count)}

@@ -430,6 +430,8 @@ Every source folder must be listed. Unlisted folders stop `manifest.py`.
 
 ## 8. `eval_report.json`
 
+*As built (phase 3b/6):* the report written by `ml/evaluate.py` extends this sketch. Each head carries `field_test` with `per_class` as a dict keyed by class id (`n`, `top1`, `predicted_as`) and a `coverage` block (`status`, `reasons`, `ok_share`, `accuracy_among_ok`) in place of `coverage_ok`/`status_breakdown`. A top-level `field_test` holds pooled E4/E5 with bootstrap CIs. `ood` has `method: "energy"`, `val_auroc_mean` and `sample_unknown_flag_rate`. `probes.unknown_detection_auroc` is `{val, test}` per method, and `probes.backbone_field_dev_top1` is the compositing-off comparison (`_comp_on` kept alongside). `severity` adds `mean_signed_err_pp`, `n_images` and `protocol`. `latency` comes from `data/reports/latency.json`. `data` also lists `dropped_classes` as `{class_id, reason}`. The portal model page reads both shapes.
+
 ```json
 {
   "model_version": "2026.10.1",
