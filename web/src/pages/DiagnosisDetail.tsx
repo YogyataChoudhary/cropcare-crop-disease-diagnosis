@@ -129,21 +129,26 @@ const fix = (n: number | null | undefined, digits = 1) => (n == null ? '—' : n
 
 function Scores({ d }: { d: DiagnosisResult }) {
   const s = d.scores
+  // Gate thresholds from /model/report (models/thresholds.json); null when the server has none: text fallback.
+  const t = useApi('model-report', (sig) => api.modelReport(sig)).data?.thresholds ?? null
+  const vs = (v: ReactNode, th: string | null) => (th == null ? v : <span>{v} <span className="muted">vs threshold {th}</span></span>)
   const oodAbove = s.ood_score != null && s.ood_threshold != null ? s.ood_score > s.ood_threshold : null
   const ood = s.ood_score == null ? '—' : (
     <span>{fix(s.ood_score, 2)} <span className="muted">vs threshold {fix(s.ood_threshold, 2)}</span></span>
   )
   const rows: { k: string; v: ReactNode; note: string }[] = [
-    { k: 'Blur', v: fix(s.blur), note: 'Variance of the Laplacian; higher is sharper. Below the blur threshold the photo is retaken' },
+    { k: 'Blur', v: s.blur == null ? '—' : vs(fix(s.blur), t ? fix(t.blur_min) : null),
+      note: `Variance of the Laplacian; higher is sharper. Below the blur threshold${t ? ` (${fix(t.blur_min)})` : ''} the photo is retaken` },
     { k: 'Brightness', v: fix(s.brightness), note: 'Mean grey level 0 to 255; retake below 40 or above 220' },
-    { k: 'Subject area', v: s.foreground_frac == null ? '—' : formatFraction(s.foreground_frac),
-      note: 'Leaf (foreground) share of the photo; no subject below 10%' },
-    { k: 'Plant probability', v: s.plant_prob == null ? '—' : formatFraction(s.plant_prob), note: 'Plant gate; "not a plant" below 50%' },
+    { k: 'Subject area', v: s.foreground_frac == null ? '—' : vs(formatFraction(s.foreground_frac), t ? formatFraction(t.fg_min) : null),
+      note: `Leaf (foreground) share of the photo; no subject below ${t ? formatFraction(t.fg_min) : '10%'}` },
+    { k: 'Plant probability', v: s.plant_prob == null ? '—' : vs(formatFraction(s.plant_prob), t ? formatFraction(t.plant_min) : null),
+      note: `Plant gate; "not a plant" below ${t ? formatFraction(t.plant_min) : '50%'}` },
     { k: 'Unknown (energy) score', v: ood, note: oodAbove == null ? 'Not computed for this result' : oodAbove
       ? 'Above the threshold: not like any known condition (not known)'
       : 'At or below the threshold: like a known condition. Higher means less familiar' },
-    { k: 'Top-1 probability', v: d.top[0] ? formatFraction(d.top[0].prob) : '—',
-      note: 'Calibrated on training-style photos; "not sure" below the confidence threshold' },
+    { k: 'Top-1 probability', v: d.top[0] ? vs(formatFraction(d.top[0].prob), t ? formatFraction(t.confidence_min) : null) : '—',
+      note: `Calibrated on training-style photos; "not sure" below the confidence threshold${t ? ` (${formatFraction(t.confidence_min)})` : ''}` },
   ]
   return (
     <table className="table">

@@ -77,6 +77,33 @@ const csv = await req('/reviews/export.csv', { token })
 ok(csv.status === 200 && typeof csv.data === 'string' && csv.data.startsWith('diagnosis_id,image_file,'), '/reviews/export.csv header')
 ok((await req('/reviews/export.csv')).status === 401, 'export without a token is 401')
 
+// W3 map, W4 trends, W8 model report, W9 knowledge base (shapes the pages rely on)
+const mp = await req('/stats/map', { token })
+ok(mp.status === 200 && Array.isArray(mp.data) && mp.data.every((m) => has(m, ['region', 'count', 'dominant_class_id', 'dominant_class_name', 'worst_band', 'unknown_rate'])
+  && has(m.region, ['state', 'district', 'lat', 'lon'])), `/stats/map: ${mp.data.length} districts with centroid, count, worst band, unknown rate`)
+const tr = await req('/stats/trends?from=2026-01-05&to=2026-03-01', { token })
+const weeksOk = tr.status === 200 && Array.isArray(tr.data) && tr.data.every((w, i) => has(w, ['week_start', 'by_band', 'unknown', 'total', 'unknown_rate', 'by_class'])
+  && (i === 0 || (new Date(w.week_start) - new Date(tr.data[i - 1].week_start)) === 7 * 86400000) && (w.total > 0 || w.unknown_rate === null))
+ok(weeksOk && tr.data.length === 8, `/stats/trends: ${tr.data.length} contiguous Monday weeks, empty weeks have unknown_rate null`)
+const cls0 = tax.data.classes?.[0]?.id
+const trc = await req(`/stats/trends?class_id=${cls0}`, { token })
+ok(trc.status === 200 && trc.data.every((w) => Object.keys(w.by_class).every((k) => k === cls0)), '/stats/trends?class_id narrows by_class')
+const rep = await req('/model/report', { token })
+ok(rep.status === 200 && has(rep.data, ['eval', 'accepted_fallbacks', 'expert_agreement', 'reviews', 'thresholds']),
+  `/model/report: eval ${rep.data.eval ? rep.data.eval.model_version : 'missing'}, thresholds ${rep.data.thresholds ? 'present' : 'null'}`)
+if (rep.data.eval) {
+  const ev = rep.data.eval
+  ok(has(ev, ['targets', 'results', 'status', 'heads']) && Object.values(ev.heads).every((h) => h.id_test?.confusion && h.calibration?.bins),
+    'eval_report has targets, results, status and per-head confusion + reliability bins')
+  ok(Object.entries(ev.status).filter(([, s]) => s === 'fail_accepted').every(([k]) => rep.data.accepted_fallbacks[k]?.action),
+    'every fail_accepted target has an accepted fallback with its action')
+}
+if (rep.data.thresholds) ok(has(rep.data.thresholds, ['blur_min', 'confidence_min', 'plant_min', 'fg_min', 'ood_threshold']), 'thresholds carry every gate')
+const kbs = await Promise.all(['en', 'hi', 'kn', 'ta'].map((l) => req(`/kb/${cls0}?lang=${l}`, { token })))
+ok(kbs.every((k) => k.status === 200 && has(k.data, ['summary', 'cultural', 'chemical_policy', 'chemical', 'machine_translated', 'loss', 'control_efficacy', 'weather_rule', 'evidence', 'severity'])),
+  `/kb/${cls0} officer entry in en/hi/kn/ta with loss, efficacy, weather rule, evidence`)
+ok((await req('/kb/no_such_class?lang=en', { token })).status === 404, '/kb/{unknown} is 404')
+
 // farmer rejected (FR-W01): the portal shows "This account cannot use the portal" on role != officer
 const fl = await req('/auth/login', { method: 'POST', body: { username: 'sample_farmer', password: farmerPw } })
 ok(fl.status === 200 && fl.data.user?.role === 'farmer', 'farmer login returns role farmer (portal rejects it client-side)')

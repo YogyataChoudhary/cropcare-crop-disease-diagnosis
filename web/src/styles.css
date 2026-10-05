@@ -277,3 +277,76 @@ a.panel:hover { background: var(--surface-pressed); }
 .legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .legend-divider { width: 1px; align-self: stretch; background: var(--line-inside-card); margin: 0 4px; }
 .legend-range { font-weight: 400; opacity: 0.9; }
+
+/* ==========================================================================
+   Phase 6, second agent: Map (W3), Trends (W4), Model report (W8), Knowledge base (W9)
+   ========================================================================== */
+
+/* ---------- charts (Design System 8.1) ---------- */
+.chart { width: 100%; min-width: 0; }
+.chart svg { overflow: visible; }
+.chart-legend { margin-top: 10px; }
+.legend-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted); margin-right: 4px; }
+.chart-tip { background: var(--ink); color: var(--ground); border-radius: 12px; padding: 10px; font-size: 14px; line-height: 1.45; max-width: 300px; }
+.chart-tip-title { font-weight: 600; margin-bottom: 4px; }
+.sub-title { font-size: 17px; font-weight: 600; margin: 22px 0 10px; }
+.swatch { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-secondary); }
+.swatch-box { display: inline-block; width: 16px; height: 16px; border-radius: 5px; flex: none; box-shadow: inset 0 0 0 1px var(--line-control); }
+.swatch-round { border-radius: 50%; border: 2px solid var(--accent-deepest); width: 18px; height: 18px; }
+
+/* ---------- map (Design System 8.2) ---------- */
+.map-frame { position: relative; z-index: 0; isolation: isolate; border-radius: var(--radius-card); overflow: hidden; }
+.map-frame .map-canvas { height: 560px; width: 100%; background: var(--sage-pale); font: inherit; }
+@media (max-width: 900px) { .map-frame .map-canvas { height: 420px; } }
+.map-frame .map-canvas .leaflet-tile-pane { filter: sepia(0.25) saturate(0.7); }
+.map-frame .map-canvas .leaflet-interactive:focus { outline: none; }
+.map-frame .map-canvas .leaflet-control-attribution { background: var(--ground); color: var(--ink-muted); font-size: 11px; }
+.map-frame .map-canvas .leaflet-control-attribution a { color: var(--accent-deep); }
+.map-frame .map-canvas .leaflet-bar a { background: var(--surface); color: var(--ink); border-bottom-color: var(--line-control); }
+.map-frame .map-canvas .leaflet-bar a:hover { background: var(--surface-pressed); }
+.map-empty { position: absolute; inset: 0; z-index: 1000; display: grid; place-items: center; background: var(--line-scrim-photo); pointer-events: none; }
+.map-empty .empty { background: var(--ground); border-radius: var(--radius-card); max-width: 420px; }
+.map-legend { margin-top: 12px; }
+.leaflet-tooltip.map-tip { background: var(--ink); color: var(--ground); border: 0; border-radius: 12px; padding: 10px; font-size: 14px; line-height: 1.45; box-shadow: none; white-space: nowrap; }
+.leaflet-tooltip-top.map-tip::before { border-top-color: var(--ink); }
+.leaflet-tooltip-bottom.map-tip::before { border-bottom-color: var(--ink); }
+.leaflet-tooltip-left.map-tip::before { border-left-color: var(--ink); }
+.leaflet-tooltip-right.map-tip::before { border-right-color: var(--ink); }
+.map-tip-hint { margin-top: 4px; font-size: 12px; opacity: 0.85; }
+
+/* ---------- model report ---------- */
+.stat { background: var(--ground); border-radius: var(--radius-card); padding: 14px 16px; min-width: 0; }
+.stat-figure { font-family: 'Baloo 2', sans-serif; font-size: 30px; font-weight: 700; color: var(--ink); line-height: normal; font-variant-numeric: tabular-nums; }
+.targets td { vertical-align: top; padding-top: 12px; padding-bottom: 12px; }
+.result-heads { display: flex; flex-direction: column; gap: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fallback-note { margin-top: 8px; font-size: 13px; color: var(--ink-secondary); max-width: 460px; }
+.fallback-note .cell-sub { display: block; margin-top: 2px; }
+.hbars { display: flex; flex-direction: column; gap: 8px; }
+.hbar-row { display: grid; grid-template-columns: 130px 1fr 64px; gap: 12px; align-items: center; font-size: 14px; }
+.hbar-track { height: 16px; border-radius: var(--radius-strip); background: var(--ground); overflow: hidden; }
+.hbar { height: 100%; background: var(--ink-muted); border-radius: var(--radius-strip); }
+.hbar-ok { background: var(--sage); }
+.confusion { border-collapse: separate; border-spacing: 2px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.confusion th { font-size: 12px; font-weight: 600; color: var(--ink-muted); }
+.confusion .cm-corner { text-align: left; font-weight: 400; white-space: nowrap; padding-right: 8px; }
+.confusion .cm-col { width: 44px; text-align: center; }
+.confusion .cm-row { text-align: left; font-weight: 400; color: var(--ink); white-space: nowrap; padding-right: 10px; }
+.confusion .cm-idx { display: inline-block; min-width: 22px; color: var(--ink-muted); }
+.confusion td { width: 44px; height: 32px; text-align: center; border-radius: 6px; }
+.confusion td.cm-diag { box-shadow: inset 0 0 0 2px var(--accent-deepest); font-weight: 700; }
+.confusion td.cm-n { background: none; color: var(--ink-muted); }
+
+/* ---------- knowledge base ---------- */
+.kb-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 1100px) { .kb-layout { grid-template-columns: 1fr; } }
+.kb-list { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 16px; max-height: calc(100vh - 140px); overflow-y: auto; padding: 4px; }
+@media (max-width: 1100px) { .kb-list { position: static; max-height: none; } }
+.kb-group { display: flex; flex-direction: column; gap: 4px; }
+.kb-group-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); font-family: 'Noto Sans', sans-serif; margin: 0 0 4px 6px; }
+.kb-item { display: flex; flex-direction: column; gap: 1px; padding: 10px 14px; min-height: 52px; border-radius: var(--radius-thumb); background: var(--surface); text-decoration: none; color: inherit; }
+.kb-item:hover { background: var(--surface-pressed); }
+.kb-item.selected { outline: 3px solid var(--accent); outline-offset: -3px; }
+.kb-head { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: flex-start; }
+.kb-title { font-size: 30px; font-weight: 700; }
+.kb-sources { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.kb-sources a { color: var(--accent-deep); }
