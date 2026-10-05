@@ -107,6 +107,7 @@ def test_model_report(client, api, data):
     assert r["eval"] == {"model_version": "fake", "status": {"E1": "pass"}}
     assert r["accepted_fallbacks"]["E4"]["measured"] == 0.33
     assert r["expert_agreement"] == 0.5 and r["reviews"] == 3
+    assert "thresholds" in r            # models/thresholds.json or null when absent
     assert client.get("/model/report", headers=api.farmer()).status_code == 403
 
 
@@ -114,4 +115,5 @@ def test_model_report_without_files(client, api, settings):
     (settings.model_dir / "eval_report.json").unlink()
     (settings.model_dir / "accepted_fallbacks.json").unlink()
     r = client.get("/model/report", headers=api.officer()).json()
-    assert r == {"eval": None, "accepted_fallbacks": {}, "expert_agreement": None, "reviews": 0}
+    assert r == {"eval": None, "accepted_fallbacks": {}, "expert_agreement": None, "reviews": 0,
+                 "thresholds": None}

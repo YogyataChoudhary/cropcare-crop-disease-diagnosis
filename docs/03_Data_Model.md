@@ -584,7 +584,10 @@ export interface TrendWeek { week_start: string; by_band: Record<Band, number>;
   by_class: Record<string, number>; }  // ?class_id narrows by_class only
 export interface ModelReport { eval: unknown /* eval_report.json as-is */;
   accepted_fallbacks: Record<string, { measured: number; action: string; date: string }>;
-  expert_agreement: number | null; reviews: number; }
+  expert_agreement: number | null; reviews: number;
+  thresholds: Thresholds | null; }   // models/thresholds.json, so the portal can show each score against its gate
+export interface Thresholds { blur_min: number; confidence_min: number; plant_min: number; lesion_min: number;
+  fg_min: number; ood_method: 'energy'; ood_threshold: Record<string, number>; }
 
 export interface Health { status: 'ok'; model_version: string; tuber_enabled: boolean; }
 export type QueueReason = 'referred' | 'unknown' | 'uncertain';

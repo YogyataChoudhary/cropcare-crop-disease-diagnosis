@@ -216,4 +216,4 @@ def model_report(user=Depends(auth.officer), ctx: AppContext = Depends(get_ctx),
         fallbacks = (ev or {}).get("accepted_fallbacks") or {}
     verdicts = [r[0] for r in conn.execute("SELECT verdict FROM reviews")]
     return {"eval": ev, "accepted_fallbacks": fallbacks, "expert_agreement": expert_agreement(verdicts),
-            "reviews": len(verdicts)}
+            "reviews": len(verdicts), "thresholds": _read_json(md / "thresholds.json")}
