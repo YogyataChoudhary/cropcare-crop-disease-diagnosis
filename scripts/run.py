@@ -33,6 +33,10 @@ BACKBONE = "models--timm--vit_base_patch14_reg4_dinov2.lvd142m"
 
 def env() -> dict:
     e = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8", PYTORCH_ENABLE_MPS_FALLBACK="1")
+    if WINDOWS:
+        # i7-1360P (4 fast + 8 efficiency cores): 4 threads for torch and rembg/onnxruntime measured fastest on
+        # battery (p50 1.32 s vs 1.62 s default and 1.84 s with 6). An explicit OMP_NUM_THREADS still wins.
+        e.setdefault("OMP_NUM_THREADS", "4")
     if (HF_CACHE / BACKBONE).exists():
         e.update(HF_HUB_CACHE=str(HF_CACHE), HF_HUB_OFFLINE="1")
     if (REMBG_HOME / "models").exists():
