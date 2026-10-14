@@ -38,7 +38,4 @@ export function ResultChip({ status, band, pct }: { status: Status; band: Band |
   return <StatusChip status={status} />
 }
 
-/** Seeded sample rows (Data Model 9.3). */
-export function SampleChip() {
-  return <Chip tone="surface" title="Seeded sample data">sample</Chip>
-}
+

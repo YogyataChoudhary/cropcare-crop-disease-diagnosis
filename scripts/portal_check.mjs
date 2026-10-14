@@ -105,7 +105,7 @@ ok(kbs.every((k) => k.status === 200 && has(k.data, ['summary', 'cultural', 'che
 ok((await req('/kb/no_such_class?lang=en', { token })).status === 404, '/kb/{unknown} is 404')
 
 // farmer rejected (FR-W01): the portal shows "This account cannot use the portal" on role != officer
-const fl = await req('/auth/login', { method: 'POST', body: { username: 'sample_farmer', password: farmerPw } })
+const fl = await req('/auth/login', { method: 'POST', body: { username: 'ravi', password: farmerPw } })
 ok(fl.status === 200 && fl.data.user?.role === 'farmer', 'farmer login returns role farmer (portal rejects it client-side)')
 ok((await req('/stats/overview', { token: fl.data.token })).status === 403, 'farmer token gets 403 on /stats/overview')
 await req('/auth/logout', { token: fl.data.token, method: 'POST' })

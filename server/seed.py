@@ -1,7 +1,7 @@
 """Seed accounts and sample data (FRD FR-S06, TDD 7.1).
 
     cd server && ../.venv/bin/python seed.py                 officers officer1, officer2
-    cd server && ../.venv/bin/python seed.py --sample          + sample_farmer, 2 plots, 40 diagnoses (real pipeline)
+    cd server && ../.venv/bin/python seed.py --sample          + 8 farmers (login ravi), 2 plots, 40 diagnoses (real pipeline)
     cd server && ../.venv/bin/python seed.py --sample --fake   same 40 rows from the fake pipeline fixtures
 
 Passwords come from .env (SEED_OFFICER_PASSWORD, SEED_FARMER_PASSWORD). If .env is missing it is created from
@@ -28,7 +28,12 @@ from app.config import ENV_FILE, ROOT, load_settings, read_env_file  # noqa: E40
 N_SAMPLE = 40
 WEEKS = 8
 OFFICERS = [("officer1", "Officer 1"), ("officer2", "Officer 2")]
-FARMER = ("sample_farmer", "Sample Farmer")
+# One farmer per district (same order as DISTRICTS); the first is the app login with the two plots.
+# All use SEED_FARMER_PASSWORD. The UI never shows the word "sample" (user feedback 2026-10-14).
+FARMERS = [("ravi", "Ravi Gowda"), ("manjunath", "Manjunath R"), ("sunita", "Sunita Devi"), ("ramesh", "Ramesh Yadav"),
+           ("sachin", "Sachin Patil"), ("anita", "Anita Pawar"), ("gurpreet", "Gurpreet Singh"),
+           ("harjeet", "Harjeet Kaur")]
+LEGACY_FARMERS = ["sample_farmer"]                            # removed on reseed when it has no other diagnoses
 # Preferred sample districts (potato / maize / tomato areas); any missing pair is replaced from regions.csv.
 SAMPLE_DISTRICTS = [("Karnataka", "Hassan"), ("Karnataka", "Kolar"), ("Uttar Pradesh", "Agra"),
                   ("Uttar Pradesh", "Farrukhabad"), ("Maharashtra", "Pune"), ("Maharashtra", "Nashik"),
@@ -183,8 +188,11 @@ def seed(settings, sample: bool, fake: bool, hooks=None) -> dict:
     try:
         districts = pick_districts(ctx)
         home = districts[0]
-        fid = upsert_user(conn, FARMER[0], FARMER[1], "farmer", settings.seed_farmer_password, home["id"])
-        farmer = conn.execute("SELECT * FROM users WHERE id = ?", (fid,)).fetchone()
+        users = []
+        for (username, display), region in zip(FARMERS, districts):
+            uid = upsert_user(conn, username, display, "farmer", settings.seed_farmer_password, region["id"])
+            users.append(conn.execute("SELECT * FROM users WHERE id = ?", (uid,)).fetchone())
+        farmer, fid = users[0], users[0]["id"]
         plots = {}
         for name, crop, area in (("Home tomato plot", "tomato", 0.8), ("River potato plot", "potato", 1.5)):
             p = conn.execute("SELECT id FROM plots WHERE user_id = ? AND name = ?", (fid, name)).fetchone()
@@ -196,19 +204,25 @@ def seed(settings, sample: bool, fake: bool, hooks=None) -> dict:
                                                             round(home["lon"], 4), db.now_iso())).lastrowid}
             plots[crop] = p["id"]
         removed = delete_seeded(conn, settings)
+        for legacy in LEGACY_FARMERS:
+            row = conn.execute("SELECT id FROM users WHERE username = ?", (legacy,)).fetchone()
+            if row and not conn.execute("SELECT 1 FROM diagnoses WHERE user_id = ?", (row["id"],)).fetchone():
+                with conn:
+                    conn.execute("DELETE FROM users WHERE id = ?", (row["id"],))   # plots and sessions cascade
         items = sample_items(fake, settings.fake_fixtures_dir)
         from app.routes.diagnoses import create_diagnosis
         start = datetime.now(timezone.utc) - timedelta(weeks=WEEKS)
         step = timedelta(weeks=WEEKS) / len(items)
         statuses = Counter()
         for i, (crop, data) in enumerate(items):
-            region = districts[i % len(districts)]
-            plot_id = plots.get(crop) if region["id"] == home["id"] else None
-            did = create_diagnosis(ctx, conn, farmer, image=data, content_type="image/jpeg", crop=crop, organ="leaf",
+            k = i % len(districts)
+            region, owner = districts[k], users[k % len(users)]
+            plot_id = plots.get(crop) if owner["id"] == fid else None
+            did = create_diagnosis(ctx, conn, owner, image=data, content_type="image/jpeg", crop=crop, organ="leaf",
                                    lang="en", plot_id=plot_id, state=region["state"], district=region["district"],
                                    created_at=db.now_iso(start + step * i), seeded=True, with_weather=False)
             statuses[conn.execute("SELECT status FROM diagnoses WHERE id = ?", (did,)).fetchone()[0]] += 1
-        summary.update(farmer=FARMER[0], plots=sorted(plots), removed=removed, created=len(items),
+        summary.update(farmer=FARMERS[0][0], farmers=len(users), plots=sorted(plots), removed=removed, created=len(items),
                        pipeline=ctx.model_version, districts=len({(d["state"], d["district"]) for d in districts}),
                        states=len({d["state"] for d in districts}), statuses=dict(statuses))
         return summary
@@ -219,7 +233,7 @@ def seed(settings, sample: bool, fake: bool, hooks=None) -> dict:
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--sample", action="store_true", help="also sample_farmer, 2 plots and 40 diagnoses")
+    ap.add_argument("--sample", action="store_true", help="also 8 farmers (login: ravi), 2 plots and 40 diagnoses")
     ap.add_argument("--fake", action="store_true", help="with --sample: fake pipeline (fixtures), no models")
     args = ap.parse_args(argv)
     ensure_env()

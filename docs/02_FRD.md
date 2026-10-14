@@ -143,7 +143,7 @@ The result screen has one layout per status (TDD 6.1). All text is in the user's
 | FR-W41 | Export labels | "Export CSV" downloads all reviews with diagnosis ID, image file, model top-1, verdict, label, note, date |
 | FR-W50 | Diagnoses table | Paged table (25 per page): thumbnail, date, farmer, district, crop/organ, status, condition, confidence, severity, band, referred, reviewed. Seeded sample rows carry a "sample" chip. Sortable by date and severity. Clicking a row opens detail |
 | FR-W51 | Diagnosis detail | Photo with lesion and heatmap toggles, all scores (blur, brightness, plant probability, unknown (energy) score vs threshold), top-3, severity, advice as the farmer saw it, impact, weather, review |
-| FR-W60 | Model report | Model version and date; target table E1 to E13 with value and status (pass, fail, "FAIL (accepted after fallback)" with the action taken, or not measured); field coverage and status breakdown on PlantDoc; field calibration; a note that confidence is calibrated on training-style photos; per head: accuracy, macro F1, per-class F1 bars with evidence level, confusion matrix, field accuracy with confidence intervals, reliability diagram; unknown-detection AUROC by fold; severity metrics; latency; data counts and dropped classes; live expert agreement from reviews |
+| FR-W60 | Model report | **Removed 2026-10-14 (user decision):** the portal has no model page; the evaluation (targets E1 to E13, accepted fallbacks, PlantDoc accuracy with intervals, field coverage, shortcut probe) is presented in the project slides from `models/eval_report.json`. `/model/report` stays as an API (the diagnosis detail reads its thresholds) |
 | FR-W70 | Knowledge base viewer | Class list grouped by crop and organ; entry shows summary, cultural steps, chemical lines with CIBRC status, sources, loss parameters and weather rule; read-only |
 | FR-W80 | Logout | Clears the token and returns to Login |
 
@@ -158,7 +158,7 @@ The result screen has one layout per status (TDD 6.1). All text is in the user's
 | FR-S03 | Stored results are immutable | Class, probabilities, scores, severity, impact and weather are stored and returned as computed at the time, even after a model update. Advice text is rendered from the current knowledge base in the requested language. The review is added alongside |
 | FR-S04 | Degraded dependencies | Weather, price or soil failure never fails a diagnosis; the field is null with a reason |
 | FR-S05 | Startup validation | Server refuses to start if model artefacts are missing or KB validation fails (Data Model 5.3), printing each problem |
-| FR-S06 | Seed | `python seed.py` creates officer accounts `officer1` and `officer2` from environment passwords. With `--sample` it also creates `sample_farmer`, 2 plots and 40 diagnoses. The 40 are made by running the real pipeline on in-distribution test images, spread over 8 districts in 4 states, with `created_at` spread evenly over the previous 8 weeks and `seeded = 1`. Before the models are frozen, `--sample --fake` creates the same 40 rows from the fake pipeline fixtures; the real run deletes all `seeded = 1` rows first and replaces them |
+| FR-S06 | Seed | `python seed.py` creates officer accounts `officer1` and `officer2` from environment passwords. With `--sample` it also creates 8 farmers with realistic names, one per district (the app login is `ravi`, Ravi Gowda, with 2 plots), and 40 diagnoses. The 40 are made by running the real pipeline on in-distribution test images, spread over 8 districts in 4 states, with `created_at` spread evenly over the previous 8 weeks and `seeded = 1`. Before the models are frozen, `--sample --fake` creates the same 40 rows from the fake pipeline fixtures; the real run deletes all `seeded = 1` rows first and replaces them |
 
 ---
 
@@ -211,7 +211,7 @@ The result screen has one layout per status (TDD 6.1). All text is in the user's
 | W5 | Review queue | FR-W40, FR-W41 |
 | W6 | Diagnoses | FR-W50 |
 | W7 | Diagnosis detail | FR-W51 |
-| W8 | Model report | FR-W60 |
+| W8 | ~~Model report~~ (removed; in the slides) | FR-W60 |
 | W9 | Knowledge base | FR-W70 |
 
 ---
@@ -237,6 +237,8 @@ Overview shows "Pending reviews: 6" → Review queue → item shows photo, heatm
 
 ### 9.3 Presentation script (8 minutes)
 
+The app and the portal never show the word "sample": seeded rows look like any other farmer's (user decision 2026-10-14).
+
 The sample images are fixed in phase 7 and listed in `sample/manifest.json` with their expected result. Each rule below picks the first image, sorted by file name, that gives the expected result on the final model:
 
 | Step | Image rule | Expected |
@@ -249,13 +251,13 @@ The sample images are fixed in phase 7 and listed in `sample/manifest.json` with
 
 Steps:
 
-1. App: log in as `sample_farmer` with Kannada selected. Diagnose tomato leaf with image 1 shown on a second screen or printed. Show the result, lesion overlay, heatmap, advice, loss, weather and Listen.
+1. App: log in as `ravi` with Kannada selected. Diagnose tomato leaf with image 1 shown on a second screen or printed. Show the result, lesion overlay, heatmap, advice, loss, weather and Listen.
 2. Take a deliberately blurry photo to show the quality gate.
 3. Photograph the keyboard to show "not a plant".
 4. Upload image 4: unknown, referred automatically.
 5. Potato tuber with image 5.
 6. Portal: overview, map, review the unknown from step 4, then show the farmer's history updated.
-7. Model report: targets table, PlantDoc accuracy with intervals, field coverage, shortcut probe, limitations.
+7. Slides (not the portal): targets table, PlantDoc accuracy with intervals, field coverage, shortcut probe, limitations.
 
 ---
 

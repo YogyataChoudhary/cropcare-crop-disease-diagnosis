@@ -5,7 +5,7 @@ import { useLocation, useParams } from 'react-router-dom'
 import { formatFraction, formatNumber, formatRupees } from '@shared/format'
 import type { Advice, DiagnosisResult, Impact, Lang, SourceRef, WeatherRisk } from '@shared/types'
 import { api, ApiFailure } from '../api'
-import { BandChip, Chip, SampleChip, StatusChip } from '../components/Chip'
+import { BandChip, Chip, StatusChip } from '../components/Chip'
 import { Banner, EmptyState, ErrorNotice, Loading } from '../components/EmptyState'
 import { ImageView } from '../components/ImageView'
 import { PageHeader } from '../components/PageHeader'
@@ -50,8 +50,7 @@ export default function DiagnosisDetail() {
   return (
     <>
       <PageHeader title="Diagnosis" back={back}
-        subtitle={<>{cropOrgan(d.crop, d.organ)} · {d.region.district}, {d.region.state} · {formatDateTime(d.created_at)}</>}
-        actions={d.seeded ? <SampleChip /> : undefined} />
+        subtitle={<>{cropOrgan(d.crop, d.organ)} · {d.region.district}, {d.region.state} · {formatDateTime(d.created_at)}</>} />
       {error != null && <ErrorNotice error={error} onRetry={reload} />}
       <div className="detail-grid">
         <div className="stack">
@@ -302,7 +301,7 @@ const RULE_LABEL: Record<WeatherRisk['rule'], string> = { late_blight: 'Late bli
 const BASIS_LABEL: Record<WeatherRisk['location_basis'], string> = { gps: 'photo GPS', plot: 'plot location', district: 'district centre' }
 
 function WeatherBlock({ weather }: { weather: WeatherRisk | null }) {
-  if (!weather) return <p className="meta" style={{ margin: 0 }}>No weather check for this result (no weather rule, the forecast was unavailable, or seeded sample data).</p>
+  if (!weather) return <p className="meta" style={{ margin: 0 }}>No weather check for this result (no weather rule for this condition, or the forecast was unavailable).</p>
   return (
     <div className="stack" style={{ gap: 12 }}>
       <div className="chips">

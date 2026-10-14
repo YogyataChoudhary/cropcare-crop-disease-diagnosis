@@ -5,7 +5,7 @@ import { formatNumber } from '@shared/format'
 import type { DiagnosisResult, ReviewQueueItem } from '@shared/types'
 import { api, errorMessage, saveBlob } from '../api'
 import { Button } from '../components/Button'
-import { Chip, SampleChip, StatusChip } from '../components/Chip'
+import { Chip, StatusChip } from '../components/Chip'
 import { Banner, EmptyState, ErrorNotice, Loading } from '../components/EmptyState'
 import { AuthImage, ImageViewer } from '../components/ImageView'
 import type { ImageLayer } from '../components/ImageView'
@@ -166,7 +166,7 @@ function ReviewCard({ item, position, total, onSaved, onConflict }: {
           <dt>Crop / part</dt><dd>{cropOrgan(item.crop, item.organ)}</dd>
           <dt>District</dt><dd>{item.region.district}, {item.region.state}</dd>
           <dt>Date</dt><dd>{formatDateTime(item.created_at)}</dd>
-          <dt>Farmer</dt><dd><span className="chips"><span className="indic">{item.farmer}</span>{item.seeded && <SampleChip />}</span></dd>
+          <dt>Farmer</dt><dd><span className="indic">{item.farmer}</span></dd>
         </dl>
         <div>
           <h3 className="panel-title" style={{ fontSize: 18, marginBottom: 10 }}>Model top 3</h3>

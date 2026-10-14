@@ -3,16 +3,16 @@
 // builds the nav rail from the entries that have `nav`.
 //
 // To add or replace a page: write src/pages/<Name>.tsx (default export) and, for a new path, add one entry
-// here. W3 Map, W4 Trends, W8 Model report and W9 Knowledge base are already registered (lazy, so recharts and
+// here. W3 Map, W4 Trends and W9 Knowledge base are registered (W8 Model report removed 2026-10-14: it goes in the presentation) (lazy, so recharts and
 // leaflet stay out of the main bundle): replacing their page files is enough, no edit to this file needed.
 //
 // Building blocks for pages: components/PageHeader (title + global FilterBar), Panel/KpiTile, Table,
-// Pagination, Chip (BandChip/StatusChip/ResultChip/SampleChip), Legend, EmptyState/Loading/ErrorNotice/Banner,
+// Pagination, Chip (BandChip/StatusChip/ResultChip), Legend, EmptyState/Loading/ErrorNotice/Banner,
 // ImageView/AuthImage, PredictionList, SeverityMeter; lib/filters (useGlobalFilters, diagnosesLink),
 // lib/useApi, lib/taxonomy (useTaxonomy), lib/labels; api.ts (api.*, fileUrl).
 import { lazy } from 'react'
 import type { ComponentType } from 'react'
-import { Gauge, Inbox, LayoutDashboard, Library, Map, Table, TrendingUp } from 'lucide-react'
+import { Inbox, LayoutDashboard, Library, Map, Table, TrendingUp } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import Overview from './pages/Overview'
 import Diagnoses from './pages/Diagnoses'
@@ -32,7 +32,6 @@ export const routes: PageRoute[] = [
   { path: '/review', Component: Review, nav: { label: 'Review', icon: Inbox } },                              // W5
   { path: '/diagnoses', Component: Diagnoses, nav: { label: 'Diagnoses', icon: Table } },                    // W6
   { path: '/diagnoses/:id', Component: DiagnosisDetail },                                                     // W7
-  { path: '/model', Component: lazy(() => import('./pages/Model')), nav: { label: 'Model', icon: Gauge } },  // W8
   { path: '/kb', Component: lazy(() => import('./pages/Knowledge')), nav: { label: 'Knowledge', icon: Library } }, // W9
   { path: '/kb/:classId', Component: lazy(() => import('./pages/Knowledge')) },                              // W9 entry
 ]

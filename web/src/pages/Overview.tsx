@@ -5,7 +5,7 @@ import { bandOrder } from '@shared/tokens'
 import type { OverviewStats } from '@shared/types'
 import { api } from '../api'
 import { AuthImage } from '../components/ImageView'
-import { BandChip, SampleChip, ResultChip } from '../components/Chip'
+import { BandChip, ResultChip } from '../components/Chip'
 import { EmptyState, ErrorNotice, Loading } from '../components/EmptyState'
 import { PageHeader } from '../components/PageHeader'
 import { KpiTile, Panel } from '../components/Panel'
@@ -120,7 +120,6 @@ function OverviewBody({ data, sp }: { data: OverviewStats; sp: URLSearchParams }
                   {d.status === 'ok' && d.top1 ? d.top1.name : CROP_LABEL[d.crop]}
                 </span>
                 <span className="cell-sub">{d.region.district} · {formatDate(d.created_at)}</span>
-                {d.seeded && <span><SampleChip /></span>}
               </Link>
             ))}
           </div>

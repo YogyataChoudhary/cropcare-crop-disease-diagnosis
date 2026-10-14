@@ -4,7 +4,7 @@ import { formatFraction } from '@shared/format'
 import type { DiagnosisListItem, Status } from '@shared/types'
 import { api } from '../api'
 import type { DiagnosesParams } from '../api'
-import { BandChip, Chip, SampleChip, StatusChip } from '../components/Chip'
+import { BandChip, Chip, StatusChip } from '../components/Chip'
 import { EmptyState, ErrorNotice, Loading } from '../components/EmptyState'
 import { AuthImage } from '../components/ImageView'
 import { PageHeader } from '../components/PageHeader'
@@ -64,7 +64,7 @@ export default function Diagnoses() {
         onToggle: () => setFilters({ sort: sort === 'created_desc' ? 'created_asc' : '' }) },
       render: (r) => <span style={{ whiteSpace: 'nowrap' }}>{formatDateTime(r.created_at)}</span> },
     { key: 'farmer', header: 'Farmer',
-      render: (r) => <span className="chips"><span className="cell-main indic">{r.farmer}</span>{r.seeded && <SampleChip />}</span> },
+      render: (r) => <span className="cell-main indic">{r.farmer}</span> },
     { key: 'district', header: 'District',
       render: (r) => <><div className="cell-main">{r.region.district}</div><div className="cell-sub">{r.region.state}</div></> },
     { key: 'crop', header: 'Crop / part', render: (r) => cropOrgan(r.crop, r.organ) },

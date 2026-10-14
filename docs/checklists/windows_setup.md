@@ -52,7 +52,7 @@ The sample (about 10 minutes) runs **on battery**, so speed must be measured on 
 .venv\Scripts\python scripts\run.py doctor
 ```
 
-Every line should say `OK` and end with `all good`. It creates `.env` with new random passwords for `officer1`, `officer2` and `sample_farmer`; open `.env` in Notepad to read them.
+Every line should say `OK` and end with `all good`. It creates `.env` with new random passwords for `officer1`, `officer2` and the farmers (app login `ravi`); open `.env` in Notepad to read them.
 
 ## 7. Seed, test, verify the sample images
 
