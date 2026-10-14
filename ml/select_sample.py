@@ -100,6 +100,10 @@ def choose(pipe):
             else:
                 picks.append({"name": f"e2e_{crop}_diseased{k}", "purpose": "E2E diseased", "crop": crop,
                               "missing": True})
+    # E2E "refer an uncertain result" (doc 06 phase 7): first tomato test image the model is not sure about
+    first("e2e_uncertain", "E2E uncertain result to refer", "tomato",
+          by(lambda r: r["split"] == "test" and r["head"] == "tomato_leaf"), lambda x: x.status == "uncertain",
+          limit=1500)
     # E2E field photos: whatever the model says is recorded (field accuracy is low; this checks the flow)
     first("e2e_plantdoc", "E2E PlantDoc field photo (any result)", "tomato",
           by(lambda r: r["split"] == "field_test" and r["class_id"] == "tomato_leaf_late_blight"), lambda x: True)

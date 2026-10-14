@@ -1,6 +1,6 @@
 {
  "model_version": "2026.10.2",
- "created": "2026-10-14T08:06:50+00:00",
+ "created": "2026-10-14T08:10:00+00:00",
  "rules": "FRD 9.3 (presentation steps 1 and 4; 2 and 3 are live photos; 5 skipped: tuber mode off) and doc 06 phase 7 E2E set. First image by path that gives the expected result. Files: data/sample/<name>.jpg",
  "live_steps": [
   {
@@ -245,6 +245,27 @@
     "severity_note": "not_measured_for_class"
    },
    "sha256": "98481222c50d087b289ed654b4cb5d7afe1900084ee576059752a8c04c1f6d7d"
+  },
+  {
+   "name": "e2e_uncertain",
+   "purpose": "E2E uncertain result to refer",
+   "crop": "tomato",
+   "organ": "leaf",
+   "source": "ccmt",
+   "path": "ccmt/Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Tomato/septoria leaf spot/septoria leaf spot1081_.jpg",
+   "class_id": "tomato_leaf_septoria_leaf_spot",
+   "licence": "Mendeley default; cite Mensah et al. 2023",
+   "edit": null,
+   "expected": {
+    "status": "uncertain",
+    "reason": "low_confidence",
+    "top1": "tomato_leaf_septoria_leaf_spot",
+    "prob": 0.546,
+    "severity_pct": null,
+    "severity_band": null,
+    "severity_note": null
+   },
+   "sha256": "972b182ea97adf60ff1d51e0d6ee012a13c22032650318a255d4e84ae5b70aca"
   },
   {
    "name": "e2e_plantdoc",
