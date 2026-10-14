@@ -99,6 +99,15 @@ class Session:
         s = load_settings()
         conn = sqlite3.connect(s.db_path, timeout=10)
         conn.execute("PRAGMA foreign_keys = ON")
+        # The DB comes from this process's environment, which may not be the server's (e.g. a server started with
+        # another CROPCARE_DATA_DIR). Only delete when id AND the temporary username match, so a different DB is
+        # never touched (2026-10-14: an id-only delete removed real officer accounts).
+        hit = conn.execute("SELECT 1 FROM users WHERE id = ? AND username = ?", (self.user_id, self.username)).fetchone()
+        if not hit:
+            print(f"cleanup skipped: temporary user {self.username} not found in {s.db_path} "
+                  f"(server uses another data dir); its rows stay on the server", file=sys.stderr)
+            conn.close()
+            return 0
         rows = conn.execute("SELECT image_file, thumb_file, lesion_file, cam_file FROM diagnoses WHERE user_id = ?",
                             (self.user_id,)).fetchall()
         for image, *derived in rows:
