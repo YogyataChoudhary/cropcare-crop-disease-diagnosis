@@ -1,0 +1,14 @@
+id,metric,target,result,status,note
+E1,Top-1 accuracy per leaf head (in-distribution),0.95,"{""tomato_leaf"": 0.9695, ""potato_leaf"": 0.9754, ""maize_leaf"": 0.9605}",pass,
+E2,Macro F1 per leaf head,0.88,"{""tomato_leaf"": 0.9711, ""potato_leaf"": 0.9533, ""maize_leaf"": 0.9611}",pass,
+E3,Tuber head macro F1,0.8,0.9877,pass,
+E4,"Field top-1, PlantDoc (gates bypassed)",0.6,0.333,fail_accepted,"partial fine-tuning run (TDD 12.5): fine-tuned 2026.10.3 PlantDoc E4 0.389, frozen 2026.10.2 0.333; frozen kept because Tomato-Village top-1 chose it (25.1 vs 24.1); accepted per 06 phase 3b fallback, not tuned on PlantDoc"
+E5,"Field top-3, PlantDoc",0.8,0.6135,fail_accepted,reported with E4 (fine-tuned 0.662); not gated
+E6,Calibration error (ECE) after scaling,0.05,"{""tomato_leaf"": 0.0059, ""potato_leaf"": 0.026, ""maize_leaf"": 0.0104, ""potato_tuber"": 0.0104}",pass,
+E7,Plant gate AUROC,0.95,1.0,pass,
+E8,Unknown-disease detection AUROC,0.8,0.8975,pass,
+E9,Lesion IoU (PlantSeg),0.5,0.5166,pass,
+E10,Severity mean absolute error (pp),8.0,13.66,fail_accepted,"lesion_min re-chosen by area error (0.65) and maize severity turned off (severity: false for the 3 maize diseases); E10 on the 20 tomato/potato images 13.66 pp (was 33.64 on 30); reported, app shows measured % (06 phase 3b fallback)"
+E11,Severity band within ±1,0.85,0.9,pass,
+E12,Blur gate: blurred rejected / sharp rejected,"[0.95, 0.05]","[1.0, 0.036]",pass,
+E13,Server latency p95 (s),1.5,2.559,fail_accepted,"Laptop is Windows (i7-1360P, CPU, on battery): p95 3.04 s default threads, 2.56 s with OMP_NUM_THREADS=4 (kept as the Windows default; p50 1.32 s). The doc 06 phase 4 fallbacks (rembg u2netp, no Grad-CAM for uncertain, ViT-S) were not applied by user decision: a 10-minute sample, on-phone time NFR-02 (<= 4 s median) met, ViT-S would cost about 9 points of field accuracy. Mac reference p95 0.622 s"
