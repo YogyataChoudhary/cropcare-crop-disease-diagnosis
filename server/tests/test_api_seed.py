@@ -1,4 +1,5 @@
 """seed.py (FR-S06): officers, and --sample --fake with 40 rows over 8 districts / 4 states / 8 weeks."""
+import sys
 import seed as seed_mod
 
 from app import auth, db
@@ -10,7 +11,9 @@ def test_ensure_env_generates_passwords(tmp_path):
     seed_mod.ensure_env(env)
     vals = dict(line.split("=", 1) for line in env.read_text().splitlines() if "=" in line)
     assert len(vals["SEED_OFFICER_PASSWORD"]) >= 12 and len(vals["SEED_FARMER_PASSWORD"]) >= 12
-    assert vals["CROPCARE_DATA_DIR"] == "../data" and oct(env.stat().st_mode)[-3:] == "600"
+    assert vals["CROPCARE_DATA_DIR"] == "../data"
+    if sys.platform != "win32":                          # Windows has no POSIX owner-only mode bits
+        assert oct(env.stat().st_mode)[-3:] == "600"
     before = env.read_text()
     seed_mod.ensure_env(env)
     assert env.read_text() == before                                           # never overwrites
