@@ -148,6 +148,12 @@ def sample_items(fake: bool, fixtures_dir: Path) -> list[tuple[str, bytes]]:
         exp = json.loads((fixtures_dir / "expected.json").read_text())
         return [(exp[n]["crop"], (fixtures_dir / f"{n}.jpg").read_bytes())
                 for n in (FAKE_CYCLE * (N_SAMPLE // len(FAKE_CYCLE) + 1))[:N_SAMPLE]]
+    if not (ROOT / "data" / "manifest.csv").exists():          # laptop without the training data
+        import json
+        idx = ROOT / "data" / "seed_images" / "index.json"     # written by scripts/make_bundle.py: same 40 images
+        if not idx.exists():
+            raise SystemExit("no data/manifest.csv and no data/seed_images/index.json: use the bundle or --fake")
+        return [(it["crop"], (idx.parent / it["file"]).read_bytes()) for it in json.loads(idx.read_text())]
     return [(crop, upload_bytes(p)) for crop, p in test_images(HEAD_SHARE)]
 
 

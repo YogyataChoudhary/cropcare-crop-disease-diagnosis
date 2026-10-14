@@ -11,6 +11,7 @@ The temporary user and its rows are deleted afterwards (--keep to skip).
 import argparse
 import json
 import subprocess
+import sys
 import time
 from collections import Counter
 from datetime import datetime, timezone
@@ -22,8 +23,19 @@ from bench_serve import REPORTS, ROOT, Session, pct, test_images, upload_bytes
 RSS_LIMIT_GB = 8.0
 
 
+WINDOWS = sys.platform == "win32"
+
+
 def server_pid(port: int) -> int | None:
+    """PID of the process listening on the port (lsof on macOS, netstat on Windows)."""
     try:
+        if WINDOWS:
+            out = subprocess.run(["netstat", "-ano", "-p", "TCP"], capture_output=True, text=True, timeout=10).stdout
+            for line in out.splitlines():
+                f = line.split()
+                if len(f) >= 5 and f[1].endswith(f":{port}") and f[3] == "LISTENING":
+                    return int(f[4])
+            return None
         out = subprocess.run(["lsof", "-ti", f"tcp:{port}", "-sTCP:LISTEN"], capture_output=True, text=True,
                              timeout=5).stdout.split()
         return int(out[0]) if out else None
@@ -32,9 +44,15 @@ def server_pid(port: int) -> int | None:
 
 
 def rss_gb(pid: int | None) -> float | None:
+    """Resident memory in GB (ps on macOS; tasklist working set on Windows)."""
     if pid is None:
         return None
     try:
+        if WINDOWS:
+            out = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV", "/NH"], capture_output=True,
+                                 text=True, timeout=10).stdout.strip()
+            mem = out.split('","')[-1].strip('"').replace("K", "").replace(",", "").replace(".", "").strip()
+            return round(int(mem) / 1024 / 1024, 3) if mem.isdigit() else None
         kb = subprocess.run(["ps", "-o", "rss=", "-p", str(pid)], capture_output=True, text=True,
                             timeout=5).stdout.strip()
         return round(int(kb) / 1024 / 1024, 3) if kb else None

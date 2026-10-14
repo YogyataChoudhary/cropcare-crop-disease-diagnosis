@@ -7,7 +7,8 @@ import pytest
 import torch
 
 ROOT = Path(__file__).resolve().parents[2]
-pytestmark = pytest.mark.skipif(not (ROOT / "models/heads.pt").exists(), reason="no heads (run make train)")
+pytestmark = pytest.mark.skipif(not (ROOT / "models/heads.pt").exists() or not (ROOT / "data/emb").exists(),
+                                reason="no heads or embeddings (run make train; absent on the laptop)")
 
 
 @pytest.fixture(scope="module")

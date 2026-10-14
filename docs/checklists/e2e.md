@@ -7,9 +7,9 @@ Date: ________  Tester: ________  Laptop: ________  Phone: ________  Network: ho
 ## A. Setup (builder, before the tester arrives, about 20 min)
 
 - [ ] Laptop and test phone on the same hotspot. Laptop IP: ________
-- [ ] Server running on the real models: `make serve` (Windows: see the Windows setup guide). The phone's browser opens `http://<laptop IP>:8000/health` and shows `"model_version":"2026.10.2"`.
-- [ ] Sample data seeded: `make seed` (40 rows). Portal built: `make portal`; `http://<laptop IP>:8000/portal/` opens on the laptop.
-- [ ] Sample images re-checked on this laptop: `cd ml && ../.venv/bin/python select_sample.py --verify` prints only `OK` lines.
+- [ ] Server running on the real models: `.venv\Scripts\python scripts\run.py serve` on the Windows laptop (`docs/checklists/windows_setup.md`; on the Mac `make serve`). The phone's browser opens `http://<laptop IP>:8000/health` and shows `"model_version":"2026.10.2"`.
+- [ ] Sample data seeded: `run.py seed` (40 rows). `http://localhost:8000/portal/` opens on the laptop (the bundle ships the built portal).
+- [ ] Sample images re-checked on this laptop: `run.py verify-sample` prints only `OK` lines.
 - [ ] The 16 images in `data/sample/` copied to the phone gallery in a folder "CropCare test" (USB file transfer, or `adb push data/sample /sdcard/Pictures/CropCareTest` and reopen the gallery).
 - [ ] App installed on the phone (release APK, or Expo Go as the fallback), server address set to `http://<laptop IP>:8000`.
 - [ ] Officer login for the portal ready (officer1, password from `.env`, typed by the builder).
@@ -47,7 +47,7 @@ E2E passes when every row passes with no help from the builder. ☐ Pass ☐ Fai
 ## C. Consistency check (10 diagnoses)
 
 1. Tester: in the app History, open the 10 newest results and write down for each: condition, % sure, severity % and band, and loss (kg and ₹) if shown.
-2. Builder: `.venv/bin/python scripts/consistency_check.py --farmer <tester's username>` (asks for that farmer's password; the tester types it).
+2. Builder: `run.py consistency --farmer <tester's username>` (asks for that farmer's password; the tester types it).
 3. Compare each line the script prints with the tester's notes and with the portal detail page.
 
 Result: ___ of 10 identical (target 10 of 10) ☐ Pass ☐ Fail
@@ -81,5 +81,5 @@ Median: ____ s (target ≤ 4 s) ☐ Pass ☐ Fail. If it fails: doc 06 phase 7 f
 
 ## F. Builder, after the session
 
-- [ ] 30-minute soak (NFR-07): `.venv/bin/python ml/soak.py` against the running server: `"pass": true`, peak memory under 8 GB.
+- [ ] 30-minute soak (NFR-07): `run.py soak` against the running server: `"pass": true`, peak memory under 8 GB.
 - [ ] Record results and anything fixed in `docs/decisions.md`; commit `sample/manifest.json` if the images changed.
