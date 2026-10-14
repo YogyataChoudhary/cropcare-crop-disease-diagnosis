@@ -44,9 +44,30 @@ def upload_bytes(path: Path) -> bytes:
     return buf.getvalue()
 
 
+def bundled_images(n: int, seed: int = 42) -> list[tuple[str, Path]]:
+    """data/seed_images (40 test-split images) + data/sample (16 sample/E2E images), shuffled (seeded), cycled to n."""
+    pool = []
+    idx = ROOT / "data" / "seed_images" / "index.json"
+    if idx.exists():
+        pool += [(it["crop"], idx.parent / it["file"]) for it in json.loads(idx.read_text(encoding="utf-8"))]
+    man = ROOT / "sample" / "manifest.json"
+    if man.exists():
+        pool += [(it["crop"], ROOT / "data" / "sample" / f"{it['name']}.jpg")
+                 for it in json.loads(man.read_text(encoding="utf-8"))["images"] if not it.get("missing")]
+    pool = [(c, p) for c, p in pool if p.exists()]
+    if not pool:
+        raise SystemExit("no data/manifest.csv and no bundled images (data/seed_images, data/sample)")
+    random.Random(seed).shuffle(pool)
+    return [pool[i % len(pool)] for i in range(n)]
+
+
 def test_images(n: int, seed: int = 42, min_side: int = 0) -> list[tuple[str, Path]]:
     """n test-split leaf images, round-robin over heads, random within head (seeded); optionally only images
-    whose long side is >= min_side (field photos, which reach the 1,280 px upload size)."""
+    whose long side is >= min_side (field photos, which reach the 1,280 px upload size).
+    Without the training data (the Windows laptop) the bundled data/seed_images and data/sample images are used,
+    cycled to n (min_side is then ignored)."""
+    if not (ROOT / "data" / "manifest.csv").exists():
+        return bundled_images(n, seed)
     rows = [r for r in csv.DictReader((ROOT / "data" / "manifest.csv").open(newline="", encoding="utf-8"))
             if r["split"] == "test" and r["head"] in LEAF_HEADS
             and max(int(r["width"] or 0), int(r["height"] or 0)) >= min_side]
