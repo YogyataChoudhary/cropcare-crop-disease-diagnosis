@@ -40,9 +40,11 @@ It prints one command. Open **PowerShell as administrator** (Start → right-cli
 
 ## 5. Power settings (important for speed)
 
-- [ ] Laptop **plugged in** for every test and the sample (on battery the CPU slows down a lot).
-- [ ] Settings → System → Power & battery → Power mode: **Best performance**.
-- [ ] Same page → Screen and sleep: "When plugged in, put my device to sleep after" → **Never**.
+The sample (about 10 minutes) runs **on battery**, so speed must be measured on battery too.
+- [ ] Settings → System → Power & battery → Power mode: **Best performance** for **both "On battery" and "Plugged in"** (Windows 11 keeps a separate setting for each).
+- [ ] Same page → Energy saver (battery saver): turn it **off**, and set "Turn energy saver on automatically" to **Never** (it throttles the CPU, by default from 20%).
+- [ ] Same page → Screen and sleep: "On battery, put my device to sleep after" → 30 minutes or more.
+- [ ] Before the sample: battery **charged to 100%**; a 10-minute sample uses about 10–15%.
 
 ## 6. Check everything
 
@@ -89,8 +91,8 @@ In a **second** PowerShell window, from `C:\CropCare\CropCare`, with the server 
 .venv\Scripts\python scripts\run.py soak
 ```
 
-- `bench` (about 1 min): send me the `p50_s` and `p95_s` lines (target p95 ≤ 1.5 s).
-- `soak` (30 min, leave the laptop alone): send me the last lines; it must say `"pass": true`.
+- `bench` (about 1 min): run it **twice**, once plugged in and once **on battery** (unplugged, settings from step 5). Send me the `p50_s` and `p95_s` lines of both (target p95 ≤ 1.5 s; the battery run is the one that counts for the sample).
+- `soak` (30 min, plugged in, leave the laptop alone): send me the last lines; it must say `"pass": true`.
 
 ## If something goes wrong
 
