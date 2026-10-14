@@ -156,7 +156,7 @@ Not used: SQLAlchemy (stdlib sqlite3 is enough), Redis, Celery, JWT libraries, p
 
 ### 4.2 Mobile (Expo SDK 57, all included in Expo Go)
 
-expo-router, expo-image-picker, expo-image-manipulator (`ImageManipulator.manipulate` API), expo-location, expo-speech, expo-localization, expo-secure-store, expo-font, @expo-google-fonts/baloo-2, @expo-google-fonts/baloo-tamma-2, @expo-google-fonts/noto-sans, @expo-google-fonts/noto-sans-kannada, @expo-google-fonts/noto-sans-devanagari, @expo-google-fonts/noto-sans-tamil, react-native-svg, lucide-react-native.
+expo-router, expo-image-picker, expo-image-manipulator (`ImageManipulator.manipulate` API), expo-location, expo-speech, expo-localization, expo-secure-store, expo-font, @expo-google-fonts/baloo-2, @expo-google-fonts/baloo-tamma-2, @expo-google-fonts/noto-sans, @expo-google-fonts/noto-sans-kannada, @expo-google-fonts/noto-sans-devanagari, @expo-google-fonts/noto-sans-tamil, react-native-svg, lucide-react-native, expo-build-properties (config plugin; release APK allows cleartext HTTP to the laptop, added in phase 8).
 
 Not used: axios (fetch), Redux or Zustand (React state + context), UI kits (own components on the design tokens), i18next (a 30-line `t()` over JSON).
 

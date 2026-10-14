@@ -79,14 +79,16 @@ Every deviation from the plan, with the measured value and reason, is in [`docs/
 
 ## Build the APK
 
-See `docs/decisions.md` (phase 8) for the exact commands used; summary:
-
 ```bash
 source ~/.nvm/nvm.sh && nvm use
-cd mobile && npx expo prebuild -p android
-cd android && ./gradlew assembleRelease            # JDK 17, ANDROID_HOME=~/Library/Android/sdk
-# APK: mobile/android/app/build/outputs/apk/release/app-release.apk
+make mobile-env                                    # optional: pre-fills the server address with this laptop's IP
+cd mobile && npx expo prebuild -p android --no-install
+cd android && JAVA_HOME=$(/usr/libexec/java_home -v 17) ANDROID_HOME=~/Library/Android/sdk ./gradlew assembleRelease
+# APK: mobile/android/app/build/outputs/apk/release/app-release.apk (about 110 MB, all CPU types;
+# add -PreactNativeArchitectures=arm64-v8a for a phone-only build). First build about 12 min.
 ```
+
+`expo-build-properties` sets `usesCleartextTraffic` so the release app may use plain HTTP to the laptop. The release is signed with the template's debug key (side-loading only). After a fresh `prebuild`, revert the `android`/`ios` scripts it rewrites in `mobile/package.json`.
 
 ## Layout
 

@@ -47,6 +47,14 @@
           "photosPermission": "CropCare opens your photos so you can choose a leaf photo for diagnosis.",
           "microphonePermission": false
         }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
       ]
     ],
     "experiments": {
