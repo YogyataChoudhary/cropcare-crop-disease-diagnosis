@@ -1,0 +1,334 @@
+{
+ "model_version": "2026.10.2",
+ "created": "2026-10-14T08:06:50+00:00",
+ "rules": "FRD 9.3 (presentation steps 1 and 4; 2 and 3 are live photos; 5 skipped: tuber mode off) and doc 06 phase 7 E2E set. First image by path that gives the expected result. Files: data/sample/<name>.jpg",
+ "live_steps": [
+  {
+   "step": 2,
+   "expected": "bad_quality / blurry",
+   "how": "photo taken with deliberate shake"
+  },
+  {
+   "step": 3,
+   "expected": "not_plant",
+   "how": "photo of the laptop keyboard"
+  }
+ ],
+ "images": [
+  {
+   "name": "sample1_tomato_late_blight",
+   "purpose": "presentation step 1 (Tomato-Village late blight)",
+   "crop": "tomato",
+   "organ": "leaf",
+   "source": "tomato_village",
+   "path": "tomato_village/repo/Variant-a(Multiclass Classification)/test/Late_blight/IMG20220323181928_3.jpg",
+   "class_id": "tomato_leaf_late_blight",
+   "licence": "No licence file; evaluation only, not redistributed",
+   "edit": null,
+   "expected": {
+    "status": "ok",
+    "reason": null,
+    "top1": "tomato_leaf_late_blight",
+    "prob": 0.669,
+    "severity_pct": 24,
+    "severity_band": "moderate",
+    "severity_note": null
+   },
+   "sha256": "fb94df17e1acfc260ef5233ac12cf57d229256936d4b4720e665af4d27c0c218"
+  },
+  {
+   "name": "sample4_taiwan_unknown",
+   "purpose": "presentation step 4 (Taiwan powdery mildew, not in the taxonomy)",
+   "crop": "tomato",
+   "organ": "leaf",
+   "source": "taiwan_tomato",
+   "path": "taiwan_tomato/taiwan/Preprocessed data/Train/powdery mildew/pm123.jpg",
+   "class_id": "sample_unknown",
+   "licence": "CC BY 4.0",
+   "edit": null,
+   "expected": {
+    "status": "unknown",
+    "reason": "out_of_distribution",
+    "top1": "tomato_leaf_late_blight",
+    "prob": 0.861,
+    "severity_pct": null,
+    "severity_band": null,
+    "severity_note": null
+   },
+   "sha256": "42bdb756726a267613eec7282ade052fb9f5aa7e20f8a3ab225361cbed499ca2"
+  },
+  {
+   "name": "e2e_tomato_healthy",
+   "purpose": "E2E healthy",
+   "crop": "tomato",
+   "organ": "leaf",
+   "source": "ccmt",
+   "path": "ccmt/Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Tomato/healthy/healthy101_.jpg",
+   "class_id": "tomato_leaf_healthy",
+   "licence": "Mendeley default; cite Mensah et al. 2023",
+   "edit": null,
+   "expected": {
+    "status": "ok",
+    "reason": null,
+    "top1": "tomato_leaf_healthy",
+    "prob": 0.999,
+    "severity_pct": 0,
+    "severity_band": "healthy",
+    "severity_note": null
+   },
+   "sha256": "77abafc53c4a00d7eadcf235925d3e7940dd965a9a402b87b55a0537e2934860"
+  },
+  {
+   "name": "e2e_tomato_diseased1",
+   "purpose": "E2E diseased",
+   "crop": "tomato",
+   "organ": "leaf",
+   "source": "ccmt",
+   "path": "ccmt/Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Tomato/septoria leaf spot/septoria leaf spot1010_.jpg",
+   "class_id": "tomato_leaf_septoria_leaf_spot",
+   "licence": "Mendeley default; cite Mensah et al. 2023",
+   "edit": null,
+   "expected": {
+    "status": "ok",
+    "reason": null,
+    "top1": "tomato_leaf_septoria_leaf_spot",
+    "prob": 0.75,
+    "severity_pct": 14,
+    "severity_band": "moderate",
+    "severity_note": null
+   },
+   "sha256": "15e7af1c19513d1dd8c27c71f09be0519b18d8ad4e1a19122b7aa0de985b3deb"
+  },
+  {
+   "name": "e2e_tomato_diseased2",
+   "purpose": "E2E diseased",
+   "crop": "tomato",
+   "organ": "leaf",
+   "source": "ccmt",
+   "path": "ccmt/Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Tomato/verticulium wilt/leaf blight912_.jpg",
+   "class_id": "tomato_leaf_verticillium_wilt",
+   "licence": "Mendeley default; cite Mensah et al. 2023",
+   "edit": null,
+   "expected": {
+    "status": "ok",
+    "reason": null,
+    "top1": "tomato_leaf_verticillium_wilt",
+    "prob": 0.996,
+    "severity_pct": null,
+    "severity_band": null,
+    "severity_note": "not_measured_for_class"
+   },
+   "sha256": "eaacb89fb8b1c97c7c261917f2bf6ed06c31c7f4f128a43536abc47ed77d14fb"
+  },
+  {
+   "name": "e2e_potato_healthy",
+   "purpose": "E2E healthy",
+   "crop": "potato",
+   "organ": "leaf",
+   "source": "plantvillage",
+   "path": "plantvillage/repo/raw/color/Potato___healthy/0be9d721-82f5-42c3-b535-7494afe01dbe___RS_HL 1814.JPG",
+   "class_id": "potato_leaf_healthy",
+   "licence": "CC0 (third-party listing); academic use with citation",
+   "edit": null,
+   "expected": {
+    "status": "ok",
+    "reason": null,
+    "top1": "potato_leaf_healthy",
+    "prob": 0.995,
+    "severity_pct": 0,
+    "severity_band": "healthy",
+    "severity_note": null
+   },
+   "sha256": "b4d80a5c3e8c3a4aabca861156e34cc754b969d6d9228d946e662bc03b32645e"
+  },
+  {
+   "name": "e2e_potato_diseased1",
+   "purpose": "E2E diseased",
+   "crop": "potato",
+   "organ": "leaf",
+   "source": "plantvillage",
+   "path": "plantvillage/repo/raw/color/Potato___Early_blight/001187a0-57ab-4329-baff-e7246a9edeb0___RS_Early.B 8178.JPG",
+   "class_id": "potato_leaf_early_blight",
+   "licence": "CC0 (third-party listing); academic use with citation",
+   "edit": null,
+   "expected": {
+    "status": "ok",
+    "reason": null,
+    "top1": "potato_leaf_early_blight",
+    "prob": 0.982,
+    "severity_pct": 50,
+    "severity_band": "severe",
+    "severity_note": null
+   },
+   "sha256": "ebbdbc9a94e9a159b5b4ca92d53f81cb542166807e15e53bcbd8030c0984de61"
+  },
+  {
+   "name": "e2e_potato_diseased2",
+   "purpose": "E2E diseased",
+   "crop": "potato",
+   "organ": "leaf",
+   "source": "plantvillage",
+   "path": "plantvillage/repo/raw/color/Potato___Late_blight/01a8cc9f-074a-4866-87c8-bb5a9e3895b4___RS_LB 2968.JPG",
+   "class_id": "potato_leaf_late_blight",
+   "licence": "CC0 (third-party listing); academic use with citation",
+   "edit": null,
+   "expected": {
+    "status": "ok",
+    "reason": null,
+    "top1": "potato_leaf_late_blight",
+    "prob": 0.89,
+    "severity_pct": 32,
+    "severity_band": "severe",
+    "severity_note": null
+   },
+   "sha256": "e2ab3700747f92c3d67bc81f283f41b839d46c491e5410d3c82bc43617372e7b"
+  },
+  {
+   "name": "e2e_maize_healthy",
+   "purpose": "E2E healthy",
+   "crop": "maize",
+   "organ": "leaf",
+   "source": "ccmt",
+   "path": "ccmt/Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Maize/healthy/healthy123_.jpg",
+   "class_id": "maize_leaf_healthy",
+   "licence": "Mendeley default; cite Mensah et al. 2023",
+   "edit": null,
+   "expected": {
+    "status": "ok",
+    "reason": null,
+    "top1": "maize_leaf_healthy",
+    "prob": 0.999,
+    "severity_pct": 0,
+    "severity_band": "healthy",
+    "severity_note": null
+   },
+   "sha256": "042daaf4155f7d9d07ce0576472a6d5cfaa82374afa6cec0ebb94f488b2dd4eb"
+  },
+  {
+   "name": "e2e_maize_diseased1",
+   "purpose": "E2E diseased",
+   "crop": "maize",
+   "organ": "leaf",
+   "source": "ccmt",
+   "path": "ccmt/Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Maize/fall armyworm/fall armyworm101_.jpg",
+   "class_id": "maize_leaf_fall_armyworm",
+   "licence": "Mendeley default; cite Mensah et al. 2023",
+   "edit": null,
+   "expected": {
+    "status": "ok",
+    "reason": null,
+    "top1": "maize_leaf_fall_armyworm",
+    "prob": 1.0,
+    "severity_pct": null,
+    "severity_band": null,
+    "severity_note": "not_measured_for_class"
+   },
+   "sha256": "b5e140542faafd97f07ceb332cead62234b995ce766da054de92df54c725cb67"
+  },
+  {
+   "name": "e2e_maize_diseased2",
+   "purpose": "E2E diseased",
+   "crop": "maize",
+   "organ": "leaf",
+   "source": "ccmt",
+   "path": "ccmt/Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Maize/grasshoper/grasshoper114_.jpg",
+   "class_id": "maize_leaf_grasshopper",
+   "licence": "Mendeley default; cite Mensah et al. 2023",
+   "edit": null,
+   "expected": {
+    "status": "ok",
+    "reason": null,
+    "top1": "maize_leaf_grasshopper",
+    "prob": 1.0,
+    "severity_pct": null,
+    "severity_band": null,
+    "severity_note": "not_measured_for_class"
+   },
+   "sha256": "98481222c50d087b289ed654b4cb5d7afe1900084ee576059752a8c04c1f6d7d"
+  },
+  {
+   "name": "e2e_plantdoc",
+   "purpose": "E2E PlantDoc field photo (any result)",
+   "crop": "tomato",
+   "organ": "leaf",
+   "source": "plantdoc",
+   "path": "plantdoc/repo/test/Tomato leaf late blight/110822-206-Tomato-blight.jpg",
+   "class_id": "tomato_leaf_late_blight",
+   "licence": "CC BY 4.0",
+   "edit": null,
+   "expected": {
+    "status": "ok",
+    "reason": null,
+    "top1": "tomato_leaf_late_blight",
+    "prob": 0.936,
+    "severity_pct": 49,
+    "severity_band": "severe",
+    "severity_note": null
+   },
+   "sha256": "c336bdf3cfe744f5591f4c099d10c5a1b38e59998a9a530dc81a2f3ef27b1467"
+  },
+  {
+   "name": "e2e_tomato_village",
+   "purpose": "E2E Tomato-Village field photo (any result)",
+   "crop": "tomato",
+   "organ": "leaf",
+   "source": "tomato_village",
+   "path": "tomato_village/repo/Variant-a(Multiclass Classification)/test/Early_blight/IMG20220323100545_1.jpg",
+   "class_id": "tomato_leaf_early_blight",
+   "licence": "No licence file; evaluation only, not redistributed",
+   "edit": null,
+   "expected": {
+    "status": "ok",
+    "reason": null,
+    "top1": "tomato_leaf_verticillium_wilt",
+    "prob": 0.795,
+    "severity_pct": null,
+    "severity_band": null,
+    "severity_note": "not_measured_for_class"
+   },
+   "sha256": "1d8bdbd857af5b6f9f91e8e2931f1edd68a3e1a1fbf5197c4ed0a14a15b39c28"
+  },
+  {
+   "name": "e2e_blurry",
+   "purpose": "E2E blurry photo",
+   "crop": "tomato",
+   "organ": "leaf",
+   "source": "ccmt",
+   "path": "ccmt/Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Tomato/healthy/healthy101_.jpg",
+   "class_id": "tomato_leaf_healthy",
+   "licence": "Mendeley default; cite Mensah et al. 2023",
+   "edit": "blur",
+   "expected": {
+    "status": "bad_quality",
+    "reason": "blurry",
+    "top1": null,
+    "prob": null,
+    "severity_pct": null,
+    "severity_band": null,
+    "severity_note": null
+   },
+   "sha256": "004b72de4bbad480d1699bdbff99704930a5c1c43ef6aae1c0d8f15ea85600f1"
+  },
+  {
+   "name": "e2e_dark",
+   "purpose": "E2E dark photo",
+   "crop": "tomato",
+   "organ": "leaf",
+   "source": "ccmt",
+   "path": "ccmt/Dataset for Crop Pest and Disease Detection/Raw Data/CCMT Dataset/Tomato/healthy/healthy101_.jpg",
+   "class_id": "tomato_leaf_healthy",
+   "licence": "Mendeley default; cite Mensah et al. 2023",
+   "edit": "dark",
+   "expected": {
+    "status": "bad_quality",
+    "reason": "too_dark",
+    "top1": null,
+    "prob": null,
+    "severity_pct": null,
+    "severity_band": null,
+    "severity_note": null
+   },
+   "sha256": "760a7959a6ed1222788aa370b4db451d22d86d6d84d781bbcf7d79a28643ad80"
+  }
+ ]
+}
