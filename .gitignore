@@ -11,3 +11,6 @@ dist/
 server/static/portal/*
 !server/static/portal/.gitkeep
 .DS_Store
+
+# Office lock files
+~$*

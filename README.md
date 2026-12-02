@@ -10,6 +10,15 @@ Crop disease diagnosis from one smartphone photo for **tomato, potato and maize*
 | Model | DINOv2 ViT-B features + linear heads, energy-score unknown detection, lesion head, rembg | `ml/`, weights in `models/` (not in git) |
 | Spec | TDD, FRD, data model, design system, plan, decision log | `docs/` |
 
+**Project submission** (Mini Project CSE7102, Presidency University; team Yogyata, S K Rafiya, Ramyashree R; guide Ms. Kalaimani Ilangovan):
+
+| Item | Where |
+|---|---|
+| Final PPT | [`submission/1_Final_PPT/`](submission/1_Final_PPT/) |
+| Final project report (one copy per student: Parts A, B, C in Word and PDF, plus the full report as one PDF) | [`submission/2_Final_Project_Report/`](submission/2_Final_Project_Report/) |
+| IEEE paper (Word and PDF) | [`submission/3_IEEE_Paper/`](submission/3_IEEE_Paper/) |
+| Source code | this repository (`ml/`, `server/`, `mobile/`, `web/`, `shared/`) |
+
 ## Run it on the presentation laptop (Windows)
 
 The laptop gets a self-contained bundle (code, frozen model 2026.10.2, model weights, built portal, images). Full guide with checks: [`docs/checklists/windows_setup.md`](docs/checklists/windows_setup.md).
