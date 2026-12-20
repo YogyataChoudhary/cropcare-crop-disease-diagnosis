@@ -1,0 +1,495 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>CropCare Demo Brief</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Noto+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column, field-notebook feel using CropCare's own app tokens (soil ground, terracotta accent, sage). */
+:root{
+  --ground:#f5ead8; --surface:#ebddc5; --surface-2:#f0e4d0; --ink:#201e1d; --ink-2:#474238; --muted:#645c50;
+  --accent:#b2622d; --accent-pale:#ffe1d0; --sage:#56633f; --sage-pale:#e1eecc; --warn:#8c491a; --warn-pale:#ffc6a5;
+  --line:rgba(32,30,29,.16); --line-soft:rgba(32,30,29,.08);
+  --f-display:"Baloo 2","Noto Sans",system-ui,sans-serif; --f-body:"Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#1b1916; --surface:#27241f; --surface-2:#221f1b; --ink:#eee7db; --ink-2:#d2c9ba; --muted:#a19786;
+  --accent:#f6a06b; --accent-pale:#402310; --sage:#aebf92; --sage-pale:#272e1b; --warn:#ffc6a5; --warn-pale:#4a2a12;
+  --line:rgba(238,231,219,.18); --line-soft:rgba(238,231,219,.09); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#1b1916; --surface:#27241f; --surface-2:#221f1b; --ink:#eee7db; --ink-2:#d2c9ba; --muted:#a19786;
+  --accent:#f6a06b; --accent-pale:#402310; --sage:#aebf92; --sage-pale:#272e1b; --warn:#ffc6a5; --warn-pale:#4a2a12;
+  --line:rgba(238,231,219,.18); --line-soft:rgba(238,231,219,.09); color-scheme:dark}
+
+body{background:var(--ground);color:var(--ink);font:15px/1.6 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto;padding-block:40px 80px;display:flex;flex-direction:column;gap:48px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,48px);font-weight:700}
+h2{font-size:28px;font-weight:700}
+h3{font-size:17px;font-weight:700;font-family:var(--f-body)}
+p{margin:0} a{color:var(--accent)}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+code{background:var(--surface);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.eyebrow{font:600 12px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+.lede{font-size:17px;color:var(--ink-2);max-width:65ch}
+header.top{display:flex;flex-direction:column;gap:14px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px}
+nav.toc a{text-decoration:none;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+
+.pitch{background:var(--surface);border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.pitch p{font-size:16px;max-width:68ch}
+
+/* run sheet */
+ol.run{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+ol.run li{display:grid;grid-template-columns:36px 1fr;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line-soft);counter-increment:s}
+ol.run li::before{content:counter(s);font:700 20px/1 var(--f-display);color:var(--accent);grid-row:span 2;padding-top:3px}
+ol.run .do{font-weight:600}
+ol.run .see{color:var(--ink-2);font-size:14px}
+.note{border-left:3px solid var(--accent);background:var(--surface-2);padding:12px 16px;border-radius:0 12px 12px 0;font-size:14px;color:var(--ink-2)}
+.note strong{color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.box{border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.box ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stat{background:var(--ground);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.stat b{font:700 26px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted);line-height:1.35}
+.stat.bad b{color:var(--warn)}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;font:600 12px/1 var(--f-mono);padding:4px 8px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.pill.ok{background:var(--sage-pale);color:var(--sage)}
+.pill.no{background:var(--accent-pale);color:var(--accent)}
+
+pre.mermaid{background:var(--surface-2);border-radius:14px;padding:16px;overflow-x:auto;margin:0;font-size:13px}
+
+/* Q&A */
+.qa{display:flex;flex-direction:column;gap:22px}
+.qa-group{display:flex;flex-direction:column}
+.qa-group h3{padding-bottom:8px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline}
+.qa-group h3 small{font:600 12px var(--f-body);color:var(--muted)}
+details{border-bottom:1px solid var(--line-soft)}
+summary{cursor:pointer;padding:11px 28px 11px 0;font-weight:600;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:8px;font:600 20px/1 var(--f-mono);color:var(--accent)}
+details[open] summary::after{content:"–"}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+details>div{padding:0 0 14px;color:var(--ink-2);font-size:14.5px;max-width:70ch}
+.qa-tools{display:flex;gap:8px;flex-wrap:wrap}
+
+/* buttons / chips */
+button{font:600 13px var(--f-body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--ground)}
+
+/* flashcards */
+.fc-filters{display:flex;flex-wrap:wrap;gap:8px}
+.card{position:relative;width:100%;min-height:230px;perspective:1200px;border:0;padding:0;background:none;border-radius:22px;cursor:pointer;text-align:left}
+.card-inner{position:relative;width:100%;min-height:230px;transition:transform .45s ease;transform-style:preserve-3d}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;overflow:auto}
+.front{background:var(--surface);color:var(--ink)}
+.back{background:var(--ink);color:var(--ground);transform:rotateY(180deg)}
+.face .tag{font:600 11px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.front .q{font:700 clamp(20px,3.4vw,26px)/1.25 var(--f-display);text-wrap:balance}
+.back .a{font-size:16px;line-height:1.55}
+.face .hint{font-size:12px;opacity:.6}
+.fc-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fc-count{font:600 13px var(--f-mono);color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion: reduce){.card-inner{transition:none}}
+@media (max-width:520px){.wrap{padding-block:24px 60px;gap:40px}.face{padding:20px}}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <span class="eyebrow">Team prep · demo day</span>
+  <h1>CropCare Demo Brief</h1>
+  <p class="lede">Everything the team needs to present and defend CropCare: the pitch, the run sheet, how it works, the numbers, likely questions, and flashcards to drill.</p>
+  <nav class="toc" aria-label="Sections">
+    <a href="#pitch">Pitch</a><a href="#run">Run sheet</a><a href="#arch">Architecture</a><a href="#flow">One photo</a>
+    <a href="#numbers">Numbers</a><a href="#qa">Q&amp;A</a><a href="#cards">Flashcards</a>
+  </nav>
+</header>
+
+<section id="pitch">
+  <span class="eyebrow">Say this in 30 seconds</span>
+  <div class="pitch">
+    <p>A farmer photographs one tomato, potato or maize leaf. CropCare names the condition (26 classes), measures how much of the leaf is affected, and gives advice in <strong>English, Kannada, Hindi or Tamil</strong>, read aloud on request, with an estimated rupee loss and a weather risk.</p>
+    <p>Agricultural officers use a web portal to see diagnoses on a map, follow trends, and review cases the model was unsure about.</p>
+    <p>It is <strong>honest when it can't tell</strong>: it rejects blurry photos and non-plants, says "we don't know this one" for unfamiliar diseases, and refers them to an expert instead of guessing.</p>
+  </div>
+</section>
+
+<section id="run">
+  <span class="eyebrow">Demo run sheet · about 8 to 10 minutes</span>
+  <h2>What we show, in order</h2>
+  <ol class="run">
+    <li><span class="do">App: log in as <code>ravi</code>, switch to Kannada. Diagnose tomato leaf with <code>demo1_tomato_late_blight</code>.</span>
+        <span class="see">Late blight, about 24% affected (moderate). Show lesion and heatmap views, advice, loss card, weather card, tap Listen.</span></li>
+    <li><span class="do">Take a deliberately shaky photo.</span><span class="see">"Photo is blurry", asks to retake.</span></li>
+    <li><span class="do">Photograph the laptop keyboard.</span><span class="see">"Not a plant".</span></li>
+    <li><span class="do">Upload <code>demo4_taiwan_unknown</code> (powdery mildew, fixture <code>pm123</code>).</span>
+        <span class="see">"We don't know this one", referred to an expert automatically.</span></li>
+    <li><span class="do">Portal on the laptop (<code>localhost:8000/portal/</code>, <code>officer1</code>): overview, map, review the referred photo.</span>
+        <span class="see">Then show the farmer's history updated in the app.</span></li>
+    <li><span class="do">Slides: evaluation results (<code>docs/figures/</code>).</span><span class="see">Lead with in-lab accuracy, then the field gap and what we did about it.</span></li>
+  </ol>
+  <div class="cols">
+    <div class="box"><h3>Before we start</h3><ul>
+      <li>Laptop charged, power mode <strong>Best performance</strong>, energy saver off.</li>
+      <li><code>scripts\run.py verify-demo</code>: all 16 images give their expected result.</li>
+      <li><code>scripts\run.py serve</code>; note the printed address.</li>
+      <li>Phone on the same hotspot; server screen shows a green health check.</li>
+      <li>Demo images are on the phone; Kannada voice installed.</li>
+      <li>Passwords are in <code>.env</code>. Never show that file on screen.</li>
+    </ul></div>
+    <div class="box"><h3>If something breaks</h3><ul>
+      <li>Phone can't reach laptop: check both on the same hotspot, retype the IP, check the firewall rule.</li>
+      <li>Hotspot fails: second phone's hotspot for both devices.</li>
+      <li>Still nothing: <code>make tunnel</code> (cloudflared URL into the app).</li>
+      <li>Last resort: the recorded backup video.</li>
+      <li>Weather or price card says "not available": internet is down; diagnosis still works.</li>
+    </ul></div>
+  </div>
+  <p class="note"><strong>Use only the listed demo images.</strong> Only 6.4% of powdery-mildew photos get flagged as unknown, so a random one may be misnamed. The demo images were checked to give the expected result.</p>
+</section>
+
+<section id="arch">
+  <span class="eyebrow">Architecture</span>
+  <h2>Three apps, one laptop server</h2>
+  <pre class="mermaid">
+flowchart LR
+  P["Farmer app<br/>Expo / React Native, Android"] -- "JPEG + JSON over hotspot" --> S
+  B["Officer browser"] -- "/portal/" --> S
+  subgraph L["Windows laptop (CPU)"]
+    S["FastAPI server"] --> M["Inference pipeline<br/>DINOv2 ViT-B + rembg"]
+    S --> D[("SQLite")]
+    S --> K["Knowledge base YAML<br/>26 classes x 4 languages"]
+  end
+  S -. cached .-> W["Open-Meteo weather"]
+  S -. cached .-> A["Agmarknet prices"]
+  S -. plots only .-> G["SoilGrids soil"]
+  </pre>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>Tech</th><th>Folder</th></tr></thead>
+    <tbody>
+      <tr><td>Farmer app</td><td>Expo SDK 57, React Native 0.86, TypeScript, expo-router</td><td><code>mobile/</code></td></tr>
+      <tr><td>Officer portal</td><td>Vite, React 19, TypeScript, Recharts, Leaflet</td><td><code>web/</code></td></tr>
+      <tr><td>Server</td><td>Python 3.11, FastAPI, SQLite (WAL)</td><td><code>server/</code></td></tr>
+      <tr><td>Model</td><td>PyTorch, timm, scikit-learn, rembg, grad-cam, OpenCV</td><td><code>ml/</code>, <code>models/</code></td></tr>
+      <tr><td>Shared contract</td><td><code>types.ts</code> (API types), <code>tokens.ts</code> (design tokens)</td><td><code>shared/</code></td></tr>
+      <tr><td>Spec</td><td>TDD, FRD, data model, design system, plan, decision log</td><td><code>docs/</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="flow">
+  <span class="eyebrow">What happens to one photo</span>
+  <h2>Gates first, then the diagnosis</h2>
+  <p class="lede">App resizes the photo to 1,280 px (about 300 KB) and posts it to <code>POST /diagnoses</code>. The server checks it in this order and stops at the first failure.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Step</th><th>How</th><th>If it fails</th></tr></thead>
+    <tbody>
+      <tr><td>Quality</td><td>Blur = Laplacian variance &lt; 33.1; brightness outside 40–220</td><td><span class="pill no">bad_quality</span></td></tr>
+      <tr><td>Subject</td><td>rembg cuts out the leaf; foreground under 10% of the image</td><td><span class="pill no">bad_quality</span></td></tr>
+      <tr><td>Features</td><td>DINOv2 ViT-B at 224 px → 1,536-number vector</td><td></td></tr>
+      <tr><td>Plant gate</td><td>Logistic regression: plant vs COCO photos, p &lt; 0.5</td><td><span class="pill no">not_plant</span></td></tr>
+      <tr><td>Classify</td><td>Linear head for the chosen crop, temperature-scaled softmax</td><td></td></tr>
+      <tr><td>Unknown check</td><td>Energy score above the head's threshold (95% of known photos pass)</td><td><span class="pill no">unknown</span> → expert queue</td></tr>
+      <tr><td>Confidence</td><td>Top-1 probability &lt; 0.60</td><td><span class="pill no">uncertain</span> → top 3, refer or retake</td></tr>
+      <tr><td>Result</td><td>Severity (lesion map at 448 px ∩ leaf mask), Grad-CAM heatmap, advice, loss, weather</td><td><span class="pill ok">ok</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><strong>Severity bands:</strong> mild 1–10%, moderate 11–25%, severe 26–50%, critical 51–100%. Not measured for healthy leaves, pests, viral and wilt conditions, maize, or tubers.</p>
+</section>
+
+<section id="numbers">
+  <span class="eyebrow">Numbers to know (model 2026.10.2)</span>
+  <h2>Results</h2>
+  <div class="stats">
+    <div class="stat"><b>26</b><span>classes across tomato, potato, maize</span></div>
+    <div class="stat"><b>96–97.5%</b><span>accuracy per crop, lab-style test set</span></div>
+    <div class="stat bad"><b>33%</b><span>top-1 on real field photos (PlantDoc); top-3 61%</span></div>
+    <div class="stat"><b>&lt; 0.03</b><span>calibration error (ECE)</span></div>
+    <div class="stat"><b>1.00</b><span>plant gate AUROC</span></div>
+    <div class="stat"><b>0.90</b><span>unknown-disease detection AUROC</span></div>
+    <div class="stat bad"><b>13.7 pts</b><span>severity error (target 8); 90% within one band</span></div>
+    <div class="stat"><b>1.3 s</b><span>median server time per photo, laptop on battery (p95 2.6 s)</span></div>
+    <div class="stat"><b>40,764</b><span>unique image groups after dedup (from 55,404)</span></div>
+    <div class="stat"><b>296</b><span>automated server and ML tests</span></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Target</th><th>Goal</th><th>Got</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>E1 Top-1 per head</td><td>≥ 95%</td><td>96.1–97.5%</td><td><span class="pill ok">pass</span></td></tr>
+      <tr><td>E2 Macro F1</td><td>≥ 0.88</td><td>0.95–0.97</td><td><span class="pill ok">pass</span></td></tr>
+      <tr><td>E4 / E5 Field top-1 / top-3</td><td>60% / 80%</td><td>33.3% / 61.4%</td><td><span class="pill no">accepted</span></td></tr>
+      <tr><td>E6 Calibration</td><td>≤ 0.05</td><td>0.006–0.026</td><td><span class="pill ok">pass</span></td></tr>
+      <tr><td>E7 Plant gate</td><td>≥ 0.95</td><td>1.00</td><td><span class="pill ok">pass</span></td></tr>
+      <tr><td>E8 Unknown detection</td><td>≥ 0.80</td><td>0.90</td><td><span class="pill ok">pass</span></td></tr>
+      <tr><td>E9 Lesion IoU</td><td>≥ 0.50</td><td>0.52</td><td><span class="pill ok">pass</span></td></tr>
+      <tr><td>E10 Severity error</td><td>≤ 8 pts</td><td>13.7 pts</td><td><span class="pill no">accepted</span></td></tr>
+      <tr><td>E11 Band within ±1</td><td>≥ 85%</td><td>90%</td><td><span class="pill ok">pass</span></td></tr>
+      <tr><td>E12 Blur gate</td><td>≥ 95% / ≤ 5%</td><td>100% / 3.6%</td><td><span class="pill ok">pass</span></td></tr>
+      <tr><td>E13 Latency p95</td><td>≤ 1.5 s</td><td>2.56 s laptop CPU (Mac 0.62 s)</td><td><span class="pill no">accepted</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="qa">
+  <span class="eyebrow">Q&amp;A by topic</span>
+  <h2>Questions we'll likely get</h2>
+  <div class="qa-tools"><button type="button" id="qa-open">Open all</button><button type="button" id="qa-close">Close all</button></div>
+  <div class="qa">
+
+  <div class="qa-group"><h3>Product and features <small>app + portal</small></h3>
+    <details><summary>What can the farmer do in the app?</summary><div>Log in, pick crop → organ → plot or district, take a photo with a framing guide, and get: condition, confidence, top 3, % affected and band, lesion and heatmap views, advice (cultural steps plus checked chemicals), estimated loss in ₹, weather risk, and Listen. Also history, plots (with soil estimate) and settings (language, server address).</div></details>
+    <details><summary>What can an officer do in the portal?</summary><div>Overview tiles, a district map, weekly trends by severity band and unknown rate, a review queue for uncertain and unknown cases (confirm, relabel, mark as new condition or unusable), a diagnoses list with detail, the knowledge base, and CSV export of reviews.</div></details>
+    <details><summary>Which crops and diseases?</summary><div>26 classes: tomato leaf 11, potato leaf 6, maize leaf 6, potato tuber 3. Tuber mode is switched off. Two planned classes were dropped: maize leaf beetle (6 of 20 images were actually ladybirds) and potato soft rot (only 74 unique tubers, below our 100 minimum).</div></details>
+    <details><summary>What happens when the model isn't sure?</summary><div>It says so. Blurry, dark or empty photos → retake. Non-plants → "not a plant". Disease it doesn't know → "unknown", sent to the officer queue automatically. Low confidence → shows top 3 without treatment and offers "Refer to expert" or "Retake".</div></details>
+    <details><summary>How is the loss estimate calculated?</summary><div>Loss % = min(cap, slope × severity) from published field studies. Multiply by yield baseline (kg/ha), plot area and the mandi price. Shows untreated vs treated loss. Labelled "illustrative", with every input listed.</div></details>
+    <details><summary>How does the weather risk work?</summary><div>3-day Open-Meteo forecast. Late blight rule: a day counts if humidity ≥ 80% and mean temperature 10–25 °C. Other diseases: humidity ≥ 80% or rain ≥ 2 mm. 0 days low, 1 medium, 2–3 high. It says "not a forecast of disease".</div></details>
+    <details><summary>Which languages, and is the text machine-translated?</summary><div>English, Kannada, Hindi, Tamil. Drafted by machine translation, then reviewed by native speakers. Chemical names and doses stay in English script and digits. Listen uses the phone's own voices and hides if the voice is missing.</div></details>
+    <details><summary>Does it work offline?</summary><div>No. The phone needs a network path to the laptop. The laptop needs internet only for live weather and prices; without it those cards say "not available" and the diagnosis still works.</div></details>
+  </div>
+
+  <div class="qa-group"><h3>Model and ML <small>how it decides</small></h3>
+    <details><summary>What model do you use?</summary><div>DINOv2 ViT-B/14 (Meta, self-supervised, 86M parameters) used frozen as a feature extractor. Each photo becomes a 1,536-number vector (CLS token + mean of patch tokens). One logistic-regression head per crop sits on top, with temperature scaling so the probabilities mean what they say.</div></details>
+    <details><summary>Why not fine-tune the whole network?</summary><div>We tried (8 epochs, 2.3 h). It scored higher in the lab but lower on Indian field photos (Tomato-Village 24.1% vs 25.1%), so we kept the frozen model. Frozen features also train in minutes and don't overfit our small, lab-heavy data.</div></details>
+    <details><summary>Why ViT-B and not the smaller ViT-S?</summary><div>ViT-S was about 2× faster but 8.7 points worse on field photos (16.4% vs 25.1%). Accuracy won.</div></details>
+    <details><summary>How do you detect "unknown" diseases?</summary><div>Energy score: E = −logsumexp(logits). A high value means the photo looks like none of the known classes. Threshold = the value 95% of known validation photos stay under. AUROC 0.90, better than max-probability (0.86) and nearest-neighbour distance (0.78).</div></details>
+    <details><summary>How is severity measured?</summary><div>rembg cuts out the leaf. A lesion head (one linear layer on DINOv2 patch features at 448 px, trained on PlantSeg lesion masks) marks diseased pixels. Severity = lesion pixels ÷ leaf pixels. Threshold 0.65 chosen to minimise area error.</div></details>
+    <details><summary>What is the heatmap?</summary><div>Grad-CAM on the last transformer block, through the linear head. It shows which parts of the photo drove the prediction. Useful for the officer when reviewing.</div></details>
+    <details><summary>How does the blur and plant check work?</summary><div>Blur: variance of the Laplacian below 33.1 (rejects 100% of blurred, 3.6% of sharp test photos). Plant gate: logistic regression on the same features, trained on our leaves vs 2,000 COCO photos; AUROC 1.00.</div></details>
+    <details><summary>Why is maize severity turned off?</summary><div>It over-estimated by about 44 points: the lesion head marks too much of maize leaves. Showing a wrong number is worse than showing none, so the app says "severity not measured".</div></details>
+  </div>
+
+  <div class="qa-group"><h3>Data <small>where it came from</small></h3>
+    <details><summary>Which datasets?</summary><div>Training: PlantVillage, Irish Potato (Tanzania), CCMT (Ghana), TCP, TOM2024, Shabrina (Indonesia), Cornell NLB, PotatoCare. Lesion masks: PlantSeg. Non-plant photos: COCO. Field choice set: Tomato-Village (India). Field test set: PlantDoc. All public; we collected no images.</div></details>
+    <details><summary>How did you avoid data leakage?</summary><div>Near-duplicates were grouped across all sources (perceptual hash + DINOv2 similarity, union-find). 55,404 images → 40,764 groups. Each group sits in one split only (70/15/15 train/val/test). Field-set images that matched training images were removed.</div></details>
+    <details><summary>Why use PlantDoc only once?</summary><div>It's the honest field test. Using it to pick options would tune to the test set. All choices (compositing, model size, fine-tuning) were made on Tomato-Village instead.</div></details>
+    <details><summary>How did you keep classes balanced?</summary><div>At most 3,000 images per class, split evenly across its sources, plus class-balanced weights in the heads.</div></details>
+  </div>
+
+  <div class="qa-group"><h3>Architecture and code <small>how it's built</small></h3>
+    <details><summary>Why run the model on a laptop server, not the phone?</summary><div>ViT-B, rembg and Grad-CAM together are too heavy for a budget phone. A server keeps one model, easy updates, and a central record for officers. Shrinking it for on-phone use is future work.</div></details>
+    <details><summary>How do the phone and laptop talk?</summary><div>Plain HTTP over a shared hotspot. The app's first screen takes the laptop's address and checks <code>/health</code> before continuing. Photos go up as JPEG bytes; results come back as JSON.</div></details>
+    <details><summary>What's in the database?</summary><div>SQLite with tables: users, sessions, plots, diagnoses, reviews, regions, api_cache. Photos and overlays are files on disk, served through <code>/files/</code> with an ownership check.</div></details>
+    <details><summary>How does login work?</summary><div>Two roles, farmer and officer. Passwords hashed with scrypt. Login returns a random bearer token stored in the sessions table. Farmers see only their own data; portal routes need an officer.</div></details>
+    <details><summary>How do app, portal and server stay in sync?</summary><div><code>shared/types.ts</code> is the single API contract both frontends import; <code>shared/tokens.ts</code> holds the design tokens. The server's JSON follows the same data model doc.</div></details>
+    <details><summary>Where does the advice come from?</summary><div>One YAML file per class in 4 languages. Every step cites a source (TNAU, ICAR institutes, NHB). Chemicals are checked against the CIBRC registration list (31.03.2026); banned and highly toxic actives are excluded. Unchecked lines show "check with your agriculture officer".</div></details>
+    <details><summary>Main API endpoints?</summary><div><code>POST /auth/login</code>, <code>POST /diagnoses</code>, <code>GET /diagnoses</code>, <code>POST /diagnoses/{id}/refer</code>, <code>POST /diagnoses/{id}/review</code>, <code>GET /review-queue</code>, <code>/plots</code>, <code>/stats/overview|map|trends</code>, <code>/taxonomy</code>, <code>/kb/{class}</code>, <code>/regions</code>, <code>/health</code>.</div></details>
+    <details><summary>How is it tested?</summary><div>296 pytest tests (pipeline units, end-to-end API, 11 regression photos with fixed expected results), TypeScript checks for app and portal, and a check that every translation key exists in all 4 languages. A 30-minute soak test ran 200 diagnoses with zero errors.</div></details>
+  </div>
+
+  <div class="qa-group"><h3>Tough questions <small>answer plainly</small></h3>
+    <details><summary>Your field accuracy is only 33%. Why should anyone trust it?</summary><div>Lab accuracy is 96–97%; real field photos are much harder, and we measured that honestly instead of hiding it. The app is built around it: quality and plant gates, unknown detection, low-confidence answers show top 3 without treatment, and an officer review queue. Top-3 on field photos is 61%.</div></details>
+    <details><summary>Why is field accuracy so low?</summary><div>Most training images are lab photos on plain backgrounds. The model partly learns the background: a simple test using only the photo's border predicts the class at 59–73% (chance 15–31%). Fixing that needs labelled Indian field photos, which no public dataset has at scale.</div></details>
+    <details><summary>What did you try to fix it?</summary><div>Pasting leaves onto field backgrounds (made it worse: 19.7% vs 25.1%), fine-tuning (higher on PlantDoc, lower on Indian field photos), and a smaller backbone (worse). Each choice was decided on the Indian field set by a rule written down in advance.</div></details>
+    <details><summary>You missed some targets. Isn't that a failure?</summary><div>Every target and its fallback were fixed before building. When one missed, we applied the planned fallback and recorded the measured value in the decision log. Missed: field accuracy, severity error (13.7 vs 8 points), and laptop latency (2.6 s vs 1.5 s; 0.62 s on the Mac).</div></details>
+    <details><summary>Could the advice harm a farmer?</summary><div>Chemical lines are only shown as confirmed if they're on the government CIBRC list for that crop and pest. Banned and highly hazardous actives are excluded. Uncertain and unknown results get no treatment at all. Loss figures are labelled illustrative.</div></details>
+    <details><summary>How would this improve over time?</summary><div>Officer reviews in the portal produce labelled field photos. Those can retrain the heads, which takes minutes. Also: district-level yields, offline mode, and a smaller on-phone model.</div></details>
+  </div>
+
+  </div>
+</section>
+
+<section id="cards">
+  <span class="eyebrow">Drill</span>
+  <h2>Flashcards</h2>
+  <div class="fc-filters" id="fc-filters" role="group" aria-label="Filter cards by topic"></div>
+  <button type="button" class="card" id="fc-card" aria-live="polite">
+    <div class="card-inner">
+      <div class="face front"><span class="tag" id="fc-tag-f"></span><span class="q" id="fc-q"></span><span class="hint">Tap or press Space to flip</span></div>
+      <div class="face back"><span class="tag" id="fc-tag-b"></span><span class="a" id="fc-a"></span><span class="hint">← → for previous and next</span></div>
+    </div>
+  </button>
+  <div class="fc-bar">
+    <button type="button" id="fc-prev">Previous</button>
+    <button type="button" class="primary" id="fc-next">Next</button>
+    <button type="button" id="fc-shuffle">Shuffle</button>
+    <span class="fc-count" id="fc-count"></span>
+  </div>
+</section>
+
+<footer>Source: project docs (TDD, FRD, decisions log), README and <code>docs/figures/targets.csv</code>, model 2026.10.2.</footer>
+</div>
+
+<script>
+const CARDS = [
+  ["Product","What does CropCare do in one line?","One leaf photo → condition, % affected, advice in 4 languages with voice, loss in ₹, weather risk. Officers review on a portal."],
+  ["Product","Which crops?","Tomato, potato, maize. 26 classes: tomato leaf 11, potato leaf 6, maize leaf 6, tuber 3 (tuber mode off)."],
+  ["Product","Which languages?","English, Kannada, Hindi, Tamil. Native-speaker reviewed. Listen uses the phone's voices."],
+  ["Product","Result statuses?","ok, bad_quality, not_plant, unknown, uncertain, error."],
+  ["Product","What does 'uncertain' mean?","Top-1 probability below 0.60. Shows top 3, no treatment, offers Refer or Retake."],
+  ["Product","What happens to 'unknown' results?","Automatically referred to the officer review queue."],
+  ["Product","Severity bands?","Mild 1–10%, moderate 11–25%, severe 26–50%, critical 51–100%."],
+  ["Product","Loss formula?","min(cap, slope × severity) × yield baseline × area × mandi price. Untreated vs treated. Illustrative."],
+  ["Product","Late blight weather rule?","Day counts if humidity ≥ 80% and mean temp 10–25 °C. 0 days low, 1 medium, 2–3 high."],
+  ["Product","Portal pages?","Overview, Map, Trends, Review queue, Diagnoses (+ detail), Knowledge base."],
+  ["Model","Backbone?","DINOv2 ViT-B/14, frozen, 86M params. Feature = CLS + mean patch tokens, 1,536 numbers."],
+  ["Model","Classifier?","One logistic-regression head per crop, temperature-scaled for calibrated probabilities."],
+  ["Model","Unknown detection method?","Energy score −logsumexp(logits); threshold passes 95% of known val photos. AUROC 0.90."],
+  ["Model","Why energy over kNN?","Val AUROC energy 0.91, max-prob 0.86, kNN 0.78."],
+  ["Model","Plant gate?","Logistic regression: our leaves vs 2,000 COCO photos. AUROC 1.00."],
+  ["Model","Blur check?","Laplacian variance < 33.1 → blurry. 100% of blurred rejected, 3.6% of sharp."],
+  ["Model","Severity method?","rembg leaf mask + lesion head on 448 px patch features (PlantSeg). Lesion px ÷ leaf px."],
+  ["Model","Heatmap?","Grad-CAM on the last ViT block through the linear head."],
+  ["Model","Why frozen, not fine-tuned?","Fine-tuned lost on Indian field photos (24.1% vs 25.1%)."],
+  ["Model","Why not ViT-S?","8.7 points worse on field photos, despite 2× speed."],
+  ["Model","Compositing?","Pasting leaves on field backgrounds. Hurt field accuracy (19.7% vs 25.1%), so off."],
+  ["Data","Field test set?","PlantDoc, used once per final model, never for choices."],
+  ["Data","Field choice set?","Tomato-Village (Indian farms). All option choices made on it."],
+  ["Data","Dedup?","pHash + DINOv2 similarity, union-find groups. 55,404 images → 40,764 groups. Splits by group."],
+  ["Data","Split?","70 / 15 / 15 train / val / test by group, seed 42."],
+  ["Data","Dropped classes?","Maize leaf beetle (ladybird mislabels), potato soft rot (74 unique tubers < 100)."],
+  ["Results","In-lab accuracy?","96–97.5% per crop; macro F1 0.95–0.97."],
+  ["Results","Field accuracy?","PlantDoc top-1 33% (tomato 17, potato 47, maize 50); top-3 61%."],
+  ["Results","Shortcut evidence?","Image border alone predicts class at 59–73% (chance 15–31%)."],
+  ["Results","Severity error?","13.7 points (target 8); 90% within one band. Maize severity off."],
+  ["Results","Latency?","Laptop CPU on battery: median 1.3 s, p95 2.6 s. Mac 0.62 s p95."],
+  ["Results","Calibration?","ECE under 0.03 on every head."],
+  ["Code","Stack?","Expo/React Native app, Vite + React 19 portal, FastAPI + SQLite server, PyTorch ML."],
+  ["Code","Shared contract?","shared/types.ts for API types, shared/tokens.ts for design tokens."],
+  ["Code","Auth?","scrypt password hashes, random bearer token in sessions table, roles farmer / officer."],
+  ["Code","DB tables?","users, sessions, plots, diagnoses, reviews, regions, api_cache."],
+  ["Code","Tests?","296 pytest + TypeScript checks + i18n key parity; 11 regression photos."],
+  ["Code","Advice sources?","TNAU, ICAR, NHB; chemicals checked against CIBRC list (31.03.2026)."],
+  ["Code","Price source?","Agmarknet 2.0 public API, cached every 6 h; seed file fallback."],
+  ["Ops","Demo logins?","Farmer ravi; officers officer1, officer2. Passwords in .env only."],
+  ["Ops","Unknown demo image?","demo4_taiwan_unknown (fixture pm123). Don't swap it."],
+  ["Ops","Network fallback order?","Same hotspot → second phone hotspot → make tunnel → backup video."]
+];
+const cats = ["All", ...new Set(CARDS.map(c => c[0]))];
+let deck = CARDS.slice(), i = 0, cat = "All";
+const $ = id => document.getElementById(id);
+const card = $("fc-card");
+function render(){
+  const c = deck[i];
+  card.classList.remove("flipped");
+  $("fc-tag-f").textContent = $("fc-tag-b").textContent = c[0];
+  $("fc-q").textContent = c[1]; $("fc-a").textContent = c[2];
+  $("fc-count").textContent = (i + 1) + " / " + deck.length;
+  card.setAttribute("aria-label", "Question: " + c[1] + ". Activate to reveal the answer.");
+}
+function filter(name){
+  cat = name; deck = name === "All" ? CARDS.slice() : CARDS.filter(c => c[0] === name); i = 0;
+  document.querySelectorAll("#fc-filters button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === name));
+  render();
+}
+cats.forEach(name => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = name; b.dataset.cat = name;
+  b.addEventListener("click", () => filter(name)); $("fc-filters").appendChild(b);
+});
+card.addEventListener("click", () => {
+  const f = card.classList.toggle("flipped");
+  card.setAttribute("aria-label", f ? "Answer: " + deck[i][2] : "Question: " + deck[i][1] + ". Activate to reveal the answer.");
+});
+$("fc-next").addEventListener("click", () => { i = (i + 1) % deck.length; render(); });
+$("fc-prev").addEventListener("click", () => { i = (i - 1 + deck.length) % deck.length; render(); });
+$("fc-shuffle").addEventListener("click", () => {
+  for (let k = deck.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [deck[k], deck[j]] = [deck[j], deck[k]]; }
+  i = 0; render();
+});
+document.addEventListener("keydown", e => {
+  if (e.target.closest && e.target.closest("summary, input, textarea")) return;
+  const r = $("cards").getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight) return;
+  if (e.key === "ArrowRight") { $("fc-next").click(); }
+  else if (e.key === "ArrowLeft") { $("fc-prev").click(); }
+});
+$("qa-open").addEventListener("click", () => document.querySelectorAll("#qa details").forEach(d => d.open = true));
+$("qa-close").addEventListener("click", () => document.querySelectorAll("#qa details").forEach(d => d.open = false));
+filter("All");
+</script>
+
+<!--claude-mermaid-runtime-begin:3477-->
+<style>.mermaid-diagram{margin-block:4px}.mermaid-diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}</style>
+<script src="/_runtime/mermaid-11.16.1.min.js"></script>
+<script>(function(){
+var CFG={"palettes":{"light":{"surface":"#f4efe4","text":"#42392e","line":"#8a7f6d","border":"#7a6c52","bg":"#fffdf8"},"dark":{"surface":"#262b34","text":"#f2f3f5","line":"#a8adb8","border":"#9aa4b8","bg":"#1f232b"}}};
+if(typeof mermaid==='undefined')return;
+var pres=Array.prototype.slice.call(document.querySelectorAll('pre.mermaid')).filter(function(p){if(p.hasAttribute('data-claude-mermaid-claimed'))return false;p.setAttribute('data-claude-mermaid-claimed','1');return true;});
+if(!pres.length)return;
+var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+var root=document.documentElement;
+var items=pres.map(function(pre){
+var mount=document.createElement('div');mount.className='mermaid-diagram';
+return {pre:pre,mount:mount,src:pre.textContent||''};
+});
+var seq=0;
+var renderGen=0;
+var lastKey='';
+function pageBg(fallback){
+var els=[document.body,document.documentElement];
+for(var i=0;i<els.length;i++){
+var c=els[i]&&getComputedStyle(els[i]).backgroundColor;
+if(c&&c!=='transparent'&&c!=='rgba(0, 0, 0, 0)')return c;
+}
+return fallback;
+}
+function render(){
+var theme=root.getAttribute('data-theme');
+var dark=theme==='dark'||(!!(mq&&mq.matches)&&theme!=='light');
+var pal=dark?CFG.palettes.dark:CFG.palettes.light;
+var bg=pageBg(pal.bg);
+var key=(dark?'d':'l')+'|'+bg;
+if(key===lastKey)return;
+lastKey=key;
+var gen=++renderGen;
+var font=getComputedStyle(document.body).fontFamily||'sans-serif';
+var nat={useMaxWidth:false};
+mermaid.initialize({
+startOnLoad:false,securityLevel:'strict',theme:'base',
+flowchart:nat,sequence:nat,er:nat,state:nat,class:nat,pie:nat,
+gantt:nat,journey:nat,timeline:nat,gitGraph:nat,mindmap:nat,xyChart:nat,
+quadrantChart:nat,sankey:nat,c4:nat,requirement:nat,block:nat,
+packet:nat,kanban:nat,architecture:nat,radar:nat,
+themeVariables:{background:bg,mainBkg:pal.surface,primaryColor:pal.surface,
+primaryTextColor:pal.text,lineColor:pal.line,primaryBorderColor:pal.border,
+nodeBorder:pal.border,clusterBorder:pal.border,edgeLabelBackground:bg,
+clusterBkg:'rgba(127,127,127,0.07)',titleColor:pal.text,
+darkMode:dark,rowOdd:bg,rowEven:'rgba(127,127,127,0.07)',
+attributeBackgroundColorOdd:bg,attributeBackgroundColorEven:'rgba(127,127,127,0.07)',
+fontSize:'16px',fontFamily:font},
+themeCSS:'.node rect, .node circle, .node polygon, .node path, .cluster rect { stroke-width: 2px; }'
+});
+items.forEach(function(it){
+var id='claude-mermaid-'+seq++;
+mermaid.render(id,it.src).then(function(r){
+if(gen!==renderGen)return;
+var prev=it.pre.previousElementSibling;
+if(prev&&prev.className==='mermaid-diagram'&&prev!==it.mount)return;
+it.mount.innerHTML=r.svg;
+if(!it.mount.parentNode)it.pre.parentNode.insertBefore(it.mount,it.pre);
+it.pre.style.display='none';
+},function(){
+var scratch=document.getElementById(id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+scratch=document.getElementById('d'+id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+if(gen!==renderGen)return;
+if(it.mount.parentNode)it.mount.parentNode.removeChild(it.mount);
+it.pre.style.display='';
+});
+});
+}
+render();
+if(mq&&mq.addEventListener)mq.addEventListener('change',render);
+if(typeof MutationObserver!=='undefined')new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['data-theme']});
+})();</script>
+<!--claude-mermaid-runtime-end-->
+
+</body></html>
